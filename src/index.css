@@ -69,7 +69,6 @@
   --sp-col-gap: clamp(1.75rem, 1.431rem + 1.307vw, 3rem);
   --sp-gutter: clamp(1.375rem, 0.8333rem + 2.222vw, 3.5rem);
   --sp-btn-h: clamp(3.25rem, 3.218rem + 0.1307vw, 3.375rem);
-  --sp-btn-pad: clamp(1.625rem, 1.561rem + 0.2614vw, 1.875rem);
   --sp-header: clamp(4.75rem, 4.623rem + 0.5229vw, 5.25rem);
   --sp-logo: clamp(2.125rem, 1.998rem + 0.5229vw, 2.625rem);
   /* Reading column: comfortable margins on a laptop, never text pinned to the edge of the screen */
@@ -165,36 +164,44 @@
   }
 
   /* === Buttons === */
+  /* One button for the whole site: solid fill, solid lower edge, sinks when pressed (ActionButton.jsx) */
   .btn {
+    --edge-h: 5px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: .625rem;
-    min-height: var(--sp-btn-h);
-    padding-inline: var(--sp-btn-pad);
-    border-radius: 4px;
-    font-size: var(--fs-small);
+    gap: 1rem;
+    min-height: 4.375rem;
+    margin-bottom: var(--edge-h);
+    padding: .5rem 1.75rem .5rem 1.375rem;
+    border-radius: 8px;
+    background: var(--btn-fill);
+    box-shadow: 0 var(--edge-h) 0 var(--btn-edge);
+    color: var(--btn-ink);
+    font-size: 1.125rem;
     font-weight: 600;
-    line-height: 1.1;
+    line-height: 1.15;
+    text-align: left;
     white-space: nowrap;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color .2s var(--ease-out-soft), color .2s var(--ease-out-soft), border-color .2s var(--ease-out-soft), transform .2s var(--ease-out-soft);
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .18s, transform .1s, box-shadow .1s;
   }
 
-  .btn:active { transform: scale(.97); }
+  .btn svg { flex: none; width: 1.625rem; height: 1.625rem; }
+  .btn small { display: block; margin-top: .25rem; font-size: 1rem; font-weight: 450; }
 
-  .btn-primary { background: var(--color-primary); color: #fff; }
-  .btn-primary:hover { background: var(--color-primary-hover); }
+  .btn-primary { --btn-fill: var(--color-primary); --btn-over: #195788; --btn-edge: #0E3857; --btn-ink: #fff; }
+  .btn-soft { --btn-fill: #DCE8F2; --btn-over: #CFDFEC; --btn-edge: #A9BFD1; --btn-ink: var(--color-ink); }
+  .btn-light { --btn-fill: #fff; --btn-over: #EDF3F8; --btn-edge: #9DB3C6; --btn-ink: var(--color-ink); }
+  .btn-slate { --btn-fill: #405C80; --btn-over: #4B6A92; --btn-edge: #22364F; --btn-ink: #fff; }
 
-  .btn-light { background: #fff; color: var(--color-ink); }
-  .btn-light:hover { background: #E5E7EA; }
+  /* One line, for the corner of the screen */
+  .btn-short { gap: .75rem; min-height: 3.25rem; padding-inline: 1.125rem 1.375rem; }
 
-  .btn-line { border: 1px solid color-mix(in srgb, var(--color-ink) 25%, transparent); color: var(--color-ink); }
-  .btn-line:hover { border-color: var(--color-primary); background: var(--color-primary); color: #fff; }
-
-  .btn-line-light { border: 1px solid rgba(255, 255, 255, .5); color: #fff; }
-  .btn-line-light:hover { border-color: #fff; background: #fff; color: var(--color-ink); }
+  @media (hover: hover) { .btn:hover { background: var(--btn-over); } }
+  .btn:active, .btn[data-down] { transform: translateY(var(--edge-h)); box-shadow: 0 0 0 var(--btn-edge); }
 
   /* Text action: a quiet hairline that the brand blue draws across on hover.
      Replaces arrows as the site's only "this goes somewhere" cue. */

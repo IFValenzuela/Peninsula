@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useReveal } from '../hooks/useReveal';
 import { whatsapp } from '../data/clinic';
 import { doctors } from '../data/doctors';
+import ActionButton from './ActionButton';
 import './bands.css';
 
 // `doctor` is set only where src/data/doctors.js backs the match; reception guides the rest.
@@ -55,9 +56,10 @@ function Area({ part, open, onPick }) {
               : <p>Cuéntanos qué sientes y te decimos qué especialista te conviene.</p>}
           </div>
         </div>
-        <a href={whatsapp(`Hola, tengo una molestia en ${part.place} y me gustaría agendar una consulta.`)} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-          Agendar por WhatsApp
-        </a>
+        <ActionButton
+          icon="date" label="Agendar consulta" detail="Por WhatsApp"
+          href={whatsapp(`Hola, tengo una molestia en ${part.place} y me gustaría agendar una consulta.`)}
+        />
       </div>
     </li>
   );

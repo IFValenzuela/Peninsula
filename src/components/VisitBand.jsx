@@ -1,4 +1,5 @@
 import { ADDRESS, EMAIL, MAPS, PHONE, TEL, hours, whatsapp } from '../data/clinic';
+import ActionButton from './ActionButton';
 import './bands.css';
 
 // Everything needed to call, write or arrive, beside the door people will be looking for
@@ -15,8 +16,8 @@ export default function VisitBand() {
       <div className="visit-text">
         <h2 className="t-section">¿Listo para recuperar tu vida activa?</h2>
         <div className="visit-actions">
-          <a href={TEL} className="btn btn-light">Llamar al {PHONE}</a>
-          <a href={whatsapp()} target="_blank" rel="noopener noreferrer" className="btn btn-line-light">Escribir por WhatsApp</a>
+          <ActionButton look="light" icon="call" label="Llamar ahora" detail={PHONE} href={TEL} />
+          <ActionButton look="slate" icon="chat" label="Escribir por WhatsApp" detail="Te lleva al chat" href={whatsapp()} />
         </div>
         <dl>
           {hours.map(([day, time]) => <div key={day}><dt>{day}</dt><dd>{time}</dd></div>)}

@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { REVEAL, revealStyle, useInViewOnce } from '../hooks/useReveal';
+import { PHONE, TEL } from '../data/clinic';
+import ActionButton from './ActionButton';
 import './HeroWall.css';
 
 // Built from source-images/hero-wall-{wide,tall}.png: the clinic photo with the plaster
@@ -74,7 +76,7 @@ export default function HeroWall() {
           Ortopedia y medicina deportiva en Mexicali, de la primera consulta a tu recuperación.
         </p>
         <div className="hw-actions" style={revealStyle(visible, 930)}>
-          <a href="tel:6865510099" className="btn btn-light">Agendar consulta</a>
+          <ActionButton look="light" icon="call" label="Agendar consulta" detail={`Llama al ${PHONE}`} href={TEL} />
           <Link to="/equipo" className="link-under">Conocer al equipo</Link>
         </div>
       </div>

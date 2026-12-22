@@ -64,7 +64,7 @@
       linear-gradient(to top, rgba(10, 22, 40, .88) 12%, rgba(10, 22, 40, .62) 38%, transparent 62%);
     mask-image: none;
   }
-  .hw-copy { right: var(--sp-gutter); bottom: 92px; }
+  .hw-copy { right: var(--sp-gutter); bottom: clamp(56px, 12vw, 92px); }
   .hw h1 { font-size: clamp(2.375rem, min(11vw, 7svh), 5rem); }
   .hw-copy p { max-width: 36ch; }
 }

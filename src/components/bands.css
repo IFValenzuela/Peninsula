@@ -74,7 +74,6 @@
 .visit-text { min-width: 0; padding: var(--sp-section) var(--edge) var(--sp-section) calc(var(--sp-col-gap) * 1.6); font-size: var(--fs-lead); line-height: 1.55; }
 .visit h2 { color: #fff; }
 .visit-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
-.visit-actions .btn { padding-inline: 1.25rem; }
 .visit dl { margin: 2rem 0 0; }
 .visit dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .6rem; border-top: 1px solid rgba(255, 255, 255, .18); }
 .visit dl div:last-child { border-bottom: 1px solid rgba(255, 255, 255, .18); }

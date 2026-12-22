@@ -22,13 +22,13 @@ export default function CredibilityBar() {
 
   return (
     <section className="intro">
-      <div className="intro-text">
+      <div className="intro-text mid">
         <h2 ref={headRef} className="t-statement t-intro">
           <span className="block overflow-hidden pb-[0.12em]">
             <span style={line(0)}>Ortopedia y medicina deportiva con estándares internacionales, en Mexicali.</span>
           </span>
         </h2>
-        <p ref={leadRef} style={leadStyle} className="t-lead text-ink-soft mt-6 max-w-[36ch]">
+        <p ref={leadRef} style={leadStyle} className="t-lead text-ink-soft mt-6 max-w-[36ch] max-lg:mx-auto">
           Te escuchamos, te revisamos con calma y te explicamos qué tienes, en español o en inglés.
         </p>
       </div>

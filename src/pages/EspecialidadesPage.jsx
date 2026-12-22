@@ -28,7 +28,7 @@ export default function EspecialidadesPage() {
             {/* Additional info */}
             <section className="sec bg-mist">
                 <div className="wrap grid lg:grid-cols-2 gap-x-[calc(var(--sp-col-gap)*2)] gap-y-10 items-center">
-                    <div>
+                    <div className="mid">
                         <h2 className="t-section">Tecnología de vanguardia</h2>
                         <p className="t-lead text-muted mt-5">
                             Utilizamos equipos de última generación para diagnósticos precisos y tratamientos mínimamente invasivos. Nuestro compromiso es ofrecerte la mejor atención con la tecnología más avanzada.

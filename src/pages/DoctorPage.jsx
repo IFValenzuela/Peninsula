@@ -46,10 +46,7 @@ export default function DoctorPage() {
           }}
         >
           {/* ── LEFT: text content ── */}
-          <div style={{
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
+          <div className="flex flex-col justify-center max-md:text-center max-md:text-balance" style={{
             padding: 'calc(var(--sp-header) + 32px) var(--sp-col-gap) 40px var(--edge)',
           }}>
 
@@ -62,7 +59,7 @@ export default function DoctorPage() {
 
             {/* Name — no eyebrow above, specialty follows below */}
             <h1 style={{
-              fontSize: 'min(var(--fs-h1), 11vw)',
+              fontSize: 'clamp(2.125rem, 11vw, var(--fs-h1))',
               lineHeight: 1.1,
               margin: 0,
               ...fi(180),
@@ -76,19 +73,19 @@ export default function DoctorPage() {
             </p>
 
             {/* Credential summary — single readable line */}
-            <p className="text-muted" style={{ margin: '12px 0 0', maxWidth: '46ch', ...fi(380) }}>
+            <p className="text-muted max-md:mx-auto" style={{ marginTop: 12, maxWidth: '46ch', ...fi(380) }}>
               {credLine}
             </p>
 
             {/* CTAs */}
-            <div className="grid gap-3 sm:w-fit" style={{ marginTop: 36, ...fi(540) }}>
+            <div className="grid gap-3 sm:w-fit max-md:mx-auto max-sm:w-full" style={{ marginTop: 36, ...fi(540) }}>
               <ActionButton icon="call" label="Agendar consulta" detail={`Llama al ${PHONE}`} href={TEL} />
               <ActionButton look="light" icon="chat" label="Escribir por WhatsApp" detail="Te lleva al chat" href={whatsapp()} />
             </div>
 
             {/* Schedule */}
             <p className="t-small text-muted tabular-nums" style={{ margin: '20px 0 0', ...fi(640) }}>
-              {doctor.schedule.split(' · ').map((part) => <span key={part} className="inline-block mr-5">{part}</span>)}
+              {doctor.schedule.split(' · ').map((part) => <span key={part} className="inline-block max-md:mx-2.5 md:mr-5">{part}</span>)}
             </p>
           </div>
 
@@ -129,7 +126,7 @@ export default function DoctorPage() {
       ══════════════════════════════════════════════════════════════ */}
       <section className="sec">
         <div ref={bioRef} style={bioStyle} className="wrap grid lg:grid-cols-2 gap-x-[calc(var(--sp-col-gap)*2)] gap-y-8 items-center">
-          <blockquote className="t-quote text-ink text-balance">“{doctor.philosophy}”</blockquote>
+          <blockquote className="t-quote text-ink text-balance mid">“{doctor.philosophy}”</blockquote>
           <div className="space-y-5">
             {doctor.bio.map((para) => <p key={para}>{para}</p>)}
             <p><b className="text-ink">Idiomas:</b> {doctor.languages.join(' e ').replace('Inglés', 'inglés')}</p>
@@ -146,7 +143,7 @@ export default function DoctorPage() {
 
             {/* Education timeline */}
             <div ref={formRef} style={formStyle}>
-              <h2 className="t-section" style={{ margin: '0 0 var(--sp-head-gap)' }}>
+              <h2 className="t-section mid" style={{ margin: '0 0 var(--sp-head-gap)' }}>
                 Formación académica
               </h2>
               <div style={{ marginLeft: 4 }}>
@@ -179,7 +176,7 @@ export default function DoctorPage() {
 
             {/* Certifications */}
             <div ref={certRef} style={certStyle}>
-              <h2 className="t-section" style={{ margin: '0 0 var(--sp-head-gap)' }}>
+              <h2 className="t-section mid" style={{ margin: '0 0 var(--sp-head-gap)' }}>
                 Certificaciones
               </h2>
               <ul style={{ borderTop: '1px solid #D3D8DE' }}>
@@ -222,7 +219,7 @@ export default function DoctorPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-[calc(var(--sp-col-gap)*2)] gap-y-12">
             {doctor.testimonials.map((t, i) => (
-              <figure key={i} style={{ margin: 0, }}>
+              <figure key={i} className="mid" style={{ margin: 0 }}>
                 <blockquote className="t-quote" style={{
                   fontSize: 'var(--fs-lead)',
                   color: '#0A1628',

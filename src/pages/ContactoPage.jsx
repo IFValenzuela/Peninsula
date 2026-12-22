@@ -31,7 +31,7 @@ export default function ContactoPage() {
                     <div className="grid lg:grid-cols-2 gap-14 lg:gap-[calc(var(--sp-col-gap)*2)]">
                         {/* Contact Form */}
                         <div className="min-w-0">
-                            <h2 className="t-section mb-8">Envíanos un mensaje</h2>
+                            <h2 className="t-section mb-8 mid">Envíanos un mensaje</h2>
                             <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
                                 <div className="grid md:grid-cols-2 gap-6">
                                     <Field id="nombre" label="Nombre completo">
@@ -65,7 +65,7 @@ export default function ContactoPage() {
                         {/* Contact Info */}
                         <div className="space-y-10 min-w-0">
                             {/* WhatsApp */}
-                            <div>
+                            <div className="mid">
                                 <h2 className="t-section">¿Atención inmediata?</h2>
                                 <p className="text-muted mt-2">Escríbenos por WhatsApp y te ayudamos a agendar tu consulta.</p>
                                 <ActionButton icon="date" label="Agendar consulta" detail="Por WhatsApp" href={whatsapp()} className="mt-6 max-sm:w-full" />
@@ -73,7 +73,7 @@ export default function ContactoPage() {
 
                             {/* Contact rows */}
                             <div>
-                                <h3 className="kicker text-muted mb-4">Información de contacto</h3>
+                                <h3 className="kicker text-muted mb-4 mid">Información de contacto</h3>
                                 <ul className="border-t border-line">
                                     {contactRows.map((row) => (
                                         <li key={row.label} className="line-pad border-b border-line flex flex-col sm:flex-row sm:justify-between gap-1">
@@ -86,7 +86,7 @@ export default function ContactoPage() {
 
                             {/* Hours */}
                             <div>
-                                <h3 className="kicker text-muted mb-4">Horario de atención</h3>
+                                <h3 className="kicker text-muted mb-4 mid">Horario de atención</h3>
                                 <ul className="border-t border-line">
                                     {hours.map(([day, time]) => (
                                         <li key={day} className="line-pad border-b border-line flex justify-between gap-4">

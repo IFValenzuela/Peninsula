@@ -2,7 +2,7 @@
 export const PHONE = '686 551 0099';
 export const TEL = 'tel:6865510099';
 export const EMAIL = 'recepcion.peninsulaoc@gmail.com';
-export const ADDRESS = 'Av. Reforma #1089, esq. Calle C, Mexicali, B.C.';
+export const ADDRESS = 'Av. Reforma #1089, esq.\u00a0Calle\u00a0C, Mexicali, B.C.';
 export const MAPS = 'https://maps.google.com/?q=Av+Reforma+1089+Mexicali+Mexico';
 
 export const hours = [

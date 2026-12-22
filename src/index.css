@@ -203,6 +203,13 @@
   @media (hover: hover) { .btn:hover { background: var(--btn-over); } }
   .btn:active, .btn[data-down] { transform: translateY(var(--edge-h)); box-shadow: 0 0 0 var(--btn-edge); }
 
+  /* One column (phones, small tablets): headings, intros and quotes are centred on every page.
+     Only what is read line by line stays left: ruled rows, form fields, long biographies. */
+  @media (max-width: 63.99rem) {
+    .mid, .mid p { text-align: center; text-wrap: balance; }
+    p.mid, .mid > p { margin-inline: auto; }
+  }
+
   /* Text action: a quiet hairline that the brand blue draws across on hover.
      Replaces arrows as the site's only "this goes somewhere" cue. */
   .link-line {

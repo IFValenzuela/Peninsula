@@ -43,6 +43,12 @@ export default function Footer() {
                 @media (max-width: 639px) {
                     /* The longest list stands beside the two short ones */
                     .ft-main-grid > :nth-child(2) { grid-row: 2 / span 2; }
+                    .ft-end { justify-content: center !important; text-align: center; }
+                }
+                @media (max-width: 1023px) {
+                    .ft-main-grid { text-align: center; }
+                    .ft-brand p { margin-inline: auto !important; text-wrap: balance; }
+                    .ft-brand img { margin-inline: auto; }
                 }
                 @media (min-width: 640px) {
                     .ft-main-grid {
@@ -98,7 +104,7 @@ export default function Footer() {
                     display: 'flex', alignItems: 'center',
                     justifyContent: 'space-between', flexWrap: 'wrap', gap: 12,
                     fontSize: 'var(--fs-kicker)', color: 'rgba(255,255,255,.65)',
-                }} className="wrap">
+                }} className="wrap ft-end">
                     <p style={{ margin: 0 }}>© 2026 Península OC. Todos los derechos reservados.</p>
                     <div style={{ display: 'flex', gap: 24 }}>
                         {['Aviso de privacidad', 'Términos y condiciones'].map(l => (

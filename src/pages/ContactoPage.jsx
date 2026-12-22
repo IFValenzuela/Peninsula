@@ -1,15 +1,10 @@
 import PageHeader from '../components/PageHeader'
+import { hours } from '../data/clinic'
 
 const contactRows = [
     { label: 'Teléfono', value: '686 551 0099', href: 'tel:6865510099' },
     { label: 'Correo', value: 'recepcion.peninsulaoc@gmail.com', href: 'mailto:recepcion.peninsulaoc@gmail.com' },
     { label: 'Dirección', value: 'Av. Reforma #1089 Esq. Calle C, Mexicali, B.C.', href: 'https://maps.google.com/?q=Av+Reforma+1089+Mexicali+Mexico' },
-]
-
-const hours = [
-    { day: 'Lunes – Viernes', hours: '8:00 AM – 7:00 PM' },
-    { day: 'Sábados', hours: '9:00 AM – 2:00 PM' },
-    { day: 'Domingos', hours: 'Cerrado' },
 ]
 
 function Field({ id, label, children }) {
@@ -97,10 +92,10 @@ export default function ContactoPage() {
                             <div>
                                 <h3 className="kicker text-muted mb-4">Horario de atención</h3>
                                 <ul className="border-t border-line">
-                                    {hours.map((s) => (
-                                        <li key={s.day} className="line-pad border-b border-line flex justify-between gap-4">
-                                            <span className="text-muted">{s.day}</span>
-                                            <span className="text-ink tabular-nums">{s.hours}</span>
+                                    {hours.map(([day, time]) => (
+                                        <li key={day} className="line-pad border-b border-line flex justify-between gap-4">
+                                            <span className="text-muted">{day}</span>
+                                            <span className="text-ink tabular-nums">{time}</span>
                                         </li>
                                     ))}
                                 </ul>

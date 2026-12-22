@@ -1,3 +1,7 @@
+// The three profiles are placeholders until the clinic confirms its team. Set to false once names,
+// credentials and photos are real: it removes every "de muestra" label on the site.
+export const PLACEHOLDER_TEAM = true;
+
 export const doctors = [
   {
     id: 'carlos-mendoza-rivera',
@@ -5,7 +9,7 @@ export const doctors = [
     surnames: 'Mendoza Rivera',
     title: 'Dr.',
     specialty: 'Cirugía de rodilla y artroscopía',
-    image: '/doctor-1.webp',
+    image: '/home/doctor-muestra-1-1200.webp',
     // Brief credentials (used in cards)
     credentials: [
       { label: 'Fellow — HSS, Nueva York', icon: 'academic' },
@@ -82,7 +86,7 @@ export const doctors = [
       },
     ],
     languages: ['Español', 'Inglés'],
-    schedule: 'Lun – Vie: 9am – 6pm  ·  Sáb: 9am – 1pm',
+    schedule: 'Lunes a viernes: 9 AM a 8 PM  ·  Sábado: 10 AM a 4 PM',
   },
 
   {
@@ -91,7 +95,7 @@ export const doctors = [
     surnames: 'Herrera',
     title: 'Dra.',
     specialty: 'Medicina deportiva y rehabilitación',
-    image: '/doctor-2.webp',
+    image: '/home/doctor-muestra-2-1200.webp',
     credentials: [
       { label: 'Médico de la Selección Nacional', icon: 'academic' },
       { label: 'Especialista en PRP y células madre', icon: 'shield' },
@@ -161,7 +165,7 @@ export const doctors = [
       },
     ],
     languages: ['Español', 'Inglés', 'Francés (básico)'],
-    schedule: 'Lun – Vie: 8am – 5pm  ·  Sáb: 9am – 2pm',
+    schedule: 'Lunes a viernes: 9 AM a 8 PM  ·  Sábado: 10 AM a 4 PM',
   },
 
   {
@@ -170,7 +174,7 @@ export const doctors = [
     surnames: 'Guzmán Pérez',
     title: 'Dr.',
     specialty: 'Cirugía de columna y mínima invasión',
-    image: '/doctor-3.webp',
+    image: '/home/doctor-muestra-3-1200.webp',
     credentials: [
       { label: 'Fellow — Mayo Clinic', icon: 'academic' },
       { label: 'Especialista en cirugía robótica', icon: 'shield' },
@@ -240,7 +244,7 @@ export const doctors = [
       },
     ],
     languages: ['Español', 'Inglés'],
-    schedule: 'Lun – Vie: 10am – 7pm  ·  Sáb: por cita',
+    schedule: 'Lunes a viernes: 9 AM a 8 PM  ·  Sábado: 10 AM a 4 PM',
   },
 ];
 

@@ -20,8 +20,8 @@ export default function Header() {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Only the home page (and its proposals, /v1 to /v5) opens on a dark photo; every other page starts on a light surface
-    const onLight = scrolled || !/^\/(v[1-5])?$/.test(pathname);
+    // Only the home page opens on a dark photo; every other page starts on a light surface
+    const onLight = scrolled || pathname !== '/';
     const solid = onLight || mobileOpen;
     const linkColor = onLight ? 'rgba(10,22,40,.72)' : 'rgba(255,255,255,.85)';
     const linkHover = onLight ? '#0A1628' : '#fff';

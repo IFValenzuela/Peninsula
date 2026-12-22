@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { getDoctorBySlug } from '../data/doctors';
+import { PLACEHOLDER_TEAM, getDoctorBySlug } from '../data/doctors';
 import { useReveal, revealStyle } from '../hooks/useReveal';
 
 /* ── small icon helpers ── */
@@ -130,6 +130,7 @@ export default function DoctorPage() {
                 objectFit: 'cover', objectPosition: '50% 12%',
               }}
             />
+            {PLACEHOLDER_TEAM && <span className="sample profile-sample">Perfil de muestra</span>}
           </div>
         </div>
 
@@ -143,6 +144,7 @@ export default function DoctorPage() {
             alt={doctor.name}
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 12%' }}
           />
+          {PLACEHOLDER_TEAM && <span className="sample profile-sample">Perfil de muestra</span>}
         </div>
       </section>
 

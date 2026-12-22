@@ -23,12 +23,12 @@ Subspecialists by joint, trained at Hospital for Special Surgery and Mayo Clinic
 ## Capabilities and Constraints
 - React 19, Vite, Tailwind 4, React Router. Site copy is in Spanish (Mexico).
 - The contact form has no backend: submitting it does nothing today.
-- Undecided: opening hours. The site says Mon to Fri 8:00 to 19:00 and Sat 9:00 to 14:00; the lettering on the clinic door in the hero photo says Mon to Fri 9:00 to 20:00 and Sat 10:00 to 16:00.
-- Undecided: the real team. The hero photo shows a doctor whose embroidered name is not in the site's team list, and the listed doctors use generated portraits.
+- Opening hours (confirmed by the owner, as on the clinic door): Mon to Fri 9:00 to 20:00, Sat 10:00 to 16:00, closed Sunday.
+- The three listed doctors are placeholders (confirmed by the owner). `PLACEHOLDER_TEAM` in src/data/doctors.js shows the "de muestra" labels until the real team replaces them.
 
 ## Brand Commitments
 - Name and logo: Península OC, Orthopaedic Clinic (public/Logo.png, public/LogoWhite.png).
-- White and blue, professional and minimal. Not childish, not cluttered.
+- White and blue, professional and minimal. Not childish, not cluttered. Sections run from edge to edge, each with its own ground, in white and the logo's light blue (#5295C2). No boxes, no floating cards, no 3D or invented concepts.
 - The hero photo (doctor at the clinic entrance) stays.
 
 ## Evidence on Hand

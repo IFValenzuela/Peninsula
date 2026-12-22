@@ -1,0 +1,106 @@
+/* 1 · Recepción: the current identity (Literata, Atkinson, clinic blue), given depth and people */
+.v1 { --ink: #0a1628; --soft: #44505f; --blue: #3a6a91; --blue-d: #2c5474; --pale: #e6edf4; --rule: #d3dce5; --r: 8px;
+  --ft-bg: #0a1628; --ft-ink: #d5deE8; --display: var(--font-serif); --body: var(--font-sans);
+  --lift: 0 2px 4px rgba(12, 34, 60, .05), 0 30px 60px -24px rgba(12, 34, 60, .34); }
+.v1 h2 { font-size: clamp(2.125rem, 1.6rem + 2vw, 3.5rem); font-weight: 600; }
+.v1 h3 { font-size: clamp(1.4rem, 1.25rem + .5vw, 1.75rem); font-weight: 600; line-height: 1.2; }
+
+.v1 .hero { position: relative; height: clamp(38rem, 92svh, 60rem); color: #fff; background: #6f6a70; overflow: hidden; }
+.v1 .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 34%; }
+.v1 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(10, 22, 40, .45), transparent 11rem), linear-gradient(to right, rgba(10, 22, 40, .42) 20%, transparent 50%); }
+.v1 .hero-copy { position: absolute; z-index: 1; left: 0; bottom: calc(9.5rem + 7svh); max-width: none; }
+.v1 h1 { font-size: clamp(2.75rem, min(4.5vw, 9.4svh), 6rem); font-weight: 500; max-width: 8.5em; }
+.v1 h1 span { display: block; color: #c2dcf0; }
+.v1 .hero-copy p { max-width: 25em; margin: 1.25rem 0 1.75rem; max-width: min(26em, 27vw); }
+
+.v1 .desk { position: relative; z-index: 2; margin-top: -8.5rem; background: #fff; border-radius: 14px; box-shadow: var(--lift); padding: clamp(1.5rem, 2.6vw, 2.75rem); }
+.v1 .desk-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.75rem; }
+.v1 .desk-top p { color: var(--soft); }
+.v1 .desk-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; margin-top: 1.5rem; }
+.v1 .desk-tabs button { min-height: 4rem; padding: .5rem; border-radius: var(--r); background: var(--pale); font-weight: 650; font-size: 1.25rem; transition: background-color .25s, color .25s; }
+.v1 .desk-tabs button:hover { background: #d6e2ed; }
+.v1 .desk-tabs [aria-selected='true'] { background: var(--blue); color: #fff; }
+.v1 .desk-panel { display: grid; grid-template-columns: 5fr 4fr 3fr; gap: clamp(1.5rem, 3vw, 3.25rem); margin-top: 1.75rem; animation: v1-in .55s var(--ease); }
+.v1 .desk-panel > img { width: 100%; height: 23rem; object-fit: cover; border-radius: var(--r); }
+.v1 .desk-info > p { color: var(--soft); margin-top: .4rem; }
+.v1 .desk-info h4 { margin: 1.4rem 0 .35rem; font: 650 1.125rem/1.4 var(--body); }
+.v1 .desk-info li { padding-block: .65rem; border-bottom: 1px solid var(--rule); }
+.v1 .desk-who { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; line-height: 1.4; }
+.v1 .desk-who .portrait { width: 8.5rem; aspect-ratio: 1; border-radius: var(--r); }
+.v1 .desk-who .portrait img { object-position: 50% 12%; }
+.v1 .desk-who .b { margin-top: auto; width: 100%; }
+@keyframes v1-in { from { opacity: .001; transform: translateY(8px); } }
+
+.v1 .care { display: grid; grid-template-columns: 7fr 5fr; align-items: center; gap: clamp(2rem, 6vw, 7rem); padding-block: clamp(6rem, 10vw, 10rem) clamp(7rem, 12vw, 12rem); max-width: 120rem; }
+.v1 .care-pics { position: relative; }
+.v1 .care-pics > img:first-child { width: 100%; height: clamp(22rem, 44vw, 42rem); object-fit: cover; border-radius: 0 14px 14px 0; }
+.v1 .care-over { position: absolute; right: -3.5rem; bottom: -4.5rem; width: 46%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 10px #fff, var(--lift); }
+.v1 .care-copy { padding-right: var(--gut); }
+.v1 .care-copy p { color: var(--soft); margin: 1.4rem 0 1.1rem; max-width: 32em; }
+
+.v1 .team { background: var(--pale); padding-block: clamp(4.5rem, 8vw, 8rem); }
+.v1 .team ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 2.6vw, 2.75rem); margin-top: 2.75rem; }
+.v1 .team li { display: flex; flex-direction: column; }
+.v1 .team .portrait { aspect-ratio: 5 / 6; border-radius: 12px; }
+.v1 .team .portrait img { object-position: 50% 0; }
+.v1 .plate { position: relative; flex: 1; margin: -4.5rem 1.25rem 0; background: #fff; border-radius: 10px; padding: 1.5rem 1.6rem 1.25rem; box-shadow: var(--lift); line-height: 1.4; }
+.v1 .plate p { margin-top: .35rem; }
+.v1 .plate-more { color: var(--soft); margin-bottom: .6rem; }
+
+.v1 .first { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(3rem, 7vw, 8rem); padding-block: clamp(5rem, 9vw, 9rem); align-items: start; }
+.v1 .first ol { counter-reset: s; margin-top: 2.5rem; }
+.v1 .first ol li { counter-increment: s; display: grid; grid-template-columns: 4.5rem 1fr; padding-block: 1.6rem; border-top: 1px solid var(--rule); }
+.v1 .first ol li::before { content: counter(s); grid-row: span 2; font: 500 3rem/1 var(--display); color: var(--blue); }
+.v1 .first ol p { color: var(--soft); margin-top: .4rem; }
+.v1 .bring { background: var(--blue); color: #fff; border-radius: 14px; padding: clamp(1.75rem, 3vw, 3rem); box-shadow: var(--lift); }
+.v1 .bring ul { margin: 1.25rem 0 1.5rem; }
+.v1 .bring li { display: flex; gap: .85rem; padding-block: .8rem; border-bottom: 1px solid rgba(255, 255, 255, .28); }
+.v1 .bring svg { width: 1.5rem; flex: none; }
+
+.v1 .said { position: relative; min-height: min(46rem, 90svh); display: flex; align-items: flex-end; }
+.v1 .said > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 60%; }
+.v1 .said > .w { position: relative; margin-bottom: -4rem; display: flex; justify-content: flex-end; }
+.v1 .said-lead { width: min(40rem, 100%); background: #fff; border-radius: 14px; box-shadow: var(--lift); padding: clamp(1.75rem, 3.4vw, 3.25rem); }
+.v1 .said blockquote { font: 400 clamp(1.375rem, 1.1rem + 1vw, 1.875rem)/1.42 var(--display); }
+.v1 .said figcaption { margin-top: 1.4rem; }
+.v1 .said-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.75rem, 4vw, 4.5rem); padding-block: clamp(8rem, 11vw, 10rem) clamp(5rem, 8vw, 8rem); }
+.v1 .said-more p { margin-top: 1rem; color: var(--soft); }
+.v1 .said-more strong { color: var(--ink); }
+
+.v1 .come { background: var(--pale); padding-block: clamp(4.5rem, 8vw, 8rem); }
+.v1 .come > .w { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(2.5rem, 6vw, 7rem); align-items: center; }
+.v1 .come p { margin-top: .75rem; }
+.v1 .come-tel { display: inline-block; margin: 1.25rem 0 1.5rem; font: 500 clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem)/1 var(--display); letter-spacing: -.03em; font-variant-numeric: lining-nums; white-space: nowrap; }
+.v1 .come-card { background: #fff; border-radius: 14px; box-shadow: var(--lift); padding: clamp(1.75rem, 3vw, 2.75rem); }
+.v1 .come-card p { margin: 0 0 1rem; }
+
+@media (max-aspect-ratio: 79/50) {
+  .v1 .hero img { object-position: 88% 20%; }
+  .v1 .hero::after { background: linear-gradient(rgba(10, 22, 40, .45), transparent 10rem), linear-gradient(to top, rgba(10, 22, 40, .92) 22%, rgba(10, 22, 40, .6) 48%, transparent 68%); }
+  .v1 .hero-copy p { max-width: 26em; }
+}
+@media (max-width: 64rem) {
+  .v1 .desk-panel { grid-template-columns: 1fr 1fr; }
+  .v1 .desk-panel > img { grid-column: 1 / -1; }
+  .v1 .care, .v1 .first, .v1 .come > .w { grid-template-columns: 1fr; }
+  .v1 .care-copy { padding-inline: var(--gut); margin-top: 3.5rem; }
+  .v1 .care-pics > img:first-child { border-radius: 0; }
+  .v1 .care-over { right: var(--gut); }
+  .v1 .team ul, .v1 .said-more { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 48rem) {
+  .v1 .hero { height: clamp(36rem, 96svh, 52rem); }
+  .v1 .hero-copy { bottom: 7.5rem; }
+  .v1 .desk { margin: -5rem -.5rem 0; }
+  .v1 .desk-tabs { grid-template-columns: 1fr 1fr; }
+  .v1 .desk-tabs button { min-height: 3.5rem; font-size: 1.1875rem; }
+  .v1 .desk-tabs button:last-child { grid-column: 1 / -1; }
+  .v1 .desk-panel { grid-template-columns: 1fr; }
+  .v1 .desk-panel > img { height: 14rem; }
+  .v1 .first ol li { grid-template-columns: 3.25rem 1fr; }
+  .v1 .said { flex-direction: column; min-height: 0; }
+  .v1 .said > img { position: static; height: 19rem; }
+  .v1 .said > .w { margin: -4rem 0 0; }
+  .v1 .said-more { padding-top: 3.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .v1 .desk-panel { animation: none; } }

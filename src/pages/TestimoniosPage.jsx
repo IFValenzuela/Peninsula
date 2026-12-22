@@ -1,4 +1,4 @@
-import Testimonials from '../components/Testimonials'
+import { AllStories } from '../components/Testimonials'
 import PageHeader from '../components/PageHeader'
 
 export default function TestimoniosPage() {
@@ -6,10 +6,9 @@ export default function TestimoniosPage() {
         <>
             <PageHeader
                 title="Historias de regreso"
-                lead="Cada paciente tiene una historia de superación. Estas son algunas de las que nos inspiran cada día."
             />
 
-            <Testimonials heading={false} />
+            <AllStories />
 
             {/* Trust stats */}
             <section className="pb-[var(--sp-section)]">

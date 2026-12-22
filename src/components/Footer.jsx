@@ -1,28 +1,6 @@
 import { Link } from 'react-router-dom';
 
-// Every entry points at a page that exists
-const footerLinks = {
-    'Especialidades': [
-        { label: 'Rodilla', to: '/especialidades' },
-        { label: 'Hombro', to: '/especialidades' },
-        { label: 'Cadera', to: '/especialidades' },
-        { label: 'Columna', to: '/especialidades' },
-        { label: 'Pie y tobillo', to: '/especialidades' },
-    ],
-    'Servicios': [
-        { label: 'Medicina deportiva', to: '/especialidades' },
-        { label: 'Cirugía artroscópica', to: '/especialidades' },
-        { label: 'Rehabilitación', to: '/especialidades' },
-        { label: 'Segunda opinión', to: '/contacto' },
-    ],
-    'Clínica': [
-        { label: 'Nuestro equipo', to: '/equipo' },
-        { label: 'Testimonios', to: '/testimonios' },
-        { label: 'Contacto', to: '/contacto' },
-    ],
-};
-
-// Phones get one link per page instead: the lists above repeat the same four pages
+// One link per page
 const pages = [
     { label: 'Especialidades', to: '/especialidades' },
     { label: 'Nuestro equipo', to: '/equipo' },
@@ -42,46 +20,23 @@ export default function Footer() {
                     transition: color .2s;
                 }
                 .ft-link:hover { color: #fff; }
-                .ft-main-grid {
-                    display: grid;
-                    grid-template-columns: 1fr 1fr;
-                    gap: 40px var(--sp-col-gap);
-                }
-                .ft-main-grid > .ft-brand { grid-column: 1 / -1; }
-                .ft-pages { display: none; }
-                @media (max-width: 639px) {
-                    .ft-main-grid { gap: 20px; }
-                    .ft-list { display: none; }
-                    .ft-pages { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; column-gap: clamp(12px, 9vw, 40px); }
-                    .ft-pages a { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: var(--fs-body); font-weight: 600; color: #fff; }
-                    .ft-end { flex-direction: column; text-align: center; }
-                }
+                .ft-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px var(--sp-col-gap); }
+                .ft-pages { display: flex; column-gap: clamp(20px, 2.6vw, 48px); }
+                .ft-pages a { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: var(--fs-body); font-weight: 600; color: #fff; }
+                .ft-pages a:hover { text-decoration: underline; text-underline-offset: 6px; }
                 @media (max-width: 1023px) {
-                    .ft-main-grid { text-align: center; }
+                    .ft-main, .ft-end { flex-direction: column; text-align: center; }
                     .ft-brand p { margin-inline: auto !important; text-wrap: balance; }
                     .ft-brand img { margin-inline: auto; }
                 }
-                @media (min-width: 640px) {
-                    .ft-main-grid {
-                        grid-template-columns: repeat(3, 1fr);
-                    }
-                    .ft-main-grid > .ft-brand {
-                        grid-column: 1 / -1;
-                    }
-                }
-                @media (min-width: 1024px) {
-                    .ft-main-grid {
-                        grid-template-columns: 2fr 1fr 1fr 1fr;
-                    }
-                    .ft-main-grid > .ft-brand {
-                        grid-column: auto;
-                    }
+                @media (max-width: 639px) {
+                    .ft-pages { display: grid; grid-template-columns: repeat(2, max-content); column-gap: clamp(12px, 9vw, 40px); }
                 }
             `}</style>
 
             {/* Main footer */}
             <div style={{ paddingBlock: 'calc(var(--sp-section) * .7)' }}
-                className="wrap ft-main-grid">
+                className="wrap ft-main">
                 {/* Brand */}
                 <div className="ft-brand">
                     {/* Logo.png is the light-lettering version (LogoWhite.png is the dark one, used on white) */}
@@ -96,20 +51,6 @@ export default function Footer() {
                 <nav aria-label="Páginas" className="ft-pages">
                     {pages.map(({ label, to }) => <Link key={to} to={to} className="ft-link">{label}</Link>)}
                 </nav>
-
-                {/* Link columns */}
-                {Object.entries(footerLinks).map(([title, links]) => (
-                    <nav key={title} aria-label={title} className="ft-list">
-                        <h4 style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: '#fff', margin: '0 0 18px' }}>{title}</h4>
-                        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
-                            {links.map(link => (
-                                <li key={link.label}>
-                                    <Link to={link.to} className="ft-link">{link.label}</Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
-                ))}
             </div>
 
             {/* Bottom bar */}

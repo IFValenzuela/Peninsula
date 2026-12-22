@@ -23,7 +23,7 @@ export default function ContactoPage() {
             <PageHeader
                 kicker="Contacto"
                 title="Agenda tu cita"
-                lead="Estamos listos para ayudarte. Elige el método de contacto que prefieras."
+                lead="Elige cómo prefieres contactarnos."
             />
 
             <section className="sec">
@@ -67,7 +67,7 @@ export default function ContactoPage() {
                             {/* WhatsApp */}
                             <div className="mid">
                                 <h2 className="t-section">¿Atención inmediata?</h2>
-                                <p className="text-muted mt-2">Escríbenos por WhatsApp y te ayudamos a agendar tu consulta.</p>
+                                <p className="text-muted mt-2">Te ayudamos a agendar tu consulta.</p>
                                 <ActionButton icon="date" label="Agendar consulta" detail="Por WhatsApp" href={whatsapp()} className="mt-6 max-sm:w-full" />
                             </div>
 
@@ -95,6 +95,7 @@ export default function ContactoPage() {
                                         </li>
                                     ))}
                                 </ul>
+                                <p className="mt-6 mid"><b className="text-ink">En tu primera visita</b> trae tus radiografías o resonancias, si ya tienes, y la lista de tus medicamentos.</p>
                             </div>
                         </div>
                     </div>

@@ -128,7 +128,7 @@ export default function DoctorPage() {
         <div ref={bioRef} style={bioStyle} className="wrap grid lg:grid-cols-2 gap-x-[calc(var(--sp-col-gap)*2)] gap-y-8 items-center">
           <blockquote className="t-quote text-ink text-balance mid">“{doctor.philosophy}”</blockquote>
           <div className="space-y-5">
-            {doctor.bio.map((para) => <p key={para}>{para}</p>)}
+            <p>{doctor.bio[0]}</p>
             <p><b className="text-ink">Idiomas:</b> {doctor.languages.join(' e ').replace('Inglés', 'inglés')}</p>
           </div>
         </div>
@@ -198,7 +198,6 @@ export default function DoctorPage() {
         <div ref={specRef} style={specStyle} className="wrap">
           <div className="text-center head-gap">
             <h2 className="t-section">Especialidades clínicas</h2>
-            <p className="t-lead text-muted mt-4">Procedimientos y áreas en los que el especialista está activo.</p>
           </div>
           <ul className="grid sm:grid-cols-2 gap-x-[calc(var(--sp-col-gap)*2)]">
             {doctor.specializations.map((spec) => (
@@ -221,14 +220,14 @@ export default function DoctorPage() {
             {doctor.testimonials.map((t, i) => (
               <figure key={i} className="mid" style={{ margin: 0 }}>
                 <blockquote className="t-quote" style={{
-                  fontSize: 'var(--fs-lead)',
+                  fontSize: 'var(--fs-h2)',
                   color: '#0A1628',
-                  lineHeight: 1.5, margin: '0 0 20px',
+                  lineHeight: 1.2, margin: '0 0 20px',
                 }}>
-                  “{t.text}”
+                  “{t.line}”
                 </blockquote>
                 <figcaption>
-                  <p className="text-teal-dark" style={{ margin: '0 0 2px' }}>{t.outcome}</p>
+                  <p className="text-teal-dark" style={{ margin: '0 0 2px' }}>{t.outcome.split(' — ')[0]}</p>
                   <p className="t-small text-muted" style={{ margin: 0 }}>{t.name}, {t.age} años</p>
                 </figcaption>
               </figure>

@@ -75,12 +75,14 @@ export const doctors = [
       {
         name: 'Alejandro Ruiz',
         age: 34,
+        line: 'A los 8 meses ya estaba de vuelta en la cancha.',
         text: 'Después de romperme el LCA, pensé que no volvería a jugar fútbol. El Dr. Mendoza no solo reconstruyó mi rodilla, sino mi confianza. A los 8 meses ya estaba de vuelta en la cancha.',
         outcome: 'Reconstrucción de LCA — Vuelta al deporte en 8 meses',
       },
       {
         name: 'Patricia González',
         age: 58,
+        line: 'Recuperación rápida, sin dolor.',
         text: 'El dolor de rodilla me impedía subir escaleras. La operación de prótesis fue todo lo que el Dr. Mendoza prometió: recuperación rápida, sin dolor y resultados que superaron mis expectativas.',
         outcome: 'Prótesis total de rodilla — Sin dolor a los 3 meses',
       },
@@ -154,12 +156,14 @@ export const doctors = [
       {
         name: 'María Elena Cortés',
         age: 45,
+        line: 'Hoy nado 3 km diarios sin dolor.',
         text: 'El dolor en mi hombro me impedía hasta levantar el brazo. La Dra. Herrera diseñó un plan integral con PRP y rehabilitación. Hoy nado 3 km diarios sin dolor.',
         outcome: 'Tendinitis de hombro — Recuperación total en 4 meses',
       },
       {
         name: 'Marco Leyva',
         age: 22,
+        line: 'Me regresó más fuerte que antes.',
         text: 'Como corredor de élite, una lesión puede acabar con una carrera. La Dra. Herrera me trató con células madre y un protocolo que me regresó más fuerte que antes.',
         outcome: 'Tendinitis de Aquiles — Vuelta a competir en 5 meses',
       },
@@ -233,12 +237,14 @@ export const doctors = [
       {
         name: 'Fernando Castillo',
         age: 28,
+        line: 'En 4 meses volví al CrossFit.',
         text: 'El Dr. Guzmán realizó una cirugía de columna mínimamente invasiva que me cambió la vida. En 4 meses volví al CrossFit y logré mi mejor marca personal.',
         outcome: 'Hernia discal L4-L5 — Retorno al deporte en 4 meses',
       },
       {
         name: 'Carmen Valdez',
         age: 62,
+        line: 'En dos semanas ya caminaba sin bastón.',
         text: 'Llevaba 3 años con dolor que no me dejaba caminar más de una cuadra. Después de la cirugía, en dos semanas ya caminaba sin bastón. Es un profesional extraordinario.',
         outcome: 'Estenosis lumbar — Deambulación sin ayuda a las 2 semanas',
       },

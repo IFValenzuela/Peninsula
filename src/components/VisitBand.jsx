@@ -1,4 +1,4 @@
-import { ADDRESS, EMAIL, MAPS, PHONE, TEL, hours, whatsapp } from '../data/clinic';
+import { ADDRESS, MAPS, PHONE, TEL, hours, whatsapp } from '../data/clinic';
 import ActionButton from './ActionButton';
 import './bands.css';
 
@@ -23,8 +23,6 @@ export default function VisitBand() {
           {hours.map(([day, time]) => <div key={day}><dt>{day}</dt><dd>{time}</dd></div>)}
         </dl>
         <p>{ADDRESS}<br /><a href={MAPS} target="_blank" rel="noopener noreferrer" className="link-under">Cómo llegar</a></p>
-        <p><a href={`mailto:${EMAIL}`} className="link-under">{EMAIL}</a></p>
-        <p><b>En tu primera visita</b> trae tus radiografías o resonancias, si ya tienes, y la lista de tus medicamentos.</p>
       </div>
     </section>
   );

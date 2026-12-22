@@ -28,7 +28,7 @@ Subspecialists by joint, trained at Hospital for Special Surgery and Mayo Clinic
 
 ## Brand Commitments
 - Name and logo: Península OC, Orthopaedic Clinic (public/Logo.png, public/LogoWhite.png).
-- White and blue, professional and minimal. Not childish, not cluttered. Sections run from edge to edge, on solid grounds: white, one quiet pale tint, and navy at the end. Never gradients, fades, masks or glows on sections or photographs; photographs are sharp and cut square. Logo blue only for links and buttons. One button everywhere (src/components/ActionButton.jsx, chosen by the owner): solid fill, icon, what it does, a second line with what happens next, and a solid lower edge that sinks when pressed. Never outline or pill buttons; the second line must match where the link really goes. Lists start closed; nothing is preselected for the visitor. On phones, testimonials show one at a time. Text sits in a comfortable central column, never pinned to the left edge. On phones and tablets every heading, intro and quote is centred (class `mid`); only ruled rows, form fields and long biographies read from the left. No boxes, no floating cards, no 3D or invented concepts.
+- White and blue, professional and minimal. Not childish, not cluttered. Sections run from edge to edge, on solid grounds: white, one quiet pale tint, and navy at the end. Never gradients, fades, masks or glows on sections or photographs; photographs are sharp and cut square. Logo blue only for links and buttons. One button everywhere (src/components/ActionButton.jsx, chosen by the owner): solid fill, icon, what it does, a second line with what happens next, and a solid lower edge that sinks when pressed. Never outline or pill buttons; the second line must match where the link really goes. Lists start closed; nothing is preselected for the visitor. Testimonials show one patient, one sentence at a time, at every size. Text sits in a comfortable central column, never pinned to the left edge. On phones and tablets every heading, intro and quote is centred (class `mid`); only ruled rows, form fields and long biographies read from the left. No boxes, no floating cards, no 3D or invented concepts.
 - The hero photo (doctor at the clinic entrance) stays.
 
 ## Evidence on Hand
@@ -41,6 +41,8 @@ Subspecialists by joint, trained at Hospital for Special Surgery and Mayo Clinic
 2. The next step (call, WhatsApp, visit) is always in sight and never more than one tap away.
 3. Say who will see you and what will happen; specifics reassure more than adjectives.
 4. Calm is not empty: every screen carries something a patient needs.
+
+5. People scan; they do not read. Before showing any section, ask: would someone scrolling past stop for this? One idea per section, one sentence of support, no paragraph over about 20 words outside a doctor's biography. Patients speak in one sentence. When in doubt, remove. Never add text to fill space.
 
 ## Accessibility & Inclusion
 Many visitors are older adults: large type, strong contrast, large targets, visible labels, no information hidden behind hover, reduced motion respected.

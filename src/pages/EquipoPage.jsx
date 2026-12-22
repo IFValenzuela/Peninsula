@@ -2,9 +2,9 @@ import DoctorProfiles from '../components/DoctorProfiles'
 import PageHeader from '../components/PageHeader'
 
 const values = [
-    { title: 'Excelencia', desc: 'Nos mantenemos a la vanguardia con formación y certificación continua.' },
-    { title: 'Empatía', desc: 'Cada paciente recibe atención cálida, humana y personalizada.' },
-    { title: 'Integridad', desc: 'Transparencia total en diagnósticos, tratamientos y costos.' },
+    { title: 'Excelencia', desc: 'Formación y certificación continua.' },
+    { title: 'Empatía', desc: 'Atención cálida, humana y personalizada.' },
+    { title: 'Integridad', desc: 'Transparencia en diagnósticos, tratamientos y costos.' },
 ]
 
 export default function EquipoPage() {
@@ -13,7 +13,7 @@ export default function EquipoPage() {
             <PageHeader
                 kicker="Nuestro equipo"
                 title="Especialistas de clase mundial"
-                lead="Nuestros especialistas combinan formación internacional con un compromiso personal por tu bienestar y recuperación."
+                lead="Formación internacional, trato personal."
             />
 
             <DoctorProfiles heading={false} />

@@ -7,20 +7,21 @@
   transition: background-color .3s var(--ease-out-soft), border-color .3s var(--ease-out-soft), color .3s;
 }
 .hdr[data-solid] { background: #fff; border-color: var(--color-line); color: var(--color-ink); }
-.hdr-logo { display: grid; }
+.hdr-logo { display: grid; align-content: center; min-height: 44px; }
 .hdr-logo img { grid-area: 1 / 1; width: auto; height: var(--sp-logo); transition: opacity .3s; }
 .hdr:not([data-solid]) .hdr-logo img + img, .hdr[data-solid] .hdr-logo img:first-child { opacity: 0; }
 .hdr-toggle { justify-self: end; }
 .hdr-nav, .hdr-contact { display: none; }
 
-@media (min-width: 64rem) {
+/* Four links fit from tablets up, so they are simply there: the menu button is for phones */
+@media (min-width: 48rem) {
   .hdr { grid-template-columns: 1fr auto 1fr; }
   .hdr-logo { justify-self: start; }
   .hdr-toggle { display: none; }
   .hdr-nav, .hdr-contact { display: flex; align-items: center; font-size: var(--fs-nav); color: rgba(255, 255, 255, .88); }
   .hdr[data-solid] :is(.hdr-nav, .hdr-contact) { color: var(--color-muted); }
-  .hdr-nav { gap: clamp(1rem, 2.1vw, 2.5rem); }
-  .hdr-contact { justify-self: end; gap: 1.25rem; font-variant-numeric: tabular-nums; }
+  .hdr-nav { gap: clamp(1rem, 2.1vw, 2.5rem); white-space: nowrap; }
+  .hdr-contact { justify-self: end; gap: 1.25rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .hdr-contact a { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
   .hdr-contact svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .hdr-nav a { display: flex; align-items: center; min-height: 2.75rem; }
@@ -28,4 +29,9 @@
   :is(.hdr-nav, .hdr-contact) a:hover, .hdr-nav a[aria-current] { color: #fff; }
   .hdr[data-solid] :is(.hdr-nav, .hdr-contact) a:hover, .hdr[data-solid] .hdr-nav a[aria-current] { color: var(--color-ink); }
   .hdr-nav a[aria-current] { font-weight: 600; }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .hdr { grid-template-columns: auto 1fr auto; }
+  .hdr-nav { justify-self: center; }
+  .hdr-contact a:first-child { display: none; }
 }

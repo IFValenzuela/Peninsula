@@ -1,49 +1,38 @@
 .menu-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: max(2.75rem, 44px); padding: 0 .25rem; font-size: var(--fs-nav); font-weight: 600; color: inherit; cursor: pointer; }
 .menu-toggle svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 
-.menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 var(--sp-gutter) 1.5rem; border: 0; background: var(--color-mist); color: var(--color-ink); overflow-y: auto; overscroll-behavior: contain; }
-.menu[open] { display: flex; flex-direction: column; animation: menu-in .32s var(--ease-out-soft); }
+.menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-ink); color: #fff; overflow-y: auto; overscroll-behavior: contain; }
+.menu[open] { display: grid; grid-template-rows: auto 1fr auto; }
 .menu::backdrop { background: none; }
-@keyframes menu-in { from { transform: translateY(-1rem); opacity: 0; } }
 
-/* Same bar as the page behind it, so only the word beside the icon changes */
-.menu-top { flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--sp-header); }
+/* The same bar as the header behind it */
+.menu-top { display: flex; align-items: center; justify-content: space-between; height: var(--sp-header); padding-inline: var(--sp-gutter); border-bottom: 1px solid transparent; }
+.menu-top a { display: grid; align-content: center; min-height: 44px; }
 .menu-top img { width: auto; height: var(--sp-logo); }
+.menu-top path { transform-origin: 12px 12px; }
+.menu-top path:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.menu-top path:nth-child(2) { opacity: 0; }
+.menu-top path:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
 
-.menu a { transition: color .2s; }
-.menu nav a:hover, .menu nav a[aria-current] { color: var(--color-primary); }
-/* The pages take the height there is, so the menu is full on a tall screen and still fits a short one */
-.menu-pages { flex: 1 0 auto; display: flex; flex-direction: column; max-height: 26rem; margin-top: min(1rem, 2dvh); }
-.menu-pages a { flex: 1; display: flex; align-items: center; min-height: 3.25rem; border-top: 1px solid #CBD5DE; font: 500 2.25rem/1.15 var(--font-serif); letter-spacing: -.02em; }
-.menu-pages a:last-child { border-bottom: 1px solid #CBD5DE; }
-.menu-zones { display: grid; grid-template-columns: repeat(3, 1fr); margin-block: min(1.25rem, 2dvh); }
-.menu-zones p { grid-column: 1 / -1; font-size: var(--fs-small); color: var(--color-muted); }
-.menu-zones a { display: flex; align-items: center; min-height: max(2.75rem, 44px); font-weight: 600; }
-.menu-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; margin-top: auto; }
-.menu-actions .btn { padding-inline: .25rem; gap: .625rem; }
-.menu-actions .btn svg { width: 1.375rem; }
+/* The names share the height between the bar and the button, so the screen is always composed */
+.menu-pages { display: grid; justify-items: center; align-content: center; row-gap: clamp(0rem, 2.4dvh, 2rem); padding-block: .5rem; }
+.menu-pages a { display: flex; align-items: center; min-height: max(3.375rem, 44px); padding-inline: 1rem; font: 500 2.25rem/1.15 var(--font-serif); letter-spacing: -.02em; }
+.menu-pages a[aria-current] { color: #A9CBEA; }
 
-/* Small phones held sideways: the pages in two columns */
-@media (min-width: 30rem) and (max-width: 47.99rem) and (max-height: 30rem) {
-  .menu-pages { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
-  .menu-pages a { font-size: 1.75rem; }
-  .menu-pages a:nth-child(3) { border-bottom: 1px solid #CBD5DE; }
-  .menu-zones { grid-template-columns: repeat(6, auto); align-items: center; }
-  .menu-zones p { grid-column: auto; }
-}
+.menu-contact { display: grid; justify-items: center; gap: .875rem; padding: 0 var(--sp-gutter) clamp(.75rem, 5dvh, 3rem); }
+.menu-contact .link-under { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
 
-/* Tablets, and larger phones held sideways: pages on one side; shortcuts and buttons on the other */
-@media (min-width: 48rem) {
-  .menu { padding-bottom: clamp(1.25rem, 6dvh, 4rem); }
-  .menu[open] { display: grid; grid-template: auto 1fr auto / 1.35fr 1fr; column-gap: calc(var(--sp-col-gap) * 1.6); }
-  .menu-top { grid-column: 1 / -1; }
-  .menu-pages { grid-row: 2 / 4; max-height: none; margin-top: min(3rem, 4dvh); }
-  .menu-pages a { font-size: clamp(1.75rem, min(8dvh, 5.6vw), 4rem); white-space: nowrap; }
-  .menu-zones { align-content: start; margin-top: calc(min(3rem, 4dvh) + .5rem); }
-  .menu-actions { margin-bottom: 0; }
-}
-@media (min-width: 48rem) and (min-height: 37.5rem) {
-  .menu-zones { grid-template-columns: 1fr; }
-  .menu-zones p { margin-bottom: .75rem; font-size: var(--fs-lead); }
-  .menu-zones a { min-height: 3.75rem; font-size: 1.375rem; }
+/* Appears in place; the names settle one after another and the bars close into an X */
+.menu[open] { animation: menu-in .2s ease-out; }
+.menu[open] .menu-pages a { animation: menu-rise .6s var(--ease-out-soft) calc(.04s + var(--i) * .05s) both; }
+.menu[open] .menu-contact { animation: menu-rise .6s var(--ease-out-soft) .26s both; }
+.menu[open] .menu-top path { animation: menu-bars .4s var(--ease-out-soft) backwards; }
+@keyframes menu-in { from { opacity: 0; } }
+@keyframes menu-rise { from { transform: translateY(1.25rem); opacity: 0; } }
+@keyframes menu-bars { from { transform: none; opacity: 1; } }
+
+/* Phones held sideways */
+@media (max-height: 30rem) and (min-width: 30rem) {
+  .menu-pages { grid-template-columns: repeat(2, auto); justify-content: center; column-gap: 4rem; }
+  .menu-contact { grid-template-columns: auto auto; align-items: center; justify-content: center; gap: 2rem; }
 }

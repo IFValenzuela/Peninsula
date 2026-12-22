@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
 import ActionButton from '../components/ActionButton';
 import VisitBand from '../components/VisitBand';
-import { whatsapp, zones } from '../data/clinic';
+import { whatsapp } from '../data/clinic';
 
-const reasons = [...zones, 'Medicina deportiva', 'No estoy seguro'];
+const reasons = ['Rodilla', 'Hombro', 'Cadera', 'Columna', 'Pie y tobillo', 'Medicina deportiva', 'No estoy seguro'];
 
 const bring = [
   { what: 'Tus estudios', detail: 'Radiografías o resonancias, si ya tienes.' },

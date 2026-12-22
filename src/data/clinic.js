@@ -21,6 +21,3 @@ export const pages = [
   { label: 'Testimonios', to: '/testimonios' },
   { label: 'Contacto', to: '/contacto' },
 ];
-
-// Names must match the areas in TriageWidget.jsx: the menu opens one of them on /especialidades
-export const zones = ['Rodilla', 'Hombro', 'Cadera', 'Columna', 'Pie y tobillo'];

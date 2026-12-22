@@ -1,5 +1,5 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useReveal } from '../hooks/useReveal';
 import { whatsapp } from '../data/clinic';
 import { doctors } from '../data/doctors';
@@ -71,21 +71,6 @@ export default function TriageWidget({ heading = true }) {
   const [ref, style] = useReveal();
   const [open, setOpen] = useState(-1);
   const held = useRef(null);
-  const list = useRef(null);
-
-  // Arriving from the menu with an area already chosen: open it and bring it into view
-  const { state, key } = useLocation();
-  const asked = bodyParts.findIndex((p) => p.name === state?.zone);
-  const [visit, setVisit] = useState(null);
-  if (visit !== key) {
-    setVisit(key);
-    if (asked >= 0) setOpen(asked);
-  }
-  useEffect(() => {
-    if (asked < 0) return undefined;
-    const t = setTimeout(() => list.current.children[asked].scrollIntoView({ behavior: 'instant' }), 0);
-    return () => clearTimeout(t);
-  }, [asked, key]);
 
   const pick = (i) => (e) => {
     held.current = { el: e.currentTarget, top: e.currentTarget.getBoundingClientRect().top };
@@ -107,7 +92,7 @@ export default function TriageWidget({ heading = true }) {
           <h2 className="t-section">Área de atención</h2>
           <p className="t-lead text-ink-soft">Elige dónde te duele y te decimos con quién ir.</p>
         </div>
-        <ul className="area-list" ref={list}>
+        <ul className="area-list">
           {bodyParts.map((part, i) => <Area key={part.name} part={part} open={open === i} onPick={pick(i)} />)}
         </ul>
       </div>

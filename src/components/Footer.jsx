@@ -22,6 +22,7 @@ const footerLinks = {
     ],
 };
 
+// Phone, address and hours are in the contact band right above, so the footer does not repeat them
 export default function Footer() {
     return (
         <footer style={{ background: 'var(--color-navy)', color: 'rgba(255,255,255,.72)' }}>
@@ -39,6 +40,10 @@ export default function Footer() {
                     gap: 40px var(--sp-col-gap);
                 }
                 .ft-main-grid > .ft-brand { grid-column: 1 / -1; }
+                @media (max-width: 639px) {
+                    /* The longest list stands beside the two short ones */
+                    .ft-main-grid > :nth-child(2) { grid-row: 2 / span 2; }
+                }
                 @media (min-width: 640px) {
                     .ft-main-grid {
                         grid-template-columns: repeat(3, 1fr);
@@ -66,14 +71,9 @@ export default function Footer() {
                     <Link to="/" aria-label="Península OC, inicio" style={{ display: 'inline-block' }}>
                         <img src="/Logo.png" alt="Península OC" width="1600" height="339" style={{ height: 'calc(var(--sp-logo) * 1.1)', width: 'auto', display: 'block' }} />
                     </Link>
-                    <p style={{ fontSize: 'var(--fs-small)', margin: '20px 0 24px', maxWidth: '34ch', lineHeight: 1.6 }}>
+                    <p style={{ fontSize: 'var(--fs-small)', margin: '20px 0 0', maxWidth: '34ch', lineHeight: 1.6 }}>
                         Traumatología, ortopedia y terapia física en Mexicali, Baja California.
                     </p>
-                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-                        <li><a href="tel:6865510099" className="ft-link" style={{ fontVariantNumeric: 'tabular-nums' }}>686 551 0099</a></li>
-                        <li><a href="mailto:recepcion.peninsulaoc@gmail.com" className="ft-link">recepcion.peninsulaoc@gmail.com</a></li>
-                        <li><a href="https://maps.google.com/?q=Av+Reforma+1089+Mexicali+Mexico" target="_blank" rel="noopener noreferrer" className="ft-link">Av. Reforma #1089 Esq. Calle C, Mexicali</a></li>
-                    </ul>
                 </div>
 
                 {/* Link columns */}

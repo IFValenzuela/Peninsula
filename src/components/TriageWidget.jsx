@@ -37,7 +37,9 @@ function Area({ part, open, onPick }) {
   return (
     <li className="area" data-open={open || undefined}>
       <h3>
-        <button type="button" className="area-head t-row" aria-expanded={open} aria-controls={id} onClick={onPick}>{part.name}</button>
+        <button type="button" className="area-head t-row" aria-expanded={open} aria-controls={id} onClick={onPick}>
+          {part.name}<span className="area-hint">{part.conditions}</span>
+        </button>
       </h3>
       <div className="area-body" id={id} hidden={!open}>
         <p className="area-what">{part.conditions}</p>
@@ -61,17 +63,16 @@ function Area({ part, open, onPick }) {
   );
 }
 
-// Wide screens: names on the left, the chosen area on the right. Phones: each name opens in place.
+// A closed list: nothing opens until the visitor picks, and only one is open at a time.
 // heading={false} on /especialidades, where the page title already says it
 export default function TriageWidget({ heading = true }) {
   const [ref, style] = useReveal();
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(-1);
   const held = useRef(null);
 
   const pick = (i) => (e) => {
     held.current = { el: e.currentTarget, top: e.currentTarget.getBoundingClientRect().top };
-    const wide = window.matchMedia('(min-width: 62rem)').matches;
-    setOpen((was) => (was === i && !wide ? -1 : i));
+    setOpen((was) => (was === i ? -1 : i));
   };
 
   // Closing the area above must not move the name that was just tapped

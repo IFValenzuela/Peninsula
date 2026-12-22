@@ -28,7 +28,7 @@ Subspecialists by joint, trained at Hospital for Special Surgery and Mayo Clinic
 
 ## Brand Commitments
 - Name and logo: Península OC, Orthopaedic Clinic (public/Logo.png, public/LogoWhite.png).
-- White and blue, professional and minimal. Not childish, not cluttered. Sections run from edge to edge, on solid grounds: white, one quiet pale tint, and navy at the end. Never gradients, fades, masks or glows on sections or photographs; photographs are sharp and cut square. Logo blue only for links and buttons. Text sits in a comfortable central column, never pinned to the left edge. No boxes, no floating cards, no 3D or invented concepts.
+- White and blue, professional and minimal. Not childish, not cluttered. Sections run from edge to edge, on solid grounds: white, one quiet pale tint, and navy at the end. Never gradients, fades, masks or glows on sections or photographs; photographs are sharp and cut square. Logo blue only for links and buttons. Lists start closed; nothing is preselected for the visitor. On phones, testimonials show one at a time. Text sits in a comfortable central column, never pinned to the left edge. No boxes, no floating cards, no 3D or invented concepts.
 - The hero photo (doctor at the clinic entrance) stays.
 
 ## Evidence on Hand

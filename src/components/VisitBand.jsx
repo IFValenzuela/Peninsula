@@ -14,15 +14,15 @@ export default function VisitBand() {
       </div>
       <div className="visit-text">
         <h2 className="t-section">¿Listo para recuperar tu vida activa?</h2>
-        <a href={TEL} className="visit-phone">{PHONE}</a>
         <div className="visit-actions">
-          <a href={whatsapp()} target="_blank" rel="noopener noreferrer" className="btn btn-light">Escribir por WhatsApp</a>
-          <a href={MAPS} target="_blank" rel="noopener noreferrer" className="btn btn-line-light">Cómo llegar</a>
+          <a href={TEL} className="btn btn-light">Llamar al {PHONE}</a>
+          <a href={whatsapp()} target="_blank" rel="noopener noreferrer" className="btn btn-line-light">Escribir por WhatsApp</a>
         </div>
         <dl>
           {hours.map(([day, time]) => <div key={day}><dt>{day}</dt><dd>{time}</dd></div>)}
         </dl>
-        <p>{ADDRESS}<br /><a href={`mailto:${EMAIL}`} className="link-under">{EMAIL}</a></p>
+        <p>{ADDRESS}<br /><a href={MAPS} target="_blank" rel="noopener noreferrer" className="link-under">Cómo llegar</a></p>
+        <p><a href={`mailto:${EMAIL}`} className="link-under">{EMAIL}</a></p>
         <p><b>En tu primera visita</b> trae tus radiografías o resonancias, si ya tienes, y la lista de tus medicamentos.</p>
       </div>
     </section>

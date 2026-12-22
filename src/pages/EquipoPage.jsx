@@ -1,37 +1,18 @@
-import DoctorProfiles from '../components/DoctorProfiles'
-import PageHeader from '../components/PageHeader'
-
-const values = [
-    { title: 'Excelencia', desc: 'Nos mantenemos a la vanguardia con formación y certificación continua.' },
-    { title: 'Empatía', desc: 'Cada paciente recibe atención cálida, humana y personalizada.' },
-    { title: 'Integridad', desc: 'Transparencia total en diagnósticos, tratamientos y costos.' },
-]
+import PageTop from '../components/PageTop'
+import Team from '../components/Team'
+import Visit from '../components/Visit'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 export default function EquipoPage() {
-    return (
-        <>
-            <PageHeader
-                kicker="Nuestro equipo"
-                title="Especialistas de clase mundial"
-                lead="Nuestros especialistas combinan formación internacional con un compromiso personal por tu bienestar y recuperación."
-            />
-
-            <DoctorProfiles />
-
-            {/* Values section */}
-            <section className="py-20 md:py-28 bg-mist">
-                <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-                    <h2 className="t-section mb-10 md:mb-14">Nuestros valores</h2>
-                    <div className="grid md:grid-cols-3 gap-x-10 gap-y-10">
-                        {values.map((v) => (
-                            <div key={v.title} className="border-t border-ink/15 pt-6">
-                                <h3 className="t-card">{v.title}</h3>
-                                <p className="t-small text-muted mt-2 max-w-[34ch]">{v.desc}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-        </>
-    )
+  usePageMeta(
+    'Médicos ortopedistas en Mexicali | Península OC',
+    'Conoce a los médicos de Península OC, su formación y lo que atienden. Agenda tu cita por WhatsApp.',
+  )
+  return (
+    <>
+      <PageTop title="Nuestro equipo" lead="La formación de cada médico y en qué te puede ayudar." zone="hombro" />
+      <div className="pt-[var(--inset)]"><Team heading="h2" /></div>
+      <Visit />
+    </>
+  )
 }

@@ -1,47 +1,40 @@
+import { useRef } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import ScrollToTop from './components/ScrollToTop'
 import Header from './components/Header'
 import Footer from './components/Footer'
-import WhatsAppButton from './components/WhatsAppButton'
+import ActionBar from './components/ActionBar'
 import HomePage from './pages/HomePage'
 import EquipoPage from './pages/EquipoPage'
+import DoctorPage from './pages/DoctorPage'
 import EspecialidadesPage from './pages/EspecialidadesPage'
 import TestimoniosPage from './pages/TestimoniosPage'
 import ContactoPage from './pages/ContactoPage'
-import DoctorPage from './pages/DoctorPage'
-
-// Scroll to top on every navigation
-function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
-  return null
-}
-
-function Layout({ children }) {
-  return (
-    <div className="min-h-screen">
-      <Header />
-      <main>{children}</main>
-      <Footer />
-      <WhatsAppButton />
-    </div>
-  )
-}
+import NotFoundPage from './pages/NotFoundPage'
+import { SHOW_TESTIMONIALS } from './data/clinic'
+import { useReveals } from './hooks/useReveals'
 
 export default function App() {
+  const main = useRef(null)
+  useReveals(main, useLocation().pathname)
   return (
     <>
+      <a href="#contenido" className="skip-link btn btn-blue">Saltar al contenido</a>
+      <Header />
+      <main ref={main} id="contenido" tabIndex={-1} className="outline-none">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/equipo" element={<EquipoPage />} />
+          <Route path="/equipo/:slug" element={<DoctorPage />} />
+          <Route path="/especialidades" element={<EspecialidadesPage />} />
+          {SHOW_TESTIMONIALS && <Route path="/testimonios" element={<TestimoniosPage />} />}
+          <Route path="/contacto" element={<ContactoPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+      <Footer />
+      <ActionBar />
       <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Layout><HomePage /></Layout>} />
-        <Route path="/equipo" element={<Layout><EquipoPage /></Layout>} />
-        <Route path="/equipo/:slug" element={<Layout><DoctorPage /></Layout>} />
-        <Route path="/especialidades" element={<Layout><EspecialidadesPage /></Layout>} />
-        <Route path="/testimonios" element={<Layout><TestimoniosPage /></Layout>} />
-        <Route path="/contacto" element={<Layout><ContactoPage /></Layout>} />
-      </Routes>
     </>
   )
 }

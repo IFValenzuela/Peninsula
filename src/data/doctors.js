@@ -1,11 +1,16 @@
 export const doctors = [
   {
     id: 'carlos-mendoza-rivera',
+    shortName: 'Dr. Mendoza',
+    photo: 'mendoza',
+    trainedAt: 'Hospital for Special Surgery, Nueva York',
+    summary:
+      'Opera y trata rodillas: ligamentos, menisco, cartílago y prótesis. Se formó en cirugía de rodilla y artroscopía en el Hospital for Special Surgery, en Nueva York.',
+    cedula: '', // cédula profesional: se muestra en el perfil en cuanto la escribas
     name: 'Dr. Carlos Mendoza Rivera',
     surnames: 'Mendoza Rivera',
     title: 'Dr.',
     specialty: 'Cirugía de rodilla y artroscopía',
-    image: '/doctor-1.webp',
     // Brief credentials (used in cards)
     credentials: [
       { label: 'Fellow — HSS, Nueva York', icon: 'academic' },
@@ -34,12 +39,12 @@ export const doctors = [
       },
       {
         institution: 'Hospital General de México',
-        degree: 'Residencia — Traumatología y Ortopedia',
+        degree: 'Residencia en Traumatología y Ortopedia',
         year: '2007',
       },
       {
         institution: 'Hospital for Special Surgery, Nueva York',
-        degree: 'Fellowship — Cirugía de Rodilla y Artroscopía',
+        degree: 'Fellowship en Cirugía de Rodilla y Artroscopía',
         year: '2009',
       },
       {
@@ -50,10 +55,10 @@ export const doctors = [
     ],
     // Certifications
     certifications: [
-      'Consejo Mexicano de Ortopedia y Traumatología — Vigente',
-      'AOSSM — American Orthopaedic Society for Sports Medicine',
-      'ISAKOS — Arthroscopy, Knee Surgery & Orthopaedic Sports Medicine',
-      'Sociedad Mexicana de Artroscopía — Miembro Activo',
+      'Consejo Mexicano de Ortopedia y Traumatología, vigente',
+      'AOSSM, American Orthopaedic Society for Sports Medicine',
+      'ISAKOS, Arthroscopy, Knee Surgery & Orthopaedic Sports Medicine',
+      'Sociedad Mexicana de Artroscopía, miembro activo',
     ],
     // Clinical specializations
     specializations: [
@@ -72,13 +77,13 @@ export const doctors = [
         name: 'Alejandro Ruiz',
         age: 34,
         text: 'Después de romperme el LCA, pensé que no volvería a jugar fútbol. El Dr. Mendoza no solo reconstruyó mi rodilla, sino mi confianza. A los 8 meses ya estaba de vuelta en la cancha.',
-        outcome: 'Reconstrucción de LCA — Vuelta al deporte en 8 meses',
+        outcome: 'Reconstrucción de LCA. Vuelta al deporte en 8 meses',
       },
       {
         name: 'Patricia González',
         age: 58,
         text: 'El dolor de rodilla me impedía subir escaleras. La operación de prótesis fue todo lo que el Dr. Mendoza prometió: recuperación rápida, sin dolor y resultados que superaron mis expectativas.',
-        outcome: 'Prótesis total de rodilla — Sin dolor a los 3 meses',
+        outcome: 'Prótesis total de rodilla. Sin dolor a los 3 meses',
       },
     ],
     languages: ['Español', 'Inglés'],
@@ -87,11 +92,16 @@ export const doctors = [
 
   {
     id: 'ana-sofia-herrera',
+    shortName: 'Dra. Herrera',
+    photo: 'herrera',
+    trainedAt: 'Instituto Nacional de Rehabilitación, CDMX',
+    summary:
+      'Trata lesiones de músculo y tendón, y acompaña el regreso al deporte después de una lesión o una cirugía. Es especialista en medicina del deporte por el Instituto Nacional de Rehabilitación.',
+    cedula: '', // cédula profesional: se muestra en el perfil en cuanto la escribas
     name: 'Dra. Ana Sofía Herrera',
     surnames: 'Herrera',
     title: 'Dra.',
     specialty: 'Medicina deportiva y rehabilitación',
-    image: '/doctor-2.webp',
     credentials: [
       { label: 'Médico de la Selección Nacional', icon: 'academic' },
       { label: 'Especialista en PRP y células madre', icon: 'shield' },
@@ -131,10 +141,10 @@ export const doctors = [
       },
     ],
     certifications: [
-      'FIFA Medical Centre of Excellence — Certificada',
-      'Federación Mexicana de Medicina del Deporte — Miembro Titular',
-      'AMMD — Asociación Mexicana de Medicina del Deporte',
-      'Ultrasonografía Músculo-Esquelética — Certificada',
+      'FIFA Medical Centre of Excellence, certificada',
+      'Federación Mexicana de Medicina del Deporte, miembro titular',
+      'AMMD, Asociación Mexicana de Medicina del Deporte',
+      'Ultrasonografía Músculo-Esquelética, certificada',
     ],
     specializations: [
       'Medicina regenerativa: PRP y células madre mesenquimales',
@@ -151,13 +161,13 @@ export const doctors = [
         name: 'María Elena Cortés',
         age: 45,
         text: 'El dolor en mi hombro me impedía hasta levantar el brazo. La Dra. Herrera diseñó un plan integral con PRP y rehabilitación. Hoy nado 3 km diarios sin dolor.',
-        outcome: 'Tendinitis de hombro — Recuperación total en 4 meses',
+        outcome: 'Tendinitis de hombro. Recuperación total en 4 meses',
       },
       {
         name: 'Marco Leyva',
         age: 22,
         text: 'Como corredor de élite, una lesión puede acabar con una carrera. La Dra. Herrera me trató con células madre y un protocolo que me regresó más fuerte que antes.',
-        outcome: 'Tendinitis de Aquiles — Vuelta a competir en 5 meses',
+        outcome: 'Tendinitis de Aquiles. Vuelta a competir en 5 meses',
       },
     ],
     languages: ['Español', 'Inglés', 'Francés (básico)'],
@@ -166,11 +176,16 @@ export const doctors = [
 
   {
     id: 'roberto-guzman-perez',
+    shortName: 'Dr. Guzmán',
+    photo: 'guzman',
+    trainedAt: 'Mayo Clinic, Rochester',
+    summary:
+      'Trata hernias de disco, estenosis y deformidades de la columna. Se formó en cirugía de columna en Mayo Clinic, en Rochester, Minnesota.',
+    cedula: '', // cédula profesional: se muestra en el perfil en cuanto la escribas
     name: 'Dr. Roberto Guzmán Pérez',
     surnames: 'Guzmán Pérez',
     title: 'Dr.',
     specialty: 'Cirugía de columna y mínima invasión',
-    image: '/doctor-3.webp',
     credentials: [
       { label: 'Fellow — Mayo Clinic', icon: 'academic' },
       { label: 'Especialista en cirugía robótica', icon: 'shield' },
@@ -195,12 +210,12 @@ export const doctors = [
       },
       {
         institution: 'Hospital Español de México',
-        degree: 'Residencia — Traumatología y Ortopedia',
+        degree: 'Residencia en Traumatología y Ortopedia',
         year: '2009',
       },
       {
         institution: 'Mayo Clinic, Rochester MN',
-        degree: 'Fellowship — Cirugía de Columna',
+        degree: 'Fellowship en Cirugía de Columna',
         year: '2011',
       },
       {
@@ -210,13 +225,13 @@ export const doctors = [
       },
     ],
     certifications: [
-      'Consejo Mexicano de Ortopedia y Traumatología — Vigente',
-      'North American Spine Society (NASS) — Miembro Activo',
-      'AO Spine — Instructor Certificado',
-      'Cirugía Robótica Mazor X — Certificado',
+      'Consejo Mexicano de Ortopedia y Traumatología, vigente',
+      'North American Spine Society (NASS), miembro activo',
+      'AO Spine, instructor certificado',
+      'Cirugía Robótica Mazor X, certificado',
     ],
     specializations: [
-      'Hernia discal lumbar y cervical — mínima invasión',
+      'Hernia discal lumbar y cervical, mínima invasión',
       'Estenosis del canal medular',
       'Cirugía robótica de columna (Mazor X)',
       'Fusión espinal mínimamente invasiva (MIS-TLIF)',
@@ -230,13 +245,13 @@ export const doctors = [
         name: 'Fernando Castillo',
         age: 28,
         text: 'El Dr. Guzmán realizó una cirugía de columna mínimamente invasiva que me cambió la vida. En 4 meses volví al CrossFit y logré mi mejor marca personal.',
-        outcome: 'Hernia discal L4-L5 — Retorno al deporte en 4 meses',
+        outcome: 'Hernia discal L4-L5. Retorno al deporte en 4 meses',
       },
       {
         name: 'Carmen Valdez',
         age: 62,
         text: 'Llevaba 3 años con dolor que no me dejaba caminar más de una cuadra. Después de la cirugía, en dos semanas ya caminaba sin bastón. Es un profesional extraordinario.',
-        outcome: 'Estenosis lumbar — Deambulación sin ayuda a las 2 semanas',
+        outcome: 'Estenosis lumbar. Deambulación sin ayuda a las 2 semanas',
       },
     ],
     languages: ['Español', 'Inglés'],
@@ -247,3 +262,6 @@ export const doctors = [
 export function getDoctorBySlug(slug) {
   return doctors.find((d) => d.id === slug) || null;
 }
+
+// Orden alfabético por apellido: nadie aparece antes por jerarquía
+export const doctorsAZ = [...doctors].sort((a, b) => a.surnames.localeCompare(b.surnames, 'es'));

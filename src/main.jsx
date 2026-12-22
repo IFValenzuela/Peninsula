@@ -6,7 +6,8 @@ import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* false: necesario para que TransitionLink capture la página nueva y no la anterior */}
+    <BrowserRouter unstable_useTransitions={false}>
       <App />
     </BrowserRouter>
   </StrictMode>,

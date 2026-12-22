@@ -1,31 +1,49 @@
-.menu-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .25rem; font-size: var(--fs-nav); font-weight: 600; color: inherit; cursor: pointer; }
+.menu-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: max(2.75rem, 44px); padding: 0 .25rem; font-size: var(--fs-nav); font-weight: 600; color: inherit; cursor: pointer; }
 .menu-toggle svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 
-.menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: var(--color-ink); overflow-y: auto; overscroll-behavior: contain; }
+.menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 var(--sp-gutter) 1.5rem; border: 0; background: var(--color-mist); color: var(--color-ink); overflow-y: auto; overscroll-behavior: contain; }
 .menu[open] { display: flex; flex-direction: column; animation: menu-in .32s var(--ease-out-soft); }
 .menu::backdrop { background: none; }
-@keyframes menu-in { from { transform: translateY(-1.5rem); opacity: 0; } }
+@keyframes menu-in { from { transform: translateY(-1rem); opacity: 0; } }
 
-.menu-close { position: absolute; z-index: 1; right: var(--sp-gutter); top: calc((var(--sp-header) - 2.75rem) / 2); padding: 0 .75rem 0 1rem; border-radius: 8px; background: #fff; }
-.menu-photo { flex: 1 1 0; min-height: 5.5rem; width: 100%; object-fit: cover; object-position: 70% 38%; }
-.menu-body { flex: none; display: flex; flex-direction: column; padding: .75rem var(--sp-gutter) 1.75rem; }
-.menu nav a { display: flex; align-items: center; min-height: 3.875rem; border-bottom: 1px solid var(--color-line); font: 500 1.75rem/1.2 var(--font-serif); letter-spacing: -.02em; color: var(--color-ink); transition: color .2s; }
+/* Same bar as the page behind it, so only the word beside the icon changes */
+.menu-top { flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--sp-header); }
+.menu-top img { width: auto; height: var(--sp-logo); }
+
+.menu a { transition: color .2s; }
 .menu nav a:hover, .menu nav a[aria-current] { color: var(--color-primary); }
-.menu-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; margin-top: 1.5rem; }
+/* The pages take the height there is, so the menu is full on a tall screen and still fits a short one */
+.menu-pages { flex: 1 0 auto; display: flex; flex-direction: column; max-height: 26rem; margin-top: min(1rem, 2dvh); }
+.menu-pages a { flex: 1; display: flex; align-items: center; min-height: 3.25rem; border-top: 1px solid #CBD5DE; font: 500 2.25rem/1.15 var(--font-serif); letter-spacing: -.02em; }
+.menu-pages a:last-child { border-bottom: 1px solid #CBD5DE; }
+.menu-zones { display: grid; grid-template-columns: repeat(3, 1fr); margin-block: min(1.25rem, 2dvh); }
+.menu-zones p { grid-column: 1 / -1; font-size: var(--fs-small); color: var(--color-muted); }
+.menu-zones a { display: flex; align-items: center; min-height: max(2.75rem, 44px); font-weight: 600; }
+.menu-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; margin-top: auto; }
 .menu-actions .btn { padding-inline: .25rem; gap: .625rem; }
 .menu-actions .btn svg { width: 1.375rem; }
 
-@media (min-width: 48rem) {
-  .menu[open] { flex-direction: row; }
-  .menu-photo { flex: 0 0 50%; width: 50%; height: 100%; object-position: 80% 20%; }
-  .menu-body { flex: 1; justify-content: safe center; padding: var(--sp-header) var(--sp-gutter) 2rem calc(var(--sp-col-gap) * 1.6); }
-  .menu nav a { min-height: 4.75rem; font-size: 2.25rem; }
+/* Small phones held sideways: the pages in two columns */
+@media (min-width: 30rem) and (max-width: 47.99rem) and (max-height: 30rem) {
+  .menu-pages { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+  .menu-pages a { font-size: 1.75rem; }
+  .menu-pages a:nth-child(3) { border-bottom: 1px solid #CBD5DE; }
+  .menu-zones { grid-template-columns: repeat(6, auto); align-items: center; }
+  .menu-zones p { grid-column: auto; }
 }
-/* Phones held sideways: the pages in two columns so nothing needs scrolling */
-@media (min-width: 30rem) and (max-height: 30rem) {
-  .menu[open] { flex-direction: row; }
-  .menu-photo { flex: 0 0 34%; width: 34%; height: 100%; }
-  .menu-body { flex: 1; justify-content: safe center; padding: 4rem var(--sp-gutter) 1rem; }
-  .menu nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
-  .menu nav a { min-height: 3.25rem; font-size: 1.5rem; }
+
+/* Tablets, and larger phones held sideways: pages on one side; shortcuts and buttons on the other */
+@media (min-width: 48rem) {
+  .menu { padding-bottom: clamp(1.25rem, 6dvh, 4rem); }
+  .menu[open] { display: grid; grid-template: auto 1fr auto / 1.35fr 1fr; column-gap: calc(var(--sp-col-gap) * 1.6); }
+  .menu-top { grid-column: 1 / -1; }
+  .menu-pages { grid-row: 2 / 4; max-height: none; margin-top: min(3rem, 4dvh); }
+  .menu-pages a { font-size: clamp(1.75rem, min(8dvh, 5.6vw), 4rem); white-space: nowrap; }
+  .menu-zones { align-content: start; margin-top: calc(min(3rem, 4dvh) + .5rem); }
+  .menu-actions { margin-bottom: 0; }
+}
+@media (min-width: 48rem) and (min-height: 37.5rem) {
+  .menu-zones { grid-template-columns: 1fr; }
+  .menu-zones p { margin-bottom: .75rem; font-size: var(--fs-lead); }
+  .menu-zones a { min-height: 3.75rem; font-size: 1.375rem; }
 }

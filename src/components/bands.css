@@ -19,6 +19,7 @@
 /* Áreas: a closed list; each row opens in place */
 .area-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent); }
 .area { border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent); }
+.area { scroll-margin-top: calc(var(--sp-header) + 1.5rem); }
 .area h3 { margin: 0; font: inherit; letter-spacing: normal; }
 .area-head { position: relative; display: block; width: 100%; padding: 1.15rem 3rem 1.15rem 0; text-align: left; color: var(--color-ink); cursor: pointer; transition: color .25s var(--ease-out-soft); }
 .area-head:hover, .area[data-open] .area-head { color: var(--color-primary); }

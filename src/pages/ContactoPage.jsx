@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
 import ActionButton from '../components/ActionButton';
 import VisitBand from '../components/VisitBand';
-import { whatsapp } from '../data/clinic';
+import { whatsapp, zones } from '../data/clinic';
 
-const zones = ['Rodilla', 'Hombro', 'Cadera', 'Columna', 'Pie y tobillo', 'Medicina deportiva', 'No estoy seguro'];
+const reasons = [...zones, 'Medicina deportiva', 'No estoy seguro'];
 
 const bring = [
   { what: 'Tus estudios', detail: 'Radiografías o resonancias, si ya tienes.' },
@@ -40,7 +40,7 @@ export default function ContactoPage() {
             <label>¿Dónde te duele?
               <select className="field" value={form.zone} onChange={set('zone')}>
                 <option value="">Elige una zona</option>
-                {zones.map((z) => <option key={z}>{z}</option>)}
+                {reasons.map((z) => <option key={z}>{z}</option>)}
               </select>
             </label>
             <label>¿Qué sientes?<textarea rows={3} className="field" value={form.text} onChange={set('text')} /></label>

@@ -19,10 +19,10 @@ export default function EquipoPage() {
             <DoctorProfiles />
 
             {/* Values section */}
-            <section className="py-20 md:py-28 bg-mist">
-                <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-                    <h2 className="t-section mb-10 md:mb-14">Nuestros valores</h2>
-                    <div className="grid md:grid-cols-3 gap-x-10 gap-y-10">
+            <section className="sec bg-mist">
+                <div className="wrap">
+                    <h2 className="t-section head-gap">Nuestros valores</h2>
+                    <div className="grid md:grid-cols-3 gap-x-[var(--sp-col-gap)] gap-y-10">
                         {values.map((v) => (
                             <div key={v.title} className="border-t border-ink/15 pt-6">
                                 <h3 className="t-card">{v.title}</h3>

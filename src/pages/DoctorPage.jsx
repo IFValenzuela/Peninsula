@@ -46,8 +46,6 @@ export default function DoctorPage() {
   /* credential summary line */
   const credLine = doctor.credentials.map(c => c.label).join('  ·  ');
 
-  const sectionPad = 'clamp(64px,7vw,104px) clamp(24px,5.5vw,80px)';
-
   return (
     <>
       {/* ═══════════════════════════════════════════════════════════
@@ -70,21 +68,20 @@ export default function DoctorPage() {
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
-            padding: 'clamp(112px,14vh,144px) clamp(24px,5.5vw,80px) clamp(48px,6vh,72px)',
+            padding: 'calc(var(--sp-header) + 40px) var(--sp-col-gap) 56px max(var(--sp-gutter), (100vw - var(--container)) / 2 + var(--sp-gutter))',
           }}>
 
             {/* Back breadcrumb */}
             <div style={{ marginBottom: 40, ...fi(80) }}>
-              <Link to="/equipo" className="link-line text-muted" style={{ fontSize: 15 }}>
+              <Link to="/equipo" className="link-line t-small text-muted">
                 Volver al equipo
               </Link>
             </div>
 
             {/* Name — no eyebrow above, specialty follows below */}
             <h1 style={{
-              fontSize: 'clamp(2.6rem, 4.4vw, 4.5rem)',
-              lineHeight: 1.04,
-              letterSpacing: '-.015em',
+              fontSize: 'min(var(--fs-h1), 11vw)',
+              lineHeight: 1.1,
               margin: 0,
               ...fi(180),
             }}>
@@ -97,7 +94,7 @@ export default function DoctorPage() {
             </p>
 
             {/* Credential summary — single readable line */}
-            <p className="text-muted" style={{ margin: '12px 0 0', maxWidth: '40ch', ...fi(380) }}>
+            <p className="text-muted" style={{ margin: '12px 0 0', maxWidth: '46ch', ...fi(380) }}>
               {credLine}
             </p>
 
@@ -114,7 +111,7 @@ export default function DoctorPage() {
             </div>
 
             {/* Schedule */}
-            <p className="t-small text-muted" style={{ margin: '16px 0 0', ...fi(640) }}>
+            <p className="t-small text-muted tabular-nums" style={{ margin: '20px 0 0', ...fi(640) }}>
               {doctor.schedule}
             </p>
           </div>
@@ -152,18 +149,16 @@ export default function DoctorPage() {
       {/* ═══════════════════════════════════════════════════════════
           PHILOSOPHY / BIO
       ══════════════════════════════════════════════════════════════ */}
-      <section style={{ background: '#fff', padding: sectionPad, borderTop: '1px solid #E3E6EA' }}>
-        <div style={{ maxWidth: 1400, margin: '0 auto' }}>
+      <section className="sec" style={{ background: '#fff', borderTop: '1px solid #E3E6EA' }}>
+        <div className="wrap">
 
           {/* Philosophy quote */}
           <div ref={bioRef} style={bioStyle}>
-            <blockquote className="font-serif" style={{
-              fontSize: 'clamp(1.5rem, 2.6vw, 2.25rem)',
-              color: '#0A1628',
+            <blockquote className="t-quote" style={{
+                            color: '#0A1628',
               textIndent: '-.42em',
-              lineHeight: 1.35,
-              margin: '0 0 56px',
-              maxWidth: '30ch',
+              margin: '0 0 var(--sp-head-gap)',
+              maxWidth: '32ch',
             }}>
               “{doctor.philosophy}”
             </blockquote>
@@ -171,11 +166,11 @@ export default function DoctorPage() {
 
           {/* Bio paragraphs — two columns on wide screens */}
           <div
-            className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16"
-            style={{ maxWidth: 1040 }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-[var(--sp-col-gap)]"
+            style={{ maxWidth: '142ch' }}
           >
             {doctor.bio.map((para, i) => (
-              <p key={i} style={{ lineHeight: 1.7, margin: 0 }}>
+              <p key={i} className="max-w-[66ch]">
                 {para}
               </p>
             ))}
@@ -197,13 +192,13 @@ export default function DoctorPage() {
       {/* ═══════════════════════════════════════════════════════════
           FORMATION + CERTIFICATIONS  (2-col on desktop)
       ══════════════════════════════════════════════════════════════ */}
-      <section style={{ background: 'var(--color-mist)', padding: sectionPad }}>
-        <div style={{ maxWidth: 1400, margin: '0 auto' }}>
+      <section className="sec" style={{ background: 'var(--color-mist)' }}>
+        <div className="wrap">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24">
 
             {/* Education timeline */}
             <div ref={formRef} style={formStyle}>
-              <h2 className="t-section" style={{ margin: '0 0 36px' }}>
+              <h2 className="t-section" style={{ margin: '0 0 var(--sp-head-gap)' }}>
                 Formación académica
               </h2>
               <div style={{ marginLeft: 4 }}>
@@ -216,14 +211,14 @@ export default function DoctorPage() {
                   }}>
                     {/* Timeline dot */}
                     <div style={{
-                      position: 'absolute', left: -4, top: 7,
+                      position: 'absolute', left: -4, top: '.6em',
                       width: 7, height: 7,
                       borderRadius: '50%', background: 'var(--color-primary)',
                     }} />
-                    <div className="tabular-nums text-teal-dark" style={{ fontSize: 16, marginBottom: 4 }}>
+                    <div className="t-small tabular-nums text-teal-dark" style={{ marginBottom: 4 }}>
                       {item.year}
                     </div>
-                    <div className="text-ink" style={{ fontSize: '1.125rem', lineHeight: 1.4, marginBottom: 2 }}>
+                    <div className="text-ink" style={{ fontWeight: 600, lineHeight: 1.4, marginBottom: 2 }}>
                       {item.degree}
                     </div>
                     <div className="t-small text-muted">
@@ -236,12 +231,12 @@ export default function DoctorPage() {
 
             {/* Certifications */}
             <div ref={certRef} style={certStyle}>
-              <h2 className="t-section" style={{ margin: '0 0 36px' }}>
+              <h2 className="t-section" style={{ margin: '0 0 var(--sp-head-gap)' }}>
                 Certificaciones
               </h2>
               <ul style={{ borderTop: '1px solid #D3D8DE' }}>
                 {doctor.certifications.map((cert, i) => (
-                  <li key={i} className="text-ink" style={{ padding: '16px 0', borderBottom: '1px solid #D3D8DE', lineHeight: 1.5 }}>
+                  <li key={i} className="text-ink" style={{ padding: 'var(--sp-line-pad) 0', borderBottom: '1px solid #D3D8DE', lineHeight: 1.5 }}>
                     {cert}
                   </li>
                 ))}
@@ -254,9 +249,9 @@ export default function DoctorPage() {
       {/* ═══════════════════════════════════════════════════════════
           SPECIALIZATIONS
       ══════════════════════════════════════════════════════════════ */}
-      <section style={{ background: '#fff', padding: sectionPad }}>
-        <div style={{ maxWidth: 1400, margin: '0 auto' }}>
-          <div ref={specRef} style={{ ...specStyle, marginBottom: 36 }}>
+      <section className="sec" style={{ background: '#fff' }}>
+        <div className="wrap">
+          <div ref={specRef} style={{ ...specStyle, marginBottom: 'var(--sp-head-gap)' }}>
             <h2 className="t-section" style={{ margin: '0 0 12px' }}>
               Especialidades clínicas
             </h2>
@@ -267,7 +262,7 @@ export default function DoctorPage() {
 
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-16 border-t border-line">
             {doctor.specializations.map((spec, i) => (
-              <li key={i} className="text-ink-soft" style={{ padding: '14px 0', borderBottom: '1px solid #E3E6EA', lineHeight: 1.5 }}>
+              <li key={i} className="text-ink-soft" style={{ padding: 'var(--sp-line-pad) 0', borderBottom: '1px solid #E3E6EA', lineHeight: 1.5 }}>
                 {spec}
               </li>
             ))}
@@ -278,17 +273,17 @@ export default function DoctorPage() {
       {/* ═══════════════════════════════════════════════════════════
           PATIENT TESTIMONIALS
       ══════════════════════════════════════════════════════════════ */}
-      <section style={{ background: 'var(--color-mist)', padding: sectionPad }}>
-        <div style={{ maxWidth: 1400, margin: '0 auto' }}>
-          <h2 className="t-section" style={{ margin: '0 0 40px' }}>
+      <section className="sec" style={{ background: 'var(--color-mist)' }}>
+        <div className="wrap">
+          <h2 className="t-section" style={{ margin: '0 0 var(--sp-head-gap)' }}>
             Experiencias de pacientes
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
             {doctor.testimonials.map((t, i) => (
               <figure key={i} style={{ margin: 0, paddingTop: 28, borderTop: '1px solid rgba(10,22,40,.15)' }}>
-                <blockquote className="font-serif" style={{
-                  fontSize: 'clamp(1.125rem, 1.5vw, 1.375rem)',
+                <blockquote className="t-quote" style={{
+                  fontSize: 'var(--fs-lead)',
                   textIndent: '-.42em',
                   color: '#0A1628',
                   lineHeight: 1.5, margin: '0 0 20px',
@@ -310,10 +305,11 @@ export default function DoctorPage() {
       ══════════════════════════════════════════════════════════════ */}
       <section
         ref={ctaRef}
-        style={{ background: '#fff', padding: sectionPad, ...ctaStyle }}
+        className="sec"
+        style={{ background: '#fff', ...ctaStyle }}
       >
-        <div style={{ maxWidth: 1400, margin: '0 auto' }}>
-          <div style={{ maxWidth: 620 }}>
+        <div className="wrap">
+          <div style={{ maxWidth: '46ch' }}>
             <h2 className="t-section" style={{ margin: '0 0 14px' }}>
               Agenda una consulta con {doctor.title.replace('.', '')}{' '}
               {doctor.name.split(' ').slice(1, 3).join(' ')}
@@ -331,7 +327,7 @@ export default function DoctorPage() {
                 WhatsApp
               </a>
             </div>
-            <p className="t-small text-muted" style={{ margin: '16px 0 0' }}>
+            <p className="t-small text-muted tabular-nums" style={{ margin: '20px 0 0' }}>
               {doctor.schedule}
             </p>
           </div>

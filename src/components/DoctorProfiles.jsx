@@ -17,10 +17,10 @@ function DoctorCard({ doc, index }) {
         />
       </div>
       <h3 className="t-card mt-6">{doc.name}</h3>
-      <p className="text-base text-teal-dark mt-1.5">{doc.specialty}</p>
+      <p className="t-small text-teal-dark mt-1.5">{doc.specialty}</p>
       <ul className="mt-6 border-t border-line flex-1">
         {doc.credentials.map((cred, j) => (
-          <li key={j} className="t-small text-ink-soft py-3 border-b border-line">
+          <li key={j} className="t-small text-ink-soft line-pad border-b border-line">
             {cred.label}
           </li>
         ))}
@@ -34,16 +34,16 @@ export default function DoctorProfiles() {
   const [headerRef, headerStyle] = useReveal();
 
   return (
-    <section className="py-20 md:py-28 bg-white" id="nosotros">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <div ref={headerRef} style={headerStyle} className="mb-12 md:mb-16 max-w-2xl">
+    <section className="sec bg-white" id="nosotros">
+      <div className="wrap">
+        <div ref={headerRef} style={headerStyle} className="head-gap">
           <h2 className="t-section">Conoce a nuestros especialistas</h2>
           <p className="t-lead mt-5 text-muted max-w-[46ch]">
             Cada especialista combina formación internacional con un compromiso personal por tu recuperación.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-6 lg:gap-x-10 gap-y-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-[var(--sp-col-gap)] gap-y-16">
           {doctors.map((doc, i) => (
             <DoctorCard key={doc.id} doc={doc} index={i} />
           ))}

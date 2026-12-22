@@ -27,7 +27,7 @@ export default function Footer() {
         <footer id="contacto" style={{ background: '#0A1628', color: 'rgba(255,255,255,.72)' }}>
             <style>{`
                 .ft-link {
-                    font-size: 16px;
+                    font-size: var(--fs-small);
                     color: rgba(255,255,255,.72);
                     text-decoration: none;
                     transition: color .2s;
@@ -36,7 +36,7 @@ export default function Footer() {
                 .ft-main-grid {
                     display: grid;
                     grid-template-columns: 1fr;
-                    gap: 48px;
+                    gap: 48px var(--sp-col-gap);
                 }
                 @media (min-width: 640px) {
                     .ft-main-grid {
@@ -59,13 +59,12 @@ export default function Footer() {
             {/* CTA strip */}
             <div style={{
                 borderBottom: '1px solid rgba(255,255,255,.12)',
-                padding: 'clamp(56px,7vw,96px) clamp(20px,4vw,56px)',
+                padding: 'calc(var(--sp-section) * .8) 0',
             }}>
                 <div style={{
-                    maxWidth: 1400, margin: '0 auto',
                     display: 'flex', alignItems: 'flex-end',
                     justifyContent: 'space-between', flexWrap: 'wrap', gap: 32,
-                }}>
+                }} className="wrap">
                     <div>
                         <h2 className="t-section" style={{ color: '#fff', margin: '0 0 12px', maxWidth: '20ch' }}>
                             ¿Listo para recuperar tu vida activa?
@@ -90,15 +89,15 @@ export default function Footer() {
             </div>
 
             {/* Main footer */}
-            <div style={{ maxWidth: 1400, margin: '0 auto', padding: 'clamp(56px,6vw,80px) clamp(20px,4vw,56px)' }}
-                className="ft-main-grid">
+            <div style={{ paddingBlock: 'calc(var(--sp-section) * .7)' }}
+                className="wrap ft-main-grid">
                 {/* Brand */}
                 <div className="ft-brand">
                     {/* Logo.png is the light-lettering version (LogoWhite.png is the dark one, used on white) */}
                     <Link to="/" aria-label="Península OC, inicio" style={{ display: 'inline-block' }}>
-                        <img src="/Logo.png" alt="Península OC" width="1600" height="339" style={{ height: 44, width: 'auto', display: 'block' }} />
+                        <img src="/Logo.png" alt="Península OC" width="1600" height="339" style={{ height: 'calc(var(--sp-logo) * 1.1)', width: 'auto', display: 'block' }} />
                     </Link>
-                    <p style={{ fontSize: 16, margin: '20px 0 24px', maxWidth: '34ch', lineHeight: 1.6 }}>
+                    <p style={{ fontSize: 'var(--fs-small)', margin: '20px 0 24px', maxWidth: '34ch', lineHeight: 1.6 }}>
                         Traumatología, ortopedia y terapia física en Mexicali, Baja California.
                     </p>
                     <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -111,7 +110,7 @@ export default function Footer() {
                 {/* Link columns */}
                 {Object.entries(footerLinks).map(([title, links]) => (
                     <nav key={title} aria-label={title}>
-                        <h4 style={{ fontSize: 15, fontWeight: 500, color: 'rgba(255,255,255,.6)', margin: '0 0 18px' }}>{title}</h4>
+                        <h4 style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: '#fff', margin: '0 0 18px' }}>{title}</h4>
                         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
                             {links.map(link => (
                                 <li key={link.label}>
@@ -126,16 +125,15 @@ export default function Footer() {
             {/* Bottom bar */}
             <div style={{ borderTop: '1px solid rgba(255,255,255,.12)' }}>
                 <div style={{
-                    padding: '24px clamp(20px,4vw,56px)',
-                    maxWidth: 1400, margin: '0 auto',
+                    paddingBlock: 28,
                     display: 'flex', alignItems: 'center',
                     justifyContent: 'space-between', flexWrap: 'wrap', gap: 12,
-                    fontSize: 15, color: 'rgba(255,255,255,.65)',
-                }}>
+                    fontSize: 'var(--fs-kicker)', color: 'rgba(255,255,255,.65)',
+                }} className="wrap">
                     <p style={{ margin: 0 }}>© 2026 Península OC. Todos los derechos reservados.</p>
                     <div style={{ display: 'flex', gap: 24 }}>
                         {['Aviso de privacidad', 'Términos y condiciones'].map(l => (
-                            <a key={l} href="#" className="ft-link" style={{ fontSize: 15, color: 'inherit' }}>{l}</a>
+                            <a key={l} href="#" className="ft-link" style={{ fontSize: 'inherit', color: 'inherit' }}>{l}</a>
                         ))}
                     </div>
                 </div>

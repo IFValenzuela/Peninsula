@@ -21,9 +21,9 @@ export default function CredibilityBar() {
   };
 
   return (
-    <section className="bg-white py-20 md:py-28">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 text-center">
-        <h2 ref={headRef} className="font-serif text-[1.875rem] md:text-[3rem] lg:text-[3.5rem] leading-[1.1] tracking-[-0.015em]">
+    <section className="bg-white sec">
+      <div className="wrap text-center">
+        <h2 ref={headRef} className="t-statement t-intro">
           <span className="block overflow-hidden pb-[0.08em]">
             <span style={line(0)}>Ortopedia y medicina deportiva</span>
           </span>
@@ -31,10 +31,8 @@ export default function CredibilityBar() {
             <span style={line(120)}>con estándares internacionales, en Mexicali.</span>
           </span>
         </h2>
-        <p ref={leadRef} style={leadStyle} className="text-base md:text-[17px] leading-relaxed text-muted mt-6 md:mt-8 max-w-[88ch] mx-auto">
+        <p ref={leadRef} style={leadStyle} className="t-lead text-muted mt-6 md:mt-8 max-w-[62ch] mx-auto">
           Especialistas certificados por su consejo, con formación en Hospital for Special Surgery y Mayo Clinic.
-          {/* One sentence per line on desktop */}
-          <br className="hidden lg:block" />
           {' '}Cirugía mínimamente invasiva y atención completa en español e inglés.
         </p>
       </div>

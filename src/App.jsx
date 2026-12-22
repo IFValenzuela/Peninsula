@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import WhatsAppButton from './components/WhatsAppButton'
@@ -10,11 +10,11 @@ import TestimoniosPage from './pages/TestimoniosPage'
 import ContactoPage from './pages/ContactoPage'
 import DoctorPage from './pages/DoctorPage'
 
-// Scroll to top on every navigation
+// Every page opens at the top, before it is painted (no visible scroll from the old position)
 function ScrollToTop() {
   const { pathname } = useLocation()
-  useEffect(() => {
-    window.scrollTo(0, 0)
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname])
   return null
 }

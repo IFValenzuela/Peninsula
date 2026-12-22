@@ -1,4 +1,10 @@
+@import "@fontsource-variable/literata/opsz.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
 @import "tailwindcss";
+
+/* Size-matched system fonts, so text does not shift while the web fonts load */
+@font-face { font-family: 'Literata Fallback'; font-weight: 400 800; src: local('Times New Roman Bold'); size-adjust: 113.2%; ascent-override: 104.3%; descent-override: 27.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Atkinson Fallback'; src: local('Arial'); size-adjust: 99.9%; ascent-override: 98.1%; descent-override: 32.0%; line-gap-override: 0%; }
 
 
 @theme {
@@ -7,7 +13,7 @@
   --color-trust-blue: #1A5276;
   --color-trust-blue-light: #2471A3;
   --color-teal: #5A92BE;
-  --color-teal-dark: #3F6F96;
+  --color-teal-dark: #386588;
   --color-teal-light: #EAF2F9;
   --color-white: #FFFFFF;
   --color-off-white: #F4F6F8;
@@ -34,10 +40,38 @@
   --color-primary: #3F6F96;
   --color-primary-hover: #345C7D;
 
-  /* Display serif for headlines only; neutral grotesk carries body, UI and labels */
-  --font-serif: 'Newsreader', 'Times New Roman', serif;
-  --font-sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Literata for headings; Atkinson Hyperlegible (made for low vision) for everything else */
+  --font-serif: 'Literata Variable', 'Literata Fallback', Georgia, serif;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', 'Atkinson Fallback', system-ui, sans-serif;
   --ease-out-soft: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* === Type + spacing scale ===
+   One set of tokens for the whole site. Each value grows smoothly from a 390px phone to a
+   1920px desktop. Change sizes here, never in a component. */
+:root {
+  --fs-h1: clamp(2.5rem, 2.118rem + 1.569vw, 4rem);
+  --fs-h2: clamp(2rem, 1.745rem + 1.046vw, 3rem);
+  --fs-h3: clamp(1.4375rem, 1.358rem + 0.3268vw, 1.75rem);
+  --fs-row: clamp(1.8125rem, 1.637rem + 0.719vw, 2.5rem);
+  --fs-quote: clamp(1.5rem, 1.309rem + 0.7843vw, 2.25rem);
+  --fs-num: clamp(3.25rem, 2.804rem + 1.83vw, 5rem);
+  --fs-lead: clamp(1.1875rem, 1.14rem + 0.1961vw, 1.375rem);
+  --fs-body: clamp(1.125rem, 1.109rem + 0.06536vw, 1.1875rem);
+  --fs-small: clamp(1.0625rem, 1.047rem + 0.06536vw, 1.125rem);
+  --fs-kicker: clamp(0.875rem, 0.8591rem + 0.06536vw, 0.9375rem);
+  --fs-nav: clamp(1.0625rem, 1.047rem + 0.06536vw, 1.125rem);
+  --sp-section: clamp(5rem, 4.235rem + 3.137vw, 8rem);
+  --sp-head-gap: clamp(2.75rem, 2.368rem + 1.569vw, 4.25rem);
+  --sp-row-pad: clamp(1.5rem, 1.341rem + 0.6536vw, 2.125rem);
+  --sp-line-pad: clamp(0.875rem, 0.8272rem + 0.1961vw, 1.0625rem);
+  --sp-col-gap: clamp(1.75rem, 1.431rem + 1.307vw, 3rem);
+  --sp-gutter: clamp(1.375rem, 0.8333rem + 2.222vw, 3.5rem);
+  --sp-btn-h: clamp(3.25rem, 3.218rem + 0.1307vw, 3.375rem);
+  --sp-btn-pad: clamp(1.625rem, 1.561rem + 0.2614vw, 1.875rem);
+  --sp-header: clamp(4.75rem, 4.623rem + 0.5229vw, 5.25rem);
+  --sp-logo: clamp(2.125rem, 1.998rem + 0.5229vw, 2.625rem);
+  --container: 92.5rem;
 }
 
 /* === Base Styles — layered so Tailwind utilities (e.g. text-white on a heading) win === */
@@ -48,8 +82,8 @@
 
   body {
     font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.65;
+    font-size: var(--fs-body);
+    line-height: 1.6;
     color: var(--color-ink-soft);
     background-color: var(--color-paper);
     font-optical-sizing: auto;
@@ -59,23 +93,18 @@
   }
 
   h1, h2, h3, h4 {
-    font-weight: 400;
+    font-weight: 600;
     color: var(--color-ink);
     text-wrap: balance;
   }
 
   h1, h2, h3 {
     font-family: var(--font-serif);
-    letter-spacing: -.01em;
+    letter-spacing: -.02em;
   }
 
   p {
     text-wrap: pretty;
-  }
-
-  /* Reading floor: patients skew older — body grows on larger screens */
-  @media (min-width: 64rem) {
-    body { font-size: 17px; }
   }
 
   ::selection {
@@ -91,64 +120,25 @@
 
 /* === Type roles === */
 @layer components {
-  .kicker {
-    font-family: var(--font-sans);
-    font-size: .875rem;
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-  }
+  .kicker { font-family: var(--font-sans); font-size: var(--fs-kicker); font-weight: 600; line-height: 1.4; letter-spacing: .05em; text-transform: uppercase; }
 
-  .t-statement, .t-section, .t-card, .t-num {
-    font-family: var(--font-serif);
-  }
+  .t-statement, .t-section, .t-card, .t-row, .t-quote, .t-num { font-family: var(--font-serif); letter-spacing: -.02em; }
+  .t-statement { font-size: var(--fs-h1); line-height: 1.1; }
+  @media (max-width: 40rem) { .t-intro { font-size: var(--fs-h2); } }
+  .t-section { font-size: var(--fs-h2); line-height: 1.15; }
+  .t-card { font-size: var(--fs-h3); line-height: 1.25; }
+  .t-row { font-size: var(--fs-row); font-weight: 600; line-height: 1.2; }
+  .t-quote { font-size: var(--fs-quote); font-weight: 400; line-height: 1.4; letter-spacing: -.01em; }
+  .t-num { font-size: var(--fs-num); font-weight: 500; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
 
-  /* Figures set in the display serif, aligned for comparison */
-  .t-num {
-    font-variant-numeric: lining-nums tabular-nums;
-    letter-spacing: -.02em;
-    line-height: 1;
-  }
+  .t-lead { font-size: var(--fs-lead); line-height: 1.55; }
+  .t-small { font-size: var(--fs-small); line-height: 1.5; }
 
-  .t-statement {
-    font-size: 2.375rem;
-    line-height: 1.1;
-    letter-spacing: .005em;
-  }
-
-  .t-section {
-    font-size: 1.75rem;
-    line-height: 1.2;
-    letter-spacing: -.005em;
-  }
-
-  .t-card {
-    font-size: 1.375rem;
-    line-height: 1.3;
-  }
-
-  .t-lead {
-    font-size: 1.125rem;
-    line-height: 1.65;
-  }
-
-  /* Smallest reading size on the site — secondary text, never below 16px */
-  .t-small {
-    font-size: 16px;
-    line-height: 1.6;
-  }
-
-  @media (min-width: 48rem) {
-    .t-statement { font-size: 3.25rem; }
-    .t-section { font-size: 2.125rem; }
-    .t-card { font-size: 1.5rem; }
-    .t-lead { font-size: 1.25rem; }
-  }
-
-  @media (min-width: 64rem) {
-    .t-section { font-size: 2.5rem; }
-  }
+  /* === Layout === */
+  .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--sp-gutter); }
+  .sec { padding-block: var(--sp-section); }
+  .head-gap { margin-bottom: var(--sp-head-gap); }
+  .line-pad { padding-block: var(--sp-line-pad); }
 
   /* Underlined text link — the default "card" CTA */
   .link-under {
@@ -172,12 +162,12 @@
     align-items: center;
     justify-content: center;
     gap: .625rem;
-    height: 3rem;
-    padding-inline: 1.75rem;
+    min-height: var(--sp-btn-h);
+    padding-inline: var(--sp-btn-pad);
     border-radius: 4px;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    line-height: 1.1;
     white-space: nowrap;
     text-decoration: none;
     cursor: pointer;
@@ -203,7 +193,7 @@
   .link-line {
     display: inline-block;
     padding-bottom: 4px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     background-image:
       linear-gradient(var(--color-primary), var(--color-primary)),
@@ -223,13 +213,13 @@
   /* === Inputs === */
   .field {
     width: 100%;
-    height: 3rem;
-    padding-inline: 1rem;
+    height: var(--sp-btn-h);
+    padding-inline: 1.125rem;
     border: 1px solid var(--color-line);
     border-radius: 4px;
     background: #fff;
     color: var(--color-ink);
-    font-size: 16px;
+    font-size: var(--fs-small);
     transition: border-color .2s var(--ease-out-soft);
   }
 

@@ -75,7 +75,7 @@ export default function Testimonials() {
   ];
 
   return (
-    <section className="bg-mist py-20 md:py-28" id="testimonios">
+    <section className="bg-mist sec" id="testimonios">
       <style>{`
         @keyframes slideUpIn {
           from { opacity: 0; transform: translateY(10px); }
@@ -83,12 +83,12 @@ export default function Testimonials() {
         }
       `}</style>
 
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div className="wrap">
 
         {/* Heading + controls */}
-        <div ref={headerRef} style={headerStyle} className="flex flex-wrap items-end justify-between gap-6 mb-12 md:mb-16">
+        <div ref={headerRef} style={headerStyle} className="flex flex-wrap items-end justify-between gap-6 head-gap">
           <h2 className="t-section">Experiencias de nuestros pacientes</h2>
-          <div className="flex items-center gap-6 text-[15px]">
+          <div className="flex items-center gap-6 t-small">
             <button onClick={() => { setAuto(false); prev(); }} className={navBtn}>
               <span className="link-line">Anterior</span>
             </button>
@@ -105,12 +105,12 @@ export default function Testimonials() {
         <div
           ref={bodyRef}
           style={bodyStyle}
-          className="grid lg:grid-cols-12 gap-x-10 gap-y-10 border-t border-ink/15 pt-10 md:pt-14"
+          className="grid lg:grid-cols-12 gap-x-[var(--sp-col-gap)] gap-y-10 border-t border-ink/15 pt-10 md:pt-14"
           onMouseEnter={() => setAuto(false)}
           onMouseLeave={() => setAuto(true)}
         >
           <blockquote
-            className="lg:col-span-8 font-serif text-ink text-[1.5rem] md:text-[2rem] leading-[1.35] tracking-[-0.01em] max-w-[34ch] min-h-[10.5em] md:min-h-[8.5em]"
+            className="lg:col-span-8 t-quote text-ink max-w-[36ch] min-h-[12.6em] md:min-h-[9.8em]"
             style={{ textIndent: '-.42em', opacity: quoteVisible ? 1 : 0, transition: 'opacity 0.22s ease' }}
           >
             “{t.quote}”
@@ -118,12 +118,12 @@ export default function Testimonials() {
 
           <div className="lg:col-span-4">
             <div key={`name-${current}`} style={{ animation: 'slideUpIn 0.4s cubic-bezier(0.22,1,0.36,1) both' }}>
-              <p className="text-ink font-medium">{t.name}</p>
+              <p className="text-ink font-semibold">{t.name}</p>
               <p className="t-small text-muted">{t.age} años</p>
             </div>
             <dl className="mt-6 border-t border-ink/15">
               {details.map((row, i) => (
-                <div key={`${current}-${i}`} className="flex justify-between gap-6 py-3.5 border-b border-ink/15" style={{ animation: `slideUpIn 0.4s cubic-bezier(0.22,1,0.36,1) ${i * 0.05}s both` }}>
+                <div key={`${current}-${i}`} className="flex justify-between gap-6 line-pad border-b border-ink/15" style={{ animation: `slideUpIn 0.4s cubic-bezier(0.22,1,0.36,1) ${i * 0.05}s both` }}>
                   <dt className="t-small text-muted">{row.label}</dt>
                   <dd className="t-small text-ink text-right">{row.value}</dd>
                 </div>

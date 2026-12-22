@@ -1,0 +1,106 @@
+/* Wide screens: copy sits on the shaded plaster, above the line where the sun hits the wall. */
+.hw {
+  width: 100%;
+  height: var(--hero-h, 100svh);
+  min-height: 440px;
+  overflow: hidden;
+  background: #6f6a70;
+  color: #fff;
+}
+.hw-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 40%;
+  filter: saturate(.92) contrast(1.03);
+  animation: hw-in 1.4s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes hw-in { from { opacity: 0; } }
+
+/* Deepens the shade that is already on the wall; stops before the sunlit band */
+.hw-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(10, 22, 40, .4), transparent 170px),
+    linear-gradient(to right, rgba(10, 22, 40, .3) 25%, transparent 48%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 78%);
+}
+.hw-copy {
+  position: absolute;
+  left: var(--sp-gutter);
+  bottom: 27%;
+}
+.hw h1 {
+  margin: 0;
+  color: #fff;
+  font-size: min(4.15vw, 9.6svh, 7rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.hw-line { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.12em; white-space: nowrap; }
+.hw-line > span { display: block; }
+.hw-accent { color: #b9d5ec; }
+.hw-copy p {
+  margin: clamp(16px, 3svh, 28px) 0 clamp(20px, 3.6svh, 36px);
+  max-width: min(36ch, 27vw);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+.hw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.hw-actions .link-under { font-size: var(--fs-small); font-weight: 600; text-decoration-color: rgba(255, 255, 255, .6); }
+.hw :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* Phones, tablets and squarer windows: portrait crop, copy below the doctor's face */
+@media (max-aspect-ratio: 79/50) {
+  .hw { min-height: 600px; }
+  .hw-photo { object-position: 88% 20%; }
+  .hw-shade {
+    background:
+      linear-gradient(to bottom, rgba(10, 22, 40, .45), transparent 150px),
+      linear-gradient(to top, rgba(10, 22, 40, .88) 12%, rgba(10, 22, 40, .62) 38%, transparent 62%);
+    mask-image: none;
+  }
+  .hw-copy { right: var(--sp-gutter); bottom: 92px; }
+  .hw h1 { font-size: clamp(2.375rem, min(11vw, 7svh), 5rem); }
+  .hw-copy p { max-width: 36ch; }
+}
+
+/* Wider windows show more wall, so the headline can grow into it */
+@media (min-aspect-ratio: 37/20) {
+  .hw h1 { font-size: min(5vw, 10svh, 8rem); }
+}
+
+/* Phones held sideways */
+@media (max-height: 500px) and (min-aspect-ratio: 79/50) {
+  .hw { min-height: 340px; }
+  .hw-shade { mask-image: none; background: linear-gradient(to right, rgba(10, 22, 40, .62) 30%, transparent 55%), linear-gradient(to bottom, rgba(10, 22, 40, .4), transparent 100px); }
+  .hw-copy { bottom: 6%; }
+  .hw h1 { font-size: min(4.2vw, 9svh); }
+  .hw-copy p { max-width: 35vw; margin: 10px 0 14px; line-height: 1.45; }
+  .hw-actions { flex-wrap: nowrap; white-space: nowrap; gap: 18px; }
+}
+
+/* Short laptop windows: keep the headline clear of the header */
+@media (min-height: 501px) and (max-height: 680px) and (min-aspect-ratio: 79/50) {
+  .hw h1 { font-size: min(4.15vw, 8.4svh); }
+  .hw-copy p { max-width: min(36ch, 32vw); }
+}
+
+/* Tablets: hide the door lettering behind the copy */
+@media (min-width: 600px) and (max-aspect-ratio: 79/50) {
+  .hw-shade {
+    background:
+      linear-gradient(to bottom, rgba(10, 22, 40, .45), transparent 150px),
+      radial-gradient(ellipse 62% 68% at 8% 78%, rgba(16, 25, 40, .97) 45%, transparent),
+      linear-gradient(to top, rgba(10, 22, 40, .85), transparent 55%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hw-line > span { transform: none !important; transition: none !important; }
+  .hw-photo { animation: none; }
+}

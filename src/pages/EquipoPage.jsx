@@ -11,7 +11,6 @@ export default function EquipoPage() {
     return (
         <>
             <PageHeader
-                kicker="Nuestro equipo"
                 title="Especialistas de clase mundial"
                 lead="Formación internacional, trato personal."
             />

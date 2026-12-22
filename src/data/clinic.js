@@ -13,3 +13,11 @@ export const hours = [
 
 export const whatsapp = (text = 'Hola, me gustaría agendar una cita en Península OC.') =>
   `https://wa.me/526865510099?text=${encodeURIComponent(text)}`;
+
+// The pages there are: header, menu and footer all read this list
+export const pages = [
+  { label: 'Especialidades', to: '/especialidades' },
+  { label: 'Nuestro equipo', to: '/equipo' },
+  { label: 'Testimonios', to: '/testimonios' },
+  { label: 'Contacto', to: '/contacto' },
+];

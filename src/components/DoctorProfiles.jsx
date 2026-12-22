@@ -27,13 +27,11 @@ export default function DoctorProfiles({ heading = true }) {
                 sizes="(min-width: 48rem) 34vw, 90vw" width="1200" height="1286" alt="" loading="lazy"
               />
             </div>
-            <div className="team-text">
-              <h3 className="t-card">{doc.name}</h3>
-              <p>{doc.specialty}</p>
-              <div className="team-links">
+            <h3 className="t-card">{doc.name}</h3>
+            <p>{doc.specialty}</p>
+            <div className="team-links">
                 <Link to={`/equipo/${doc.id}`} className="link-line text-ink" aria-label={`Ver perfil de ${doc.name}`}>Ver perfil</Link>
                 <a href={whatsapp(`Hola, me gustaría agendar una cita con ${doc.name}.`)} target="_blank" rel="noopener noreferrer" className="link-line text-ink" aria-label={`Agendar con ${doc.name}`}>Agendar</a>
-              </div>
             </div>
           </li>
         ))}

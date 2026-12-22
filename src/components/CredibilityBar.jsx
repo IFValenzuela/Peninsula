@@ -28,7 +28,7 @@ export default function CredibilityBar() {
             <span style={line(0)}>Ortopedia y medicina deportiva con estándares internacionales, en Mexicali.</span>
           </span>
         </h2>
-        <p ref={leadRef} style={leadStyle} className="t-lead text-ink-soft mt-6 max-w-[36ch] max-lg:mx-auto">
+        <p ref={leadRef} style={leadStyle} className="t-lead text-ink-soft mt-6 max-w-[36ch] max-md:mx-auto">
           Te escuchamos, te revisamos con calma y te explicamos qué tienes, en español o en inglés.
         </p>
       </div>

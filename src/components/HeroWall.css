@@ -52,11 +52,11 @@
 }
 .hw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
 .hw-actions .link-under { font-size: var(--fs-small); font-weight: 600; text-decoration-color: rgba(255, 255, 255, .6); }
-.hw :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+:root:not([data-pointer]) .hw :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 /* Phones, tablets and squarer windows: portrait crop, copy below the doctor's face */
 @media (max-aspect-ratio: 79/50) {
-  .hw { min-height: 600px; }
+  .hw { min-height: 37.5rem; }
   .hw-photo { object-position: 88% 20%; }
   .hw-shade {
     background:

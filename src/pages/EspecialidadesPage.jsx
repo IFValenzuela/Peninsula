@@ -18,7 +18,6 @@ export default function EspecialidadesPage() {
     return (
         <>
             <PageHeader
-                kicker="Nuestras especialidades"
                 title="Atención especializada para cada zona"
                 lead="Elige dónde te duele y te decimos con quién ir."
             />
@@ -27,7 +26,7 @@ export default function EspecialidadesPage() {
 
             {/* Additional info */}
             <section className="sec bg-mist">
-                <div className="wrap grid lg:grid-cols-2 gap-x-[calc(var(--sp-col-gap)*2)] gap-y-10 items-center">
+                <div className="wrap grid md:grid-cols-2 gap-x-[calc(var(--sp-col-gap)*2)] gap-y-10 items-center">
                     <div className="mid">
                         <h2 className="t-section">Tecnología de vanguardia</h2>
                         <p className="t-lead text-muted mt-5">

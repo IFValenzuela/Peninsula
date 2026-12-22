@@ -47,19 +47,18 @@ export default function DoctorPage() {
         >
           {/* ── LEFT: text content ── */}
           <div className="flex flex-col justify-center max-md:text-center max-md:text-balance" style={{
-            padding: 'calc(var(--sp-header) + 32px) var(--sp-col-gap) 40px var(--edge)',
+            padding: 'calc(var(--sp-header) + 2rem) var(--sp-col-gap) 2.5rem var(--edge)',
           }}>
 
             {/* Back breadcrumb */}
-            <div style={{ marginBottom: 28, ...fi(80) }}>
+            <div style={{ marginBottom: '1.75rem', ...fi(80) }}>
               <Link to="/equipo" className="link-line t-small text-muted">
                 Volver al equipo
               </Link>
             </div>
 
             {/* Name — no eyebrow above, specialty follows below */}
-            <h1 style={{
-              fontSize: 'clamp(2.125rem, 11vw, var(--fs-h1))',
+            <h1 className="profile-name" style={{
               lineHeight: 1.1,
               margin: 0,
               ...fi(180),
@@ -68,23 +67,23 @@ export default function DoctorPage() {
             </h1>
 
             {/* Specialty — descriptor below the name, not an eyebrow above */}
-            <p className="kicker text-teal-dark" style={{ margin: '20px 0 0', ...fi(300) }}>
+            <p className="kicker text-teal-dark" style={{ margin: '1.25rem 0 0', ...fi(300) }}>
               {doctor.specialty}
             </p>
 
             {/* Credential summary — single readable line */}
-            <p className="text-muted max-md:mx-auto" style={{ marginTop: 12, maxWidth: '46ch', ...fi(380) }}>
+            <p className="text-muted max-md:mx-auto" style={{ marginTop: '.75rem', maxWidth: '46ch', ...fi(380) }}>
               {credLine}
             </p>
 
             {/* CTAs */}
-            <div className="grid gap-3 sm:w-fit max-md:mx-auto max-sm:w-full" style={{ marginTop: 36, ...fi(540) }}>
+            <div className="grid gap-3 sm:w-fit max-md:mx-auto max-sm:w-full" style={{ marginTop: '2.25rem', ...fi(540) }}>
               <ActionButton icon="call" label="Agendar consulta" detail={`Llama al ${PHONE}`} href={TEL} />
               <ActionButton look="light" icon="chat" label="Escribir por WhatsApp" detail="Te lleva al chat" href={whatsapp()} />
             </div>
 
             {/* Schedule */}
-            <p className="t-small text-muted tabular-nums" style={{ margin: '20px 0 0', ...fi(640) }}>
+            <p className="t-small text-muted tabular-nums" style={{ margin: '1.25rem 0 0', ...fi(640) }}>
               {doctor.schedule.split(' · ').map((part) => <span key={part} className="inline-block max-md:mx-2.5 md:mr-5">{part}</span>)}
             </p>
           </div>
@@ -110,7 +109,7 @@ export default function DoctorPage() {
         {/* Mobile-only photo band — appears below the text content */}
         <div
           className="block md:hidden"
-          style={{ height: 340, position: 'relative' }}
+          style={{ height: '21rem', position: 'relative' }}
         >
           <img
             src={doctor.image}
@@ -125,7 +124,7 @@ export default function DoctorPage() {
           PHILOSOPHY / BIO
       ══════════════════════════════════════════════════════════════ */}
       <section className="sec">
-        <div ref={bioRef} style={bioStyle} className="wrap grid lg:grid-cols-2 gap-x-[calc(var(--sp-col-gap)*2)] gap-y-8 items-center">
+        <div ref={bioRef} style={bioStyle} className="wrap grid md:grid-cols-2 gap-x-[calc(var(--sp-col-gap)*2)] gap-y-8 items-center">
           <blockquote className="t-quote text-ink text-balance mid">“{doctor.philosophy}”</blockquote>
           <div className="space-y-5">
             <p>{doctor.bio[0]}</p>
@@ -139,7 +138,7 @@ export default function DoctorPage() {
       ══════════════════════════════════════════════════════════════ */}
       <section className="sec bg-mist">
         <div className="wrap">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-x-[calc(var(--sp-col-gap)*2)]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-x-[calc(var(--sp-col-gap)*2)]">
 
             {/* Education timeline */}
             <div ref={formRef} style={formStyle}>
@@ -150,8 +149,8 @@ export default function DoctorPage() {
                 {doctor.education.map((item, i) => (
                   <div key={i} style={{
                     borderLeft: '1px solid #D3D8DE',
-                    paddingLeft: 24,
-                    paddingBottom: i < doctor.education.length - 1 ? 32 : 0,
+                    paddingLeft: '1.5rem',
+                    paddingBottom: i < doctor.education.length - 1 ? '2rem' : 0,
                     position: 'relative',
                   }}>
                     {/* Timeline dot */}
@@ -216,13 +215,13 @@ export default function DoctorPage() {
             Experiencias de pacientes
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-[calc(var(--sp-col-gap)*2)] gap-y-12">
+          <div className="rows-2 grid grid-cols-1 md:grid-cols-2 gap-x-[calc(var(--sp-col-gap)*2)] gap-y-12">
             {doctor.testimonials.map((t, i) => (
-              <figure key={i} className="mid" style={{ margin: 0 }}>
+              <figure key={i} className="text-center" style={{ margin: 0 }}>
                 <blockquote className="t-quote" style={{
                   fontSize: 'var(--fs-h2)',
                   color: '#0A1628',
-                  lineHeight: 1.2, margin: '0 0 20px',
+                  lineHeight: 1.2, margin: '0 0 1.25rem',
                 }}>
                   “{t.line}”
                 </blockquote>

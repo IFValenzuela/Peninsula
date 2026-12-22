@@ -1,0 +1,31 @@
+.menu-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .25rem; font-size: var(--fs-nav); font-weight: 600; color: inherit; cursor: pointer; }
+.menu-toggle svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+.menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: var(--color-ink); overflow-y: auto; overscroll-behavior: contain; }
+.menu[open] { display: flex; flex-direction: column; animation: menu-in .32s var(--ease-out-soft); }
+.menu::backdrop { background: none; }
+@keyframes menu-in { from { transform: translateY(-1.5rem); opacity: 0; } }
+
+.menu-close { position: absolute; z-index: 1; right: var(--sp-gutter); top: calc((var(--sp-header) - 2.75rem) / 2); padding: 0 .75rem 0 1rem; border-radius: 8px; background: #fff; }
+.menu-photo { flex: 1 1 0; min-height: 5.5rem; width: 100%; object-fit: cover; object-position: 70% 38%; }
+.menu-body { flex: none; display: flex; flex-direction: column; padding: .75rem var(--sp-gutter) 1.75rem; }
+.menu nav a { display: flex; align-items: center; min-height: 3.875rem; border-bottom: 1px solid var(--color-line); font: 500 1.75rem/1.2 var(--font-serif); letter-spacing: -.02em; color: var(--color-ink); transition: color .2s; }
+.menu nav a:hover, .menu nav a[aria-current] { color: var(--color-primary); }
+.menu-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; margin-top: 1.5rem; }
+.menu-actions .btn { padding-inline: .25rem; gap: .625rem; }
+.menu-actions .btn svg { width: 1.375rem; }
+
+@media (min-width: 48rem) {
+  .menu[open] { flex-direction: row; }
+  .menu-photo { flex: 0 0 50%; width: 50%; height: 100%; object-position: 80% 20%; }
+  .menu-body { flex: 1; justify-content: safe center; padding: var(--sp-header) var(--sp-gutter) 2rem calc(var(--sp-col-gap) * 1.6); }
+  .menu nav a { min-height: 4.75rem; font-size: 2.25rem; }
+}
+/* Phones held sideways: the pages in two columns so nothing needs scrolling */
+@media (min-width: 30rem) and (max-height: 30rem) {
+  .menu[open] { flex-direction: row; }
+  .menu-photo { flex: 0 0 34%; width: 34%; height: 100%; }
+  .menu-body { flex: 1; justify-content: safe center; padding: 4rem var(--sp-gutter) 1rem; }
+  .menu nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+  .menu nav a { min-height: 3.25rem; font-size: 1.5rem; }
+}

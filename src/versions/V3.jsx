@@ -81,9 +81,13 @@ export default function V3() {
         </div>
       </section>
 
-      <section className="visit w" aria-labelledby="visit-h">
-        <h2 id="visit-h">Te esperamos</h2>
-        <div><h3>Dónde</h3><p>{ADDRESS}</p><Ext className="a" href={MAPS}>Cómo llegar</Ext></div>
+      <section className="visit" aria-labelledby="visit-h">
+        <div className="visit-top">
+          <h2 id="visit-h">Te esperamos</h2>
+          <a className="visit-tel" href={TEL}>{PHONE}</a>
+          <div className="bs"><Ext className="b" href={wa()}><WhatsApp />Escribir por WhatsApp</Ext><Ext className="b alt" href={MAPS}>Cómo llegar</Ext></div>
+        </div>
+        <div><h3>Dónde</h3><p>{ADDRESS}</p></div>
         <div><h3>Cuándo</h3><Hours /></div>
         <div><h3>Qué traer</h3><ul>{bring.map((b) => <li key={b}>{b}</li>)}</ul></div>
       </section>

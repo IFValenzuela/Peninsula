@@ -85,7 +85,7 @@ export default function V4() {
         <h1>Recupera lo que más importa.</h1>
         <p>Ortopedia y medicina deportiva en Mexicali. Te acompañamos desde la primera llamada hasta que vuelves a lo tuyo.</p>
         <div className="bs">
-          <Jump className="b" to="camino">Empezar</Jump>
+          <Jump className="b" to="camino">Dinos qué te duele</Jump>
           <a className="b alt" href={TEL}><Phone />{PHONE}</a>
         </div>
         <div className="start-photo"><HeroPhoto sizes="max(100vw, 205vh)" /></div>

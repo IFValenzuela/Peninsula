@@ -17,7 +17,7 @@
 
 .v5 .dir { background: var(--ink); color: #fff; padding: clamp(3.5rem, 6vw, 6rem) 0 clamp(2rem, 4vw, 4rem); --focus: #fff; }
 .v5 .dir h2 { padding-inline: var(--gut); margin-bottom: clamp(1.75rem, 3vw, 3rem); }
-.v5 .dir a { display: grid; grid-template-columns: 5fr 5fr 4fr auto; gap: 2rem; align-items: center; padding: clamp(1.1rem, 1.6vw, 1.75rem) var(--gut); border-top: 1px solid rgba(191, 220, 240, .28); transition: background-color .3s var(--ease); }
+.v5 .dir a { display: grid; grid-template-columns: 4fr 4fr 3fr auto; gap: 2rem; align-items: center; padding: clamp(1.1rem, 1.6vw, 1.75rem) var(--gut); border-top: 1px solid rgba(191, 220, 240, .28); transition: background-color .3s var(--ease); }
 .v5 .dir a:hover { background: var(--blue); }
 .v5 .dir strong { font-weight: 800; font-size: clamp(2.25rem, 1.4rem + 2.7vw, 4.25rem); line-height: 1; letter-spacing: -.03em; }
 .v5 .dir span { color: #d3e6f4; }
@@ -51,7 +51,9 @@
 .v5 .flow-bring { max-width: 62rem; }
 
 .v5 .voice { background: var(--sky); padding: clamp(4.5rem, 8vw, 8rem) var(--gut); --rule: #7fb2d6; }
-.v5 .voice figure blockquote { font-weight: 750; font-size: clamp(1.75rem, 1.1rem + 2.5vw, 3.5rem); line-height: 1.14; letter-spacing: -.025em; max-width: 22em; text-wrap: pretty; }
+.v5 .voice figure blockquote { font-weight: 750; font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.875rem); line-height: 1.16; letter-spacing: -.025em; max-width: 22em; text-wrap: pretty; }
+.v5 .voice-main { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(2rem, 5vw, 6rem); align-items: center; }
+.v5 .voice-main img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
 .v5 .voice figcaption { margin-top: 1.5rem; }
 .v5 .voice ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.75rem, 4vw, 4.5rem); margin-top: clamp(3rem, 5vw, 5rem); padding-top: 2.25rem; border-top: 2px solid var(--ink); }
 .v5 .voice li p { margin-top: .9rem; }
@@ -71,8 +73,8 @@
   .v5 .sign-panel { position: relative; z-index: 1; width: 100%; padding: 2.25rem var(--gut) 6.25rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4.5rem), 50% 100%, 0 calc(100% - 4.5rem)); }
   .v5 .dir a { grid-template-columns: 1fr auto; gap: .3rem 1rem; }
   .v5 .dir a span { grid-column: 1; }
-  .v5 .dir em { grid-column: 2; grid-row: 1; font-size: 0; }
-  .v5 .fields, .v5 .plates ul, .v5 .voice ul, .v5 .find { grid-template-columns: 1fr; }
+  .v5 .dir em { grid-column: 1 / -1; margin-top: .5rem; font-size: 1.125rem; }
+  .v5 .fields, .v5 .plates ul, .v5 .voice ul, .v5 .voice-main, .v5 .find { grid-template-columns: 1fr; }
   .v5 .fields > img { min-height: 0; height: 20rem; }
   .v5 .f-sky, .v5 .find > div { padding-inline: var(--gut); }
   .v5 .flow ol { grid-template-columns: 1fr; }

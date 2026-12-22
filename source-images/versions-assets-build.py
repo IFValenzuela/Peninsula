@@ -14,6 +14,13 @@ CROPS = {
 }
 for n, (l, t, r, b) in CROPS.items():
     im = Image.open(P + n + '.jpg').convert('RGB'); w, h = im.size
+    if n == 'consult':                                    # another hospital's badge on the coat becomes plain cloth
+        p = np.asarray(im).astype(np.float32).copy(); x0, y0, x1, y1 = 873, 762, 1041, 874
+        q = p[y0:y1, x0:x1]; q[1:-1, 1:-1] = np.concatenate([q[0], q[-1]]).mean(0)
+        for _ in range(9000):
+            q[1:-1, 1:-1] = (q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:]) / 4
+        q[1:-1, 1:-1] += np.random.default_rng(1).normal(0, 1.6, q[1:-1, 1:-1].shape[:2])[..., None]
+        im = Image.fromarray(np.clip(p, 0, 255).astype(np.uint8))
     im = im.crop((int(l*w), int(t*h), int(r*w), int(b*h)))
     a = np.asarray(im).astype(np.float32)
     g = a @ np.array([.299, .587, .114], np.float32)

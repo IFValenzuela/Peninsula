@@ -26,6 +26,8 @@ etiqueta "Foto de muestra". Hay que cambiarlas por fotos del equipo.
 | `docf` | Retrato provisional, Dra. Herrera | `photo-1614608682850-e0d6ed316d47` |
 | `surgeon` | Retrato provisional, Dr. Guzmán | `photo-1550831107-1553da8c8464` |
 
+En `consult` se borró del uniforme el parche de otra institución.
+
 ## Radiografías: Wikimedia Commons, Mikael Häggström (CC0, dominio público)
 
 | Archivo | Proyección |

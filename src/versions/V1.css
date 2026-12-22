@@ -18,7 +18,9 @@
 .v1 .desk-top p { color: var(--soft); }
 .v1 .desk-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; margin-top: 1.5rem; }
 .v1 .desk-tabs button { min-height: 4rem; padding: .5rem; border-radius: var(--r); background: var(--pale); font-weight: 650; font-size: 1.25rem; transition: background-color .25s, color .25s; }
-.v1 .desk-tabs button:hover { background: #d6e2ed; }
+.v1 .desk-tabs button:not([aria-selected='true']):hover { background: #d6e2ed; }
+/* Atkinson's slashed zeros read like 8s in a phone number */
+.v1 a[href^='tel'], .v1 .hours dd, .v1 .come-card strong { font-family: var(--display); font-variant-numeric: lining-nums; }
 .v1 .desk-tabs [aria-selected='true'] { background: var(--blue); color: #fff; }
 .v1 .desk-panel { display: grid; grid-template-columns: 5fr 4fr 3fr; gap: clamp(1.5rem, 3vw, 3.25rem); margin-top: 1.75rem; animation: v1-in .55s var(--ease); }
 .v1 .desk-panel > img { width: 100%; height: 23rem; object-fit: cover; border-radius: var(--r); }

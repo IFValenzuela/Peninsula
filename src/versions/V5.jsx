@@ -12,13 +12,13 @@ const Corner = () => (
   <svg className="corner" viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esquema: la clínica está en la esquina de avenida Reforma y calle C">
     <rect width="640" height="520" fill="#cfe4f4" />
     <g fill="#fff"><rect y="300" width="640" height="96" /><rect x="372" width="84" height="520" /></g>
-    <g stroke="#9fc4e0" strokeWidth="4" strokeDasharray="22 18"><path d="M0 348H360M468 348H640M414 0V288M414 408V520" /></g>
+    <g stroke="#9fc4e0" strokeWidth="4" strokeDasharray="22 18"><path d="M304 348H360M468 348H640M414 0V288M414 408V520" /></g>
     <rect x="196" y="122" width="152" height="152" fill="#025798" />
     <path d="M238 156 306 198 238 240Z" fill="#fff" />
-    <g fontFamily="Overpass Variable, sans-serif" fontWeight="800" fontSize="30">
-      <rect x="28" y="320" width="196" height="56" rx="6" fill="#03294a" /><text x="48" y="359" fill="#fff">Av. Reforma</text>
-      <rect x="350" y="24" width="128" height="56" rx="6" fill="#03294a" /><text x="372" y="63" fill="#fff">Calle C</text>
-      <text x="150" y="106" fill="#03294a">Península OC</text>
+    <g fontFamily="Overpass Variable, sans-serif" fontWeight="800" fontSize="30" textAnchor="middle">
+      <rect x="64" y="320" width="220" height="56" rx="6" fill="#03294a" /><text x="174" y="359" fill="#fff">Av. Reforma</text>
+      <rect x="342" y="24" width="144" height="56" rx="6" fill="#03294a" /><text x="414" y="63" fill="#fff">Calle C</text>
+      <text x="262" y="106" fill="#03294a">Península OC</text>
     </g>
   </svg>
 );
@@ -47,8 +47,8 @@ export default function V5() {
               <Ext href={wa(`Hola, me duele ${a.la} y me gustaría agendar una consulta.`)} aria-label={`${a.name}: pedir cita por WhatsApp`}>
                 <strong>{a.name}</strong>
                 <span>{a.treats}</span>
-                <span className="dir-doc">{a.doctor ? doctorById(a.doctor).name : 'Te orientamos al llamar'}</span>
-                <em>Pedir cita<Tri /></em>
+                <span className="dir-doc">{a.doctor ? doctorById(a.doctor).name : 'Te decimos con quién ir'}</span>
+                <em>Pedir cita por WhatsApp<Tri /></em>
               </Ext>
             </li>
           ))}
@@ -89,10 +89,13 @@ export default function V5() {
 
       <section className="voice" aria-labelledby="voice-h">
         <h2 id="voice-h" className="sr-only">Pacientes</h2>
-        <figure>
-          <blockquote>“{main.quote}”</blockquote>
-          <figcaption><strong>{main.name}, {main.age} años.</strong> {main.what}.</figcaption>
-        </figure>
+        <div className="voice-main">
+          <figure>
+            <blockquote>“{main.quote}”</blockquote>
+            <figcaption><strong>{main.name}, {main.age} años.</strong> {main.what}.</figcaption>
+          </figure>
+          <Photo name="path" alt="Pareja mayor caminando por un sendero" sizes="(max-width: 64rem) 100vw, 40vw" />
+        </div>
         <ul>{rest.map((s) => <li key={s.name}><blockquote>“{s.quote}”</blockquote><p><strong>{s.name}, {s.age} años.</strong> {s.what}.</p></li>)}</ul>
       </section>
 

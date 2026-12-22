@@ -111,9 +111,12 @@
   .v2 .swim figure { padding: 2.75rem var(--gut); }
 }
 @media (prefers-reduced-motion: reduce) { .v2 .layer.on { animation: none; } }
-@media (max-width: 23.5rem) {
-  .v2 .film.film .mark { --lead: .5rem; }
-  .v2 .film-hombro { width: 44vw; margin-right: 3.5rem; }
-  .v2 .film-cadera { width: 54vw; }
-  .v2 .film-rodilla, .v2 .film-pie { margin-right: 3rem; }
+@media (max-width: 26.5rem) {
+  .v2 .film.film .mark { --lead: .5rem; font-size: .9375rem; }
+  .v2 .film-hombro { width: 38vw; margin-inline: 1.25rem 0; }
+  .v2 .film-cadera { width: 54vw; margin-left: 2.75rem; }
+  .v2 .film-rodilla { margin-left: 1.5rem; }
+}
+@media (min-width: 64.01rem) and (max-width: 85rem) {
+  .v2 .box-view .film-hombro { width: min(27vw, calc((100svh - var(--hd)) * .8 * var(--ar))); margin-right: 2rem; }
 }

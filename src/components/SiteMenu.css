@@ -1,38 +1,43 @@
 .menu-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: max(2.75rem, 44px); padding: 0 .25rem; font-size: var(--fs-nav); font-weight: 600; color: inherit; cursor: pointer; }
-.menu-toggle svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.menu-toggle svg { width: 1.75rem; height: 1.75rem; }
+.menu svg, .menu-toggle svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-.menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-ink); color: #fff; overflow-y: auto; overscroll-behavior: contain; }
-.menu[open] { display: grid; grid-template-rows: auto 1fr auto; }
+.menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: var(--color-ink); overflow-y: auto; overscroll-behavior: contain; }
+.menu[open] { display: flex; flex-direction: column; animation: menu-in .2s ease-out; }
 .menu::backdrop { background: none; }
+@keyframes menu-in { from { opacity: 0; } }
 
 /* The same bar as the header behind it */
-.menu-top { display: flex; align-items: center; justify-content: space-between; height: var(--sp-header); padding-inline: var(--sp-gutter); border-bottom: 1px solid transparent; }
+.menu-top { flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--sp-header); padding-inline: var(--sp-gutter); border-bottom: 1px solid transparent; }
 .menu-top a { display: grid; align-content: center; min-height: 44px; }
 .menu-top img { width: auto; height: var(--sp-logo); }
-.menu-top path { transform-origin: 12px 12px; }
-.menu-top path:nth-child(1) { transform: translateY(5px) rotate(45deg); }
-.menu-top path:nth-child(2) { opacity: 0; }
-.menu-top path:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
 
-/* The names share the height between the bar and the button, so the screen is always composed */
-.menu-pages { display: grid; justify-items: center; align-content: center; row-gap: clamp(0rem, 2.4dvh, 2rem); padding-block: .5rem; }
-.menu-pages a { display: flex; align-items: center; min-height: max(3.375rem, 44px); padding-inline: 1rem; font: 500 2.25rem/1.15 var(--font-serif); letter-spacing: -.02em; }
-.menu-pages a[aria-current] { color: #A9CBEA; }
+.menu-book { flex: none; padding: 1.25rem var(--sp-gutter) 1.375rem; background: #DCE8F2; }
+.menu-title { font: 500 1.875rem/1.15 var(--font-serif); letter-spacing: -.02em; }
+.menu-today { display: flex; align-items: center; gap: .5rem; margin: .375rem 0 1rem; font-size: 1.0625rem; }
+.menu-today svg { width: 1.25rem; height: 1.25rem; color: var(--color-primary); }
+.menu-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; }
+.menu-actions .btn { padding-inline: .25rem; gap: .625rem; }
+.menu-actions .btn svg { width: 1.375rem; }
 
-.menu-contact { display: grid; justify-items: center; gap: .875rem; padding: 0 var(--sp-gutter) clamp(.75rem, 5dvh, 3rem); }
-.menu-contact .link-under { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
+/* Rows share the height left, up to a comfortable size */
+.menu-pages { flex: 1000 0 auto; max-height: 27.5rem; display: flex; flex-direction: column; }
+.menu-pages a { flex: 1 0 auto; display: flex; align-items: center; gap: 1rem; min-height: max(3.25rem, 44px); padding-inline: var(--sp-gutter); border-bottom: 1px solid var(--color-line); font-size: 1.25rem; font-weight: 600; transition: background-color .2s; }
+.menu-pages svg { width: 1.5rem; height: 1.5rem; color: var(--color-primary); }
+.menu-pages svg:last-child { width: 1.25rem; margin-left: auto; color: #7C8A99; }
+.menu-pages a[aria-current] { color: var(--color-primary); }
+.menu-pages a:is(:hover, :active) { background: var(--color-mist); }
 
-/* Appears in place; the names settle one after another and the bars close into an X */
-.menu[open] { animation: menu-in .2s ease-out; }
-.menu[open] .menu-pages a { animation: menu-rise .6s var(--ease-out-soft) calc(.04s + var(--i) * .05s) both; }
-.menu[open] .menu-contact { animation: menu-rise .6s var(--ease-out-soft) .26s both; }
-.menu[open] .menu-top path { animation: menu-bars .4s var(--ease-out-soft) backwards; }
-@keyframes menu-in { from { opacity: 0; } }
-@keyframes menu-rise { from { transform: translateY(1.25rem); opacity: 0; } }
-@keyframes menu-bars { from { transform: none; opacity: 1; } }
+.menu-place { flex: 1 0 auto; padding: .875rem var(--sp-gutter) .5rem; background: var(--color-mist); font-size: var(--fs-small); line-height: 1.5; text-wrap: balance; }
+.menu-place a { display: flex; align-items: center; width: fit-content; min-height: 44px; font-weight: 600; color: var(--color-primary); text-decoration: underline 1px; text-underline-offset: .3em; }
 
-/* Phones held sideways */
+/* Phones held sideways: booking on one side, pages on the other */
 @media (max-height: 30rem) and (min-width: 30rem) {
-  .menu-pages { grid-template-columns: repeat(2, auto); justify-content: center; column-gap: 4rem; }
-  .menu-contact { grid-template-columns: auto auto; align-items: center; justify-content: center; gap: 2rem; }
+  .menu[open] { display: grid; grid-template: auto 1fr auto / 1fr 1fr; }
+  .menu-top { grid-column: 1 / -1; }
+  .menu-book { grid-row: 2 / 4; }
+  .menu-actions { grid-template-columns: 1fr; }
+  .menu-pages { max-height: none; }
+  .menu-pages a { min-height: 44px; }
+  .menu-place { display: none; }
 }

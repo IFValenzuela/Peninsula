@@ -11,6 +11,12 @@ export const hours = [
   ['Domingo', 'Cerrado'],
 ];
 
+// Hours posted for today, by the calendar in Mexicali (holidays are not known here)
+export function hoursToday() {
+  const day = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Tijuana', weekday: 'short' }).format();
+  return hours[{ Sat: 1, Sun: 2 }[day] ?? 0][1];
+}
+
 export const whatsapp = (text = 'Hola, me gustaría agendar una cita en Península OC.') =>
   `https://wa.me/526865510099?text=${encodeURIComponent(text)}`;
 

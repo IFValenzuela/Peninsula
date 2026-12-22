@@ -11,7 +11,7 @@ export default function TestimoniosPage() {
             <AllStories />
 
             {/* Trust stats */}
-            <section className="pb-[var(--sp-section)]">
+            <section className="sec bg-mist">
                 <div className="wrap">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-x-[var(--sp-col-gap)] gap-y-10">
                         {[

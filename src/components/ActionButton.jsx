@@ -16,7 +16,7 @@ function press({ currentTarget: button }) {
 }
 
 // The site's one button: icon, what it does, and what happens next, on a solid edge that sinks when pressed.
-// look: primary (on white), soft (second choice on white), light (on the photo, navy or grey), slate (second choice on navy).
+// look: primary (on white), soft (second choice on white), light (on the photo or grey).
 // The detail line must be true of the link: a number for calls, WhatsApp for chats.
 export default function ActionButton({ look = 'primary', icon, label, detail, href, className = '', ...rest }) {
   const outside = href?.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};

@@ -16,8 +16,8 @@ export default function VisitBand() {
       <div className="visit-text">
         <h2 className="t-section">¿Listo para recuperar tu vida activa?</h2>
         <div className="visit-actions">
-          <ActionButton look="light" icon="call" label="Llamar ahora" detail={PHONE} href={TEL} />
-          <ActionButton look="slate" icon="chat" label="Escribir por WhatsApp" detail="Te lleva al chat" href={whatsapp()} />
+          <ActionButton look="primary" icon="call" label="Llamar ahora" detail={PHONE} href={TEL} />
+          <ActionButton look="soft" icon="chat" label="Escribir por WhatsApp" detail="Te lleva al chat" href={whatsapp()} />
         </div>
         <dl>
           {hours.map(([day, time]) => <div key={day}><dt>{day}</dt><dd>{time}</dd></div>)}

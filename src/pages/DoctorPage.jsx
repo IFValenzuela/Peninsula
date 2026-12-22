@@ -210,7 +210,7 @@ export default function DoctorPage() {
       {/* ═══════════════════════════════════════════════════════════
           PATIENT TESTIMONIALS
       ══════════════════════════════════════════════════════════════ */}
-      <section className="pb-[var(--sp-section)]">
+      <section className="sec bg-mist">
         <div className="wrap">
           <h2 className="t-section text-center head-gap">
             Experiencias de pacientes

@@ -195,7 +195,6 @@
   .btn-primary { --btn-fill: var(--color-primary); --btn-over: #195788; --btn-edge: #0E3857; --btn-ink: #fff; }
   .btn-soft { --btn-fill: #DCE8F2; --btn-over: #CFDFEC; --btn-edge: #A9BFD1; --btn-ink: var(--color-ink); }
   .btn-light { --btn-fill: #fff; --btn-over: #EDF3F8; --btn-edge: #9DB3C6; --btn-ink: var(--color-ink); }
-  .btn-slate { --btn-fill: #405C80; --btn-over: #4B6A92; --btn-edge: #22364F; --btn-ink: #fff; }
 
   /* One line, for the corner of the screen */
   .btn-short { gap: .75rem; min-height: 3.25rem; padding-inline: 1.125rem 1.375rem; }

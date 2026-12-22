@@ -16,17 +16,17 @@ export default function EquipoPage() {
                 lead="Nuestros especialistas combinan formación internacional con un compromiso personal por tu bienestar y recuperación."
             />
 
-            <DoctorProfiles />
+            <DoctorProfiles heading={false} />
 
             {/* Values section */}
-            <section className="sec bg-mist">
+            <section className="sec wash">
                 <div className="wrap">
-                    <h2 className="t-section head-gap">Nuestros valores</h2>
+                    <h2 className="t-section head-gap text-center">Nuestros valores</h2>
                     <div className="grid md:grid-cols-3 gap-x-[var(--sp-col-gap)] gap-y-10">
                         {values.map((v) => (
-                            <div key={v.title} className="border-t border-ink/15 pt-6">
+                            <div key={v.title} className="text-center">
                                 <h3 className="t-card">{v.title}</h3>
-                                <p className="t-small text-muted mt-2 max-w-[34ch]">{v.desc}</p>
+                                <p className="t-small text-muted mt-2 max-w-[34ch] mx-auto">{v.desc}</p>
                             </div>
                         ))}
                     </div>

@@ -17,7 +17,7 @@ export default function VisitBand() {
         <a href={TEL} className="visit-phone">{PHONE}</a>
         <div className="visit-actions">
           <a href={whatsapp()} target="_blank" rel="noopener noreferrer" className="btn btn-light">Escribir por WhatsApp</a>
-          <a href={MAPS} target="_blank" rel="noopener noreferrer" className="btn btn-line">Cómo llegar</a>
+          <a href={MAPS} target="_blank" rel="noopener noreferrer" className="btn btn-line-light">Cómo llegar</a>
         </div>
         <dl>
           {hours.map(([day, time]) => <div key={day}><dt>{day}</dt><dd>{time}</dd></div>)}

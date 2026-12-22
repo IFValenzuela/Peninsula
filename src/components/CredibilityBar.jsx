@@ -7,7 +7,7 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// The statement beside one photograph that runs to the edge of the screen and rests on the blue section below.
+// The statement beside one photograph that runs to the edge of the screen and fades into the page.
 export default function CredibilityBar() {
   // Plays once, like every other reveal on the site
   const [headRef, visible] = useInViewOnce(0.3);

@@ -13,7 +13,7 @@
   --color-trust-blue: #1A5276;
   --color-trust-blue-light: #2471A3;
   --color-teal: #5A92BE;
-  --color-teal-dark: #386588;
+  --color-teal-dark: #235F8E;
   --color-teal-light: #EAF2F9;
   --color-white: #FFFFFF;
   --color-off-white: #F4F6F8;
@@ -31,14 +31,14 @@
   /* Editorial palette (see design-dna.json) */
   --color-ink: #0A1628;
   --color-ink-soft: #2E3440;
-  --color-muted: #5B6470;
+  --color-muted: #4B5868;
   --color-line: #E3E6EA;
-  --color-mist: #E6EDF4;      /* cool tint — must read as a different surface from paper */
+  --color-mist: #E3EEF7;      /* the logo blue, very diluted; sections wash into it and back to white */
   --color-paper: #FFFFFF;
 
   /* Filled actions use the brand's clinical blue — navy is reserved for the footer */
-  --color-primary: #3F6F96;
-  --color-primary-hover: #345C7D;
+  --color-primary: #1D6299;
+  --color-primary-hover: #164E7C;
 
   /* Literata for headings; Atkinson Hyperlegible (made for low vision) for everything else */
   --font-serif: 'Literata Variable', 'Literata Fallback', Georgia, serif;
@@ -61,8 +61,8 @@
   --fs-small: clamp(1.0625rem, 1.047rem + 0.06536vw, 1.125rem);
   --fs-kicker: clamp(0.875rem, 0.8591rem + 0.06536vw, 0.9375rem);
   --fs-nav: clamp(1.0625rem, 1.047rem + 0.06536vw, 1.125rem);
-  --sp-section: clamp(5rem, 4.235rem + 3.137vw, 8rem);
-  --sp-head-gap: clamp(2.75rem, 2.368rem + 1.569vw, 4.25rem);
+  --sp-section: clamp(4rem, 3.4rem + 2vw, 6.25rem);
+  --sp-head-gap: clamp(2rem, 1.7rem + 1.3vw, 3.25rem);
   --sp-row-pad: clamp(1.5rem, 1.341rem + 0.6536vw, 2.125rem);
   --sp-line-pad: clamp(0.875rem, 0.8272rem + 0.1961vw, 1.0625rem);
   --sp-col-gap: clamp(1.75rem, 1.431rem + 1.307vw, 3rem);
@@ -71,7 +71,13 @@
   --sp-btn-pad: clamp(1.625rem, 1.561rem + 0.2614vw, 1.875rem);
   --sp-header: clamp(4.75rem, 4.623rem + 0.5229vw, 5.25rem);
   --sp-logo: clamp(2.125rem, 1.998rem + 0.5229vw, 2.625rem);
-  --container: 92.5rem;
+  /* Reading column: comfortable margins on a laptop, never text pinned to the edge of the screen */
+  --content: min(100vw - 2 * var(--sp-gutter), 84rem);
+  --edge: calc((100vw - var(--content)) / 2);
+}
+
+@media (min-width: 64rem) {
+  :root { --sp-gutter: 4vw; --content: min(78vw, 84rem); }
 }
 
 /* === Base Styles — layered so Tailwind utilities (e.g. text-white on a heading) win === */
@@ -135,7 +141,8 @@
   .t-small { font-size: var(--fs-small); line-height: 1.5; }
 
   /* === Layout === */
-  .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--sp-gutter); }
+  .wrap { width: 100%; padding-inline: var(--edge); }
+  .wash { background: linear-gradient(to bottom, transparent, var(--color-mist) 22%, var(--color-mist) 70%, transparent); }
   .sec { padding-block: var(--sp-section); }
   .head-gap { margin-bottom: var(--sp-head-gap); }
   .line-pad { padding-block: var(--sp-line-pad); }

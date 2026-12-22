@@ -16,6 +16,9 @@ export default function WhatsAppButton() {
         return () => { obs.disconnect(); setAway(false); };
     }, [pathname]);
 
+    // The contact page already offers WhatsApp in its first screen
+    if (pathname === '/contacto') return null;
+
     return (
         <a
             href={`https://wa.me/${phone}?text=${message}`}

@@ -24,7 +24,7 @@ const footerLinks = {
 
 export default function Footer() {
     return (
-        <footer style={{ background: '#0A1628', color: 'rgba(255,255,255,.72)' }}>
+        <footer style={{ background: 'var(--color-navy)', color: 'rgba(255,255,255,.72)' }}>
             <style>{`
                 .ft-link {
                     font-size: var(--fs-small);
@@ -40,7 +40,7 @@ export default function Footer() {
                 }
                 @media (min-width: 640px) {
                     .ft-main-grid {
-                        grid-template-columns: 1fr 1fr;
+                        grid-template-columns: repeat(3, 1fr);
                     }
                     .ft-main-grid > .ft-brand {
                         grid-column: 1 / -1;

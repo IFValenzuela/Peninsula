@@ -25,24 +25,25 @@ const testimonials = [
   },
 ];
 
-function Story({ t }) {
+function Story({ t, lead }) {
   const [ref, style] = useReveal();
   return (
-    <li ref={ref} style={style}>
-      <h3 className="t-row">{t.result}</h3>
-      <blockquote>“{t.quote}”</blockquote>
+    <li ref={ref} style={style} className={lead ? 'story-lead' : undefined}>
+      <h3 className={lead ? 't-lead' : 't-card'}>{t.result}</h3>
+      <blockquote className={lead ? 't-quote' : undefined}>“{t.quote}”</blockquote>
       <p className="story-who"><b>{t.name}, {t.age} años</b>{t.diagnosis}</p>
     </li>
   );
 }
 
-export default function Testimonials() {
+// heading={false} on /testimonios, where the page title already says it
+export default function Testimonials({ heading = true }) {
   const [headerRef, headerStyle] = useReveal();
   return (
-    <section className="stories bg-mist sec" id="testimonios">
+    <section className={`stories ${heading ? 'sec' : 'pb-[var(--sp-section)]'}`} id="testimonios">
       <div className="wrap">
-        <h2 ref={headerRef} style={headerStyle} className="t-section">Experiencias de nuestros pacientes</h2>
-        <ul>{testimonials.map((t) => <Story key={t.name} t={t} />)}</ul>
+        <h2 ref={headerRef} style={headerStyle} className={heading ? 't-section text-center' : 'sr-only'}>Experiencias de nuestros pacientes</h2>
+        <ul>{testimonials.map((t, i) => <Story key={t.name} t={t} lead={i === 0} />)}</ul>
       </div>
     </section>
   );

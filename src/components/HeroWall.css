@@ -46,11 +46,11 @@
 .hw-accent { color: #b9d5ec; }
 .hw-copy p {
   margin: clamp(16px, 3svh, 28px) 0 clamp(20px, 3.6svh, 36px);
-  max-width: min(36ch, 27vw);
+  max-width: min(36ch, 25vw);
   font-size: var(--fs-body);
   line-height: 1.5;
 }
-.hw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.hw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
 .hw-actions .link-under { font-size: var(--fs-small); font-weight: 600; text-decoration-color: rgba(255, 255, 255, .6); }
 .hw :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 

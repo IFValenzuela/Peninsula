@@ -8,4 +8,6 @@
 | `doctor-muestra-2` | Unsplash `photo-1594824476967-48c8b964273f`. **Foto de muestra** |
 | `doctor-muestra-3` | Unsplash `photo-1622253692010-333f2da6031d`. **Foto de muestra**; uniforme virado a azul |
 
+Los tres retratos `doctor-muestra-*` están recortados (WebP con fondo transparente).
+
 Las personas en las fotos de muestra no trabajan en la clínica. Cambiarlas antes de publicar.

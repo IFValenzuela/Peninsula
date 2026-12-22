@@ -5,6 +5,7 @@ import './bands.css';
 
 const count = stories.length;
 const TURN = 7000; // ms per sentence
+const AFTER_PICK = 12000; // longer after someone chooses one
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function Story({ story, ...rest }) {
@@ -28,13 +29,13 @@ export function AllStories() {
   );
 }
 
-// One patient, one sentence at a time. It turns by itself until someone picks a dot, waits while
-// a finger, the pointer or the keyboard rests on it, and can be swiped.
+// One patient, one sentence at a time. It turns by itself, waits while a finger is on the sentence
+// or while the mouse or keyboard is on the dots, and can be swiped.
 export default function Testimonials() {
   const [headerRef, headerStyle] = useReveal();
   const track = useRef(null);
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(() => !still());
+  const [picked, setPicked] = useState(0); // when a dot was last chosen, 0 once it has moved on
   const [seen, setSeen] = useState(false);
   const [held, setHeld] = useState(false);
 
@@ -60,28 +61,28 @@ export default function Testimonials() {
     return () => { clearTimeout(settle); ul.removeEventListener('scroll', onScroll); obs.disconnect(); };
   }, []);
 
-  // Waits while the story is off screen or under a finger; every change starts the count again
+  // Waits while off screen or held; every change starts the count again
   useEffect(() => {
-    if (!playing || !seen || held) return undefined;
-    const t = setTimeout(() => { slide(index + 1); }, TURN);
+    if (!seen || held || still()) return undefined;
+    const t = setTimeout(() => { setPicked(0); slide(index + 1); }, picked ? AFTER_PICK : TURN);
     return () => clearTimeout(t);
-  }, [playing, seen, held, index]);
+  }, [picked, seen, held, index]);
 
   return (
-    <section
-      className="stories sec bg-white" id="testimonios"
-      onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)} onPointerLeave={(e) => e.pointerType === 'mouse' && setHeld(false)}
-      onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}
-    >
+    <section className="stories sec bg-mist" id="testimonios">
       <div className="wrap">
         <h2 ref={headerRef} style={headerStyle} className="stories-title">Experiencias de nuestros pacientes</h2>
         <ul ref={track} onTouchStart={() => setHeld(true)} onTouchEnd={() => setHeld(false)} onTouchCancel={() => setHeld(false)}>
           {stories.map((s) => <Story key={s.name} story={s} />)}
           <Story story={stories[0]} data-copy aria-hidden="true" />
         </ul>
-        <div className="story-dots">
+        <div
+          className="story-dots"
+          onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)} onPointerLeave={(e) => e.pointerType === 'mouse' && setHeld(false)}
+          onKeyUp={() => setHeld(true)} onBlur={() => setHeld(false)}
+        >
           {stories.map((s, i) => (
-            <button key={s.name} type="button" aria-label={`Historia ${i + 1} de ${count}`} aria-current={i === index || undefined} onClick={() => { setPlaying(false); slide(i); }} />
+            <button key={s.name} type="button" aria-label={`Historia ${i + 1} de ${count}`} aria-current={i === index || undefined} onClick={() => { setPicked(Date.now()); setHeld(false); setIndex(i); slide(i); }} />
           ))}
         </div>
       </div>

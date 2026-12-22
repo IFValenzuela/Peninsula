@@ -63,7 +63,9 @@
 .story-who b { display: block; color: var(--color-ink); }
 .story-dots { display: flex; justify-content: center; margin-top: 1.25rem; }
 .story-dots button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; cursor: pointer; }
-.story-dots button::before { content: ''; width: .625rem; height: .625rem; border-radius: 50%; background: #A9B5C1; }
+.story-dots button::before { content: ''; width: .625rem; height: .625rem; border-radius: 50%; background: #75879A; }
+.story-dots button:focus-visible { outline: none; }
+.story-dots button:focus-visible::before { outline: 2px solid var(--color-teal-dark); outline-offset: 4px; }
 .story-dots [aria-current]::before { background: var(--color-ink); }
 .stories-all ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: calc(var(--sp-section) * .7) var(--sp-col-gap); margin: 0 auto; max-width: 68rem; overflow: visible; }
 .stories-all blockquote { font-size: var(--fs-h2); }

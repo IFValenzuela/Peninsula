@@ -19,7 +19,7 @@ export default function EquipoPage() {
             <DoctorProfiles heading={false} />
 
             {/* Values section */}
-            <section className="sec wash">
+            <section className="sec bg-mist">
                 <div className="wrap">
                     <h2 className="t-section head-gap text-center">Nuestros valores</h2>
                     <div className="grid md:grid-cols-3 gap-x-[var(--sp-col-gap)] gap-y-10">

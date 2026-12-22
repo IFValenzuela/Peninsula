@@ -161,7 +161,7 @@ export default function DoctorPage() {
       {/* ═══════════════════════════════════════════════════════════
           FORMATION + CERTIFICATIONS  (2-col on desktop)
       ══════════════════════════════════════════════════════════════ */}
-      <section className="sec wash">
+      <section className="sec bg-mist">
         <div className="wrap">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-x-[calc(var(--sp-col-gap)*2)]">
 

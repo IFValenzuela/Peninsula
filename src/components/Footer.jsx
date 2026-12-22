@@ -35,9 +35,10 @@ export default function Footer() {
                 .ft-link:hover { color: #fff; }
                 .ft-main-grid {
                     display: grid;
-                    grid-template-columns: 1fr;
-                    gap: 48px var(--sp-col-gap);
+                    grid-template-columns: 1fr 1fr;
+                    gap: 40px var(--sp-col-gap);
                 }
+                .ft-main-grid > .ft-brand { grid-column: 1 / -1; }
                 @media (min-width: 640px) {
                     .ft-main-grid {
                         grid-template-columns: repeat(3, 1fr);

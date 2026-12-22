@@ -26,7 +26,7 @@ export default function EspecialidadesPage() {
             <TriageWidget heading={false} />
 
             {/* Additional info */}
-            <section className="sec wash">
+            <section className="sec bg-mist">
                 <div className="wrap grid lg:grid-cols-2 gap-x-[calc(var(--sp-col-gap)*2)] gap-y-10 items-center">
                     <div>
                         <h2 className="t-section">Tecnología de vanguardia</h2>

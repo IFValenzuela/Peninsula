@@ -25,7 +25,7 @@ export default function ContactoPage() {
                 lead="Estamos listos para ayudarte. Elige el método de contacto que prefieras."
             />
 
-            <section className="pt-6 pb-[var(--sp-section)]">
+            <section className="sec">
                 <div className="wrap">
                     <div className="grid lg:grid-cols-2 gap-14 lg:gap-[calc(var(--sp-col-gap)*2)]">
                         {/* Contact Form */}

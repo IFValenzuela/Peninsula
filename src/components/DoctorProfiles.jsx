@@ -4,7 +4,7 @@ import { whatsapp } from '../data/clinic';
 import { PLACEHOLDER_TEAM, doctors } from '../data/doctors';
 import './bands.css';
 
-// Portraits are cut out (transparent WebP) so the whole team stands on one continuous backdrop.
+// Portraits are cut out (transparent WebP) and stand on one solid backdrop, edge to edge.
 // heading={false} on /equipo, where the page title already says it
 export default function DoctorProfiles({ heading = true }) {
   const [headerRef, headerStyle] = useReveal();
@@ -24,7 +24,7 @@ export default function DoctorProfiles({ heading = true }) {
             <div className="team-photo">
               <img
                 src={doc.image} srcSet={`${doc.image.replace('-1200.', '-640.')} 640w, ${doc.image} 1200w`}
-                sizes="(min-width: 48rem) 34vw, 44vw" width="1200" height="1286" alt="" loading="lazy"
+                sizes="(min-width: 48rem) 34vw, 90vw" width="1200" height="1286" alt="" loading="lazy"
               />
             </div>
             <div className="team-text">

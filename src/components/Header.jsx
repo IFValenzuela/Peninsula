@@ -31,8 +31,7 @@ export default function Header() {
         <header
             className="fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)]"
             style={{
-                background: solid ? 'rgba(255,255,255,0.97)' : 'transparent',
-                backdropFilter: solid ? 'blur(12px)' : 'none',
+                background: solid ? '#fff' : 'transparent',
                 borderBottom: solid ? '1px solid #E3E6EA' : '1px solid transparent',
             }}
         >
@@ -160,7 +159,7 @@ export default function Header() {
 
             {/* Mobile Menu */}
             {mobileOpen && (
-                <div style={{ background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderTop: '1px solid #E3E6EA' }}>
+                <div style={{ background: '#fff', borderTop: '1px solid #E3E6EA' }}>
                     <div style={{ padding: '8px 24px 24px', display: 'flex', flexDirection: 'column' }}>
                         {navItems.map((item) => (
                             <Link key={item.label} to={item.href || '/'}

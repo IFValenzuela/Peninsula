@@ -83,7 +83,7 @@ export default function TriageWidget({ heading = true }) {
   }, [open]);
 
   return (
-    <section className={`areas ${heading ? 'sec wash' : 'pb-[var(--sp-section)]'}`} id="triage">
+    <section className={`areas sec ${heading ? 'bg-mist' : 'bg-white'}`} id="triage">
       <div ref={ref} style={style} className="wrap">
         <div className={heading ? 'section-top' : 'sr-only'}>
           <h2 className="t-section">Área de atención</h2>

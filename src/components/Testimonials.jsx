@@ -40,7 +40,7 @@ function Story({ t, lead }) {
 export default function Testimonials({ heading = true }) {
   const [headerRef, headerStyle] = useReveal();
   return (
-    <section className={`stories ${heading ? 'sec' : 'pb-[var(--sp-section)]'}`} id="testimonios">
+    <section className={"stories sec bg-white"} id="testimonios">
       <div className="wrap">
         <h2 ref={headerRef} style={headerStyle} className={heading ? 't-section text-center' : 'sr-only'}>Experiencias de nuestros pacientes</h2>
         <ul>{testimonials.map((t, i) => <Story key={t.name} t={t} lead={i === 0} />)}</ul>

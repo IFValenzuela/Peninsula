@@ -33,7 +33,8 @@
   --color-ink-soft: #2E3440;
   --color-muted: #4B5868;
   --color-line: #E3E6EA;
-  --color-mist: #E3EEF7;      /* the logo blue, very diluted; sections wash into it and back to white */
+  --color-mist: #F1F5F8;      /* the one quiet ground besides white; always solid, never faded */
+  --color-studio: #D3DDE6;    /* backdrop behind every portrait, like one photo studio */
   --color-paper: #FFFFFF;
 
   /* Filled actions use the brand's clinical blue — navy is reserved for the footer */
@@ -50,8 +51,8 @@
    One set of tokens for the whole site. Each value grows smoothly from a 390px phone to a
    1920px desktop. Change sizes here, never in a component. */
 :root {
-  --fs-h1: clamp(2.5rem, 2.118rem + 1.569vw, 4rem);
-  --fs-h2: clamp(2rem, 1.745rem + 1.046vw, 3rem);
+  --fs-h1: clamp(2.5rem, 2rem + 2vw, 4.25rem);
+  --fs-h2: clamp(2.125rem, 1.75rem + 1.5vw, 3.375rem);
   --fs-h3: clamp(1.4375rem, 1.358rem + 0.3268vw, 1.75rem);
   --fs-row: clamp(1.8125rem, 1.637rem + 0.719vw, 2.5rem);
   --fs-quote: clamp(1.5rem, 1.309rem + 0.7843vw, 2.25rem);
@@ -61,7 +62,7 @@
   --fs-small: clamp(1.0625rem, 1.047rem + 0.06536vw, 1.125rem);
   --fs-kicker: clamp(0.875rem, 0.8591rem + 0.06536vw, 0.9375rem);
   --fs-nav: clamp(1.0625rem, 1.047rem + 0.06536vw, 1.125rem);
-  --sp-section: clamp(4rem, 3.4rem + 2vw, 6.25rem);
+  --sp-section: clamp(4rem, 3.3rem + 2.7vw, 7rem);
   --sp-head-gap: clamp(2rem, 1.7rem + 1.3vw, 3.25rem);
   --sp-row-pad: clamp(1.5rem, 1.341rem + 0.6536vw, 2.125rem);
   --sp-line-pad: clamp(0.875rem, 0.8272rem + 0.1961vw, 1.0625rem);
@@ -99,7 +100,7 @@
   }
 
   h1, h2, h3, h4 {
-    font-weight: 600;
+    font-weight: 500;
     color: var(--color-ink);
     text-wrap: balance;
   }
@@ -133,7 +134,7 @@
   @media (max-width: 40rem) { .t-intro { font-size: var(--fs-h2); } }
   .t-section { font-size: var(--fs-h2); line-height: 1.15; }
   .t-card { font-size: var(--fs-h3); line-height: 1.25; }
-  .t-row { font-size: var(--fs-row); font-weight: 600; line-height: 1.2; }
+  .t-row { font-size: var(--fs-row); font-weight: 500; line-height: 1.2; }
   .t-quote { font-size: var(--fs-quote); font-weight: 400; line-height: 1.4; letter-spacing: -.01em; }
   .t-num { font-size: var(--fs-num); font-weight: 500; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
 
@@ -142,7 +143,7 @@
 
   /* === Layout === */
   .wrap { width: 100%; padding-inline: var(--edge); }
-  .wash { background: linear-gradient(to bottom, transparent, var(--color-mist) 22%, var(--color-mist) 70%, transparent); }
+  
   .sec { padding-block: var(--sp-section); }
   .head-gap { margin-bottom: var(--sp-head-gap); }
   .line-pad { padding-block: var(--sp-line-pad); }
@@ -245,9 +246,11 @@
     z-index: 0;
   }
 
+  /* These slide over the pinned photo, so each one needs a solid ground; white is the safety net */
   .curtain ~ * {
     position: relative;
     z-index: 1;
+    background-color: #fff;
   }
 
   @media (prefers-reduced-motion: reduce) {

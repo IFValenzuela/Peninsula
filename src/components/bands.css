@@ -1,20 +1,19 @@
-/* Sections run from edge to edge and dissolve into one another: white washes into a pale tint of
-   the logo blue and back, photographs fade into the page, and the page settles into the navy footer. */
+/* Sections run from edge to edge on solid grounds: white, one quiet tint, and navy at the end.
+   Photographs are cut square and run to the edge of the screen. No gradients, no masks: the home
+   page slides over a pinned hero, so every section must be opaque. */
 .section-top { width: min(100% - 2 * var(--sp-gutter), 46rem); margin: 0 auto var(--sp-head-gap); text-align: center; }
 .wrap > .section-top { width: min(100%, 46rem); }
 .section-top p { margin: 1rem auto 0; max-width: 44ch; text-wrap: balance; }
-.sample { position: absolute; z-index: 1; right: var(--edge); top: 1rem; font-size: var(--fs-kicker); color: var(--color-ink-soft); }
-.page-top { padding: calc(var(--sp-header) + var(--sp-section) * .7) 0 calc(var(--sp-section) * .7); background: linear-gradient(to bottom, var(--color-mist) 35%, transparent); }
+.sample { position: absolute; z-index: 1; right: var(--sp-gutter); top: 1rem; font-size: var(--fs-kicker); color: var(--color-ink-soft); }
+.page-top { padding: calc(var(--sp-header) + var(--sp-section) * .7) 0 calc(var(--sp-section) * .7); }
 
 /* Statement and photograph */
-.intro { display: grid; grid-template-columns: 46fr 54fr; background: #fff; }
-.intro-text { position: relative; z-index: 1; align-self: center; padding: var(--sp-section) 0 var(--sp-section) var(--edge); }
+.intro { display: grid; grid-template-columns: 1fr 1fr; background: #fff; }
+.intro-text { position: relative; z-index: 1; align-self: center; padding: var(--sp-section) var(--sp-col-gap) var(--sp-section) var(--edge); }
 .intro-text h2 { font-size: min(var(--fs-h1) * .94, 11.2vw); }
 .intro-photo { position: relative; margin: 0; min-height: clamp(32rem, 40vw, 52rem); }
 .intro-photo img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 0;
-  mask-image: linear-gradient(to right, transparent, #000 34%), linear-gradient(to top, transparent, #000 26%);
-  mask-composite: intersect;
 }
 
 /* Áreas */
@@ -38,22 +37,23 @@
 .area-body:not([hidden]) { animation: area-in .5s var(--ease-out-soft); }
 @keyframes area-in { from { opacity: 0; transform: translateY(10px); } }
 
-/* Especialistas: one shared backdrop */
-.team { padding-block: calc(var(--sp-section) * .8) calc(var(--sp-section) * .6); }
-.team-page { padding-top: 0; }
-.team .section-top { margin-bottom: 0; }
-.team-page .section-top p { margin-top: 0; }
+/* Especialistas: three portraits against the same studio backdrop, from edge to edge */
+.team { padding-block: var(--sp-section); background: #fff; }
+.team-page { padding-top: 1.5rem; }
+.team-page .section-top { margin-bottom: 1.5rem; }
+.team-page .section-top p, .team-page .pending { margin-top: 0; }
 .pending { display: block; margin-top: .5rem; font-size: var(--fs-small); color: var(--color-teal-dark); }
-.team-band { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin: 0; padding: 0 calc(var(--edge) * .55); background: linear-gradient(to bottom, transparent, var(--color-mist) 38%, var(--color-mist) 58%, transparent 82%); }
-.team-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 1286; object-fit: contain; object-position: 50% 100%; mask-image: linear-gradient(to top, transparent, #000 24%); }
-.team-text { padding: .25rem 1rem 0; text-align: center; }
+.team-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 .375rem; list-style: none; margin: 0; padding: 0; }
+.team-photo { background: var(--color-studio); }
+.team-photo img { display: block; width: 100%; height: auto; }
+.team-text { padding: 1.75rem 1rem 0; text-align: center; }
 .team-text p { margin: .35rem 0 0; color: var(--color-ink-soft); }
 .team-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; margin-top: 1rem; }
 
 /* Testimonios: one opens, three follow; nothing moves by itself */
 .stories ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--sp-section) * .7) calc(var(--sp-col-gap) * 1.5); list-style: none; margin: 0; padding: 0; }
 .stories h2:not(.sr-only) + ul { margin-top: var(--sp-head-gap); }
-.stories h3 { color: var(--color-teal-dark); }
+
 .stories blockquote { margin: .9rem 0 0; color: var(--color-ink); text-wrap: pretty; }
 .story-who { margin: 1rem 0 0; color: var(--color-ink-soft); }
 .story-who b { display: block; color: var(--color-ink); }
@@ -61,15 +61,13 @@
 .story-lead h3 { font-family: var(--font-serif); font-weight: 600; }
 .story-lead blockquote { text-wrap: balance; }
 
-/* Contacto: the entrance fades into the navy that carries on through the footer */
-.visit { position: relative; display: grid; grid-template-columns: 52fr 48fr; background: var(--color-navy); color: rgba(255, 255, 255, .86); }
+/* Contacto: the entrance beside everything needed to call or arrive; the navy carries on through the footer */
+.visit { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--color-navy); color: rgba(255, 255, 255, .86); }
 .visit-photo { position: relative; }
 .visit-photo img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 20%;
-  mask-image: linear-gradient(to left, transparent, #000 17%), linear-gradient(to top, transparent, #000 24%);
-  mask-composite: intersect;
 }
-.visit-text { min-width: 0; padding: var(--sp-section) var(--edge) calc(var(--sp-section) * .8) 2rem; font-size: var(--fs-lead); line-height: 1.55; }
+.visit-text { min-width: 0; padding: var(--sp-section) var(--edge) var(--sp-section) calc(var(--sp-col-gap) * 1.6); font-size: var(--fs-lead); line-height: 1.55; }
 .visit h2 { color: #fff; }
 .visit-phone { display: block; width: fit-content; margin-top: 1.25rem; font-family: var(--font-serif); font-size: clamp(2.4rem, 4.6vw, 5rem); font-weight: 500; line-height: 1.05; letter-spacing: -.03em; white-space: nowrap; font-variant-numeric: lining-nums; color: #fff; }
 .visit-phone:hover { color: #b9d5ec; }
@@ -83,33 +81,29 @@
 
 /* Doctor page */
 .profile-grid { min-height: min(46rem, 100dvh); }
-.profile-top { background: linear-gradient(to bottom, var(--color-mist) 55%, transparent); }
-.profile-top img { mask-image: linear-gradient(to top, transparent, #000 18%); }
-.profile-sample { top: auto; bottom: 0; left: 0; right: 0; text-align: center; }
+.profile-top { background: var(--color-studio); }
+.profile-sample { top: calc(var(--sp-header) + 1rem); }
 
 @media (max-width: 61.99rem) {
   .intro { grid-template-columns: minmax(0, 1fr); }
-  .intro-text { padding: var(--sp-section) var(--edge) 0; }
-  .intro-photo { min-height: 0; } .intro-photo img { position: static; height: auto; aspect-ratio: 4 / 3; mask-image: linear-gradient(to top, transparent, #000 26%), linear-gradient(to bottom, transparent, #000 9%); }
-  .sample { top: auto; bottom: 0; }
+  .intro-text { padding: var(--sp-section) var(--edge); }
+  .intro-photo { min-height: 0; } .intro-photo img { position: static; height: auto; aspect-ratio: 4 / 3; }
   .area-list { min-height: 0; }
   .area { border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent); }
   .area-head::after { content: '+'; position: absolute; right: 0; top: 50%; translate: 0 -54%; font: 400 2.1rem/1 var(--font-sans); }
   .area[data-open] .area-head::after { content: '\2212'; }
   .area-body { padding-bottom: 1.75rem; }
   .visit { grid-template-columns: minmax(0, 1fr); }
-  .visit-photo img { position: static; height: auto; aspect-ratio: 5 / 4; mask-image: linear-gradient(to top, transparent, #000 34%); }
-  .visit-text { padding: 0 var(--edge) var(--sp-section); }
+  .visit-photo img { position: static; height: auto; aspect-ratio: 5 / 4; }
+  .visit-text { padding: calc(var(--sp-section) * .75) var(--edge) var(--sp-section); }
   .visit-phone { font-size: clamp(2.4rem, 13vw, 6rem); }
 }
 @media (max-width: 47.99rem) {
   .area-cols { grid-template-columns: 1fr; margin-block: 1.25rem 1.5rem; }
   .area-body .btn, .visit-actions .btn, .profile-top .btn { width: 100%; }
   .profile-grid { min-height: 0; }
-  .team-band { grid-template-columns: 1fr; background: none; padding: 1.5rem 0 0; }
-  .team-band li { display: grid; grid-template-columns: 46vw minmax(0, 1fr); align-items: center; }
-  .team-photo { background: radial-gradient(closest-side, var(--color-mist) 55%, transparent); }
-  .team-text { text-align: left; padding: 0 var(--sp-gutter) 0 .5rem; }
-  .team-links { justify-content: flex-start; gap: .25rem 1.5rem; }
+  .profile-sample { top: 0; }
+  .team-band { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .team-text { padding-top: 1.25rem; }
   .stories ul { grid-template-columns: 1fr; gap: 3rem; }
 }

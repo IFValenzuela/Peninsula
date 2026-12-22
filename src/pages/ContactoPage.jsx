@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import PageHeader from '../components/PageHeader'
 
 const contactRows = [
@@ -21,6 +22,75 @@ function Field({ id, label, children }) {
     )
 }
 
+// Portfolio demo: submitting only shows the confirmation. Nothing is sent or stored.
+function ContactForm() {
+    const [sent, setSent] = useState(false)
+    const headingRef = useRef(null)
+
+    // Move focus to the confirmation so keyboard and screen reader users land on it,
+    // and bring it into view: scroll-mt keeps it clear of the fixed header
+    useEffect(() => {
+        if (!sent) return
+        headingRef.current?.focus({ preventScroll: true })
+        headingRef.current?.scrollIntoView({ block: 'nearest' })
+    }, [sent])
+
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        setSent(true)
+    }
+
+    if (sent) {
+        return (
+            <div className="border-t border-line pt-8">
+                <h2 ref={headingRef} tabIndex={-1} className="t-section outline-none scroll-mt-32">Tu mensaje fue enviado</h2>
+                <p className="t-lead text-muted mt-5 max-w-[40ch]">
+                    Gracias por escribirnos. Te contactaremos pronto para agendar tu cita.
+                </p>
+                <button type="button" onClick={() => setSent(false)} className="inline-flex items-center min-h-11 mt-6 text-ink cursor-pointer">
+                    <span className="link-line">Enviar otro mensaje</span>
+                </button>
+            </div>
+        )
+    }
+
+    return (
+        <>
+            <h2 className="t-section mb-8">Envíanos un mensaje</h2>
+            <form className="space-y-6" onSubmit={handleSubmit}>
+                <div className="grid md:grid-cols-2 gap-6">
+                    <Field id="nombre" label="Nombre completo">
+                        <input id="nombre" type="text" autoComplete="name" required placeholder="Tu nombre" className="field" />
+                    </Field>
+                    <Field id="telefono" label="Teléfono">
+                        <input id="telefono" type="tel" autoComplete="tel" required placeholder="686 000 0000" className="field" />
+                    </Field>
+                </div>
+                <Field id="email" label="Correo electrónico">
+                    <input id="email" type="email" placeholder="tu@email.com" className="field" />
+                </Field>
+                <Field id="especialidad" label="Especialidad de interés">
+                    <select id="especialidad" className="field">
+                        <option>Selecciona una especialidad</option>
+                        <option>Rodilla</option>
+                        <option>Hombro</option>
+                        <option>Cadera</option>
+                        <option>Columna</option>
+                        <option>Pie y tobillo</option>
+                        <option>Medicina deportiva</option>
+                    </select>
+                </Field>
+                <Field id="mensaje" label="Mensaje">
+                    <textarea id="mensaje" rows={5} placeholder="Describe brevemente tu situación..." className="field" />
+                </Field>
+                <button type="submit" className="btn btn-primary w-full">
+                    Enviar solicitud
+                </button>
+            </form>
+        </>
+    )
+}
+
 export default function ContactoPage() {
     return (
         <>
@@ -35,37 +105,7 @@ export default function ContactoPage() {
                     <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
                         {/* Contact Form */}
                         <div>
-                            <h2 className="t-section mb-8">Envíanos un mensaje</h2>
-                            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-                                <div className="grid md:grid-cols-2 gap-6">
-                                    <Field id="nombre" label="Nombre completo">
-                                        <input id="nombre" type="text" placeholder="Tu nombre" className="field" />
-                                    </Field>
-                                    <Field id="telefono" label="Teléfono">
-                                        <input id="telefono" type="tel" placeholder="686 000 0000" className="field" />
-                                    </Field>
-                                </div>
-                                <Field id="email" label="Correo electrónico">
-                                    <input id="email" type="email" placeholder="tu@email.com" className="field" />
-                                </Field>
-                                <Field id="especialidad" label="Especialidad de interés">
-                                    <select id="especialidad" className="field">
-                                        <option>Selecciona una especialidad</option>
-                                        <option>Rodilla</option>
-                                        <option>Hombro</option>
-                                        <option>Cadera</option>
-                                        <option>Columna</option>
-                                        <option>Pie y tobillo</option>
-                                        <option>Medicina deportiva</option>
-                                    </select>
-                                </Field>
-                                <Field id="mensaje" label="Mensaje">
-                                    <textarea id="mensaje" rows={5} placeholder="Describe brevemente tu situación..." className="field" />
-                                </Field>
-                                <button type="submit" className="btn btn-primary w-full">
-                                    Enviar solicitud
-                                </button>
-                            </form>
+                            <ContactForm />
                         </div>
 
                         {/* Contact Info */}

@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Design-check screenshots (see .claude/scripts/shoot.mjs)
+.screenshots/

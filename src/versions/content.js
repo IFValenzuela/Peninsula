@@ -34,34 +34,29 @@ export const doctorById = (id) => doctors.find((d) => d.id === id);
 // `doctor` is set only where doctors.js backs the match; the rest are routed by reception
 export const areas = [
   {
-    id: 'rodilla', name: 'Rodilla', la: 'la rodilla', photo: 'knee', rx: 'knee', doctor: 'carlos-mendoza-rivera',
+    id: 'rodilla', name: 'Rodilla', la: 'la rodilla', doctor: 'carlos-mendoza-rivera',
     treats: 'Ligamentos, menisco y cartílago',
     signs: ['Duele al subir o bajar escaleras', 'Se hincha o se traba', 'Sientes que se te va'],
-    alt: 'Especialista revisando la rodilla de un paciente recostado',
   },
   {
-    id: 'hombro', name: 'Hombro', la: 'el hombro', photo: 'band', rx: 'shoulder', doctor: 'ana-sofia-herrera',
+    id: 'hombro', name: 'Hombro', la: 'el hombro', doctor: 'ana-sofia-herrera',
     treats: 'Manguito rotador, luxaciones y tendinitis',
     signs: ['Te cuesta levantar el brazo', 'Duele al dormir de ese lado', 'Se ha salido de su lugar'],
-    alt: 'Terapeuta guiando un ejercicio de brazo con banda elástica',
   },
   {
-    id: 'cadera', name: 'Cadera', la: 'la cadera', photo: 'path', rx: 'hip', doctor: null,
+    id: 'cadera', name: 'Cadera', la: 'la cadera', doctor: null,
     treats: 'Reemplazo articular y fracturas',
     signs: ['Duele en la ingle al caminar', 'Te cuesta ponerte los zapatos', 'Tuviste una caída'],
-    alt: 'Pareja mayor caminando de la mano por un sendero',
   },
   {
-    id: 'columna', name: 'Columna', la: 'la espalda', photo: 'backhands', rx: 'spine', doctor: 'roberto-guzman-perez',
+    id: 'columna', name: 'Columna', la: 'la espalda', doctor: 'roberto-guzman-perez',
     treats: 'Hernias discales, estenosis y dolor crónico',
     signs: ['El dolor baja por la pierna', 'Hormigueo o adormecimiento', 'No aguantas mucho tiempo de pie'],
-    alt: 'Manos de un terapeuta sobre la espalda de un paciente',
   },
   {
-    id: 'pie', name: 'Pie y tobillo', la: 'el pie', photo: 'stairs', rx: 'foot', doctor: null,
+    id: 'pie', name: 'Pie y tobillo', la: 'el pie', doctor: null,
     treats: 'Esguinces, fascitis plantar y fracturas',
     signs: ['Duele el talón al levantarte', 'El tobillo se dobla con facilidad', 'Sigue hinchado tras un golpe'],
-    alt: 'Pies subiendo una escalera de piedra',
   },
 ];
 
@@ -81,9 +76,9 @@ export const visit = [
 export const bring = ['Radiografías o resonancias que ya tengas', 'La lista de tus medicamentos', 'Ropa cómoda, fácil de mover', 'A alguien de confianza, si quieres'];
 
 export const proposals = [
-  ['v1', 'Recepción'],
-  ['v2', 'Radiografía'],
-  ['v3', 'Tus doctores'],
-  ['v4', 'El camino'],
-  ['v5', 'Señales'],
+  ['v1', 'Articulación'],
+  ['v2', 'Península'],
+  ['v3', 'Movimiento'],
+  ['v4', 'Colección'],
+  ['v5', 'El anillo'],
 ];

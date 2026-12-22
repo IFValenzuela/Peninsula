@@ -1,143 +1,152 @@
+import '@fontsource-variable/literata/opsz-italic.css';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import '@fontsource-variable/schibsted-grotesk/wght.css';
-import { ADDRESS, MAPS, PHONE, TEL, areas, bring, doctorById, doctors, stories, visit, wa } from './content';
-import { Ext, HeroPhoto, Hours, Jump, Phone, Photo, Portrait, Shell, WhatsApp } from './shared';
-import { asset } from './kit';
+import { ADDRESS, EMAIL, MAPS, PHONE, TEL, areas, bring, doctorById, doctors, hours, stories, visit, wa } from './content';
+import { Colophon, Ext, Portrait, Shell } from './kit/ui';
+import { asset, clamp, isStill, lerp, progress, smooth, useFrame, useMedia, useSeen } from './kit/hooks';
+import { Terrain, geo } from './kit/terrain';
 import './V2.css';
 
-// Aspect ratio of each film and its labels: [text, x %, y %, side the text sits on, line length]
-const films = {
-  rodilla: { ar: 1100 / 1843, marks: [['Fémur', 62, 17, 'r'], ['Rótula', 14, 36, 'l'], ['Menisco', 52, 47.5, 'r'], ['Tibia', 57, 74, 'l']] },
-  hombro: { ar: 978 / 1260, marks: [['Clavícula y acromion', 66, 12, 'l'], ['Articulación', 80, 34, 'r', '3.5rem'], ['Húmero', 50, 74, 'l']] },
-  cadera: { ar: 1100 / 924, marks: [['Cabeza del fémur', 44, 19, 'l'], ['Pelvis', 82, 62, 'r'], ['Fémur', 17, 82, 'l']] },
-  columna: { ar: 900 / 2051, marks: [['Vértebra', 34, 31.500, 'l'], ['Disco', 34, 53, 'l'], ['Sacro', 62, 86, 'r']] },
-  pie: { ar: 1014 / 2365, marks: [['Dedos', 25, 13, 'l'], ['Metatarsos', 45, 42, 'r', '10rem'], ['Tobillo', 52, 90, 'r', '8rem']] },
+const D = Math.PI / 180;
+// The peninsula read as a body, from the foot at Los Cabos up to the shoulder
+const PLACES = {
+  hombro: { at: geo(-115.45, 30.95, 1), side: 1 },
+  columna: { at: geo(-114.0, 29.1, .6), side: 1 },
+  cadera: { at: geo(-112.75, 27.55, .6), side: 1 },
+  rodilla: { at: geo(-111.55, 25.9, .6), side: 1 },
+  pie: { at: geo(-109.95, 23.45, .8), side: 1 },
 };
+const order = ['hombro', 'columna', 'cadera', 'rodilla', 'pie'].map((id) => areas.find((a) => a.id === id));
+const SHOTS = [
+  { at: geo(-111.9, 26.0), dist: 27, az: 40 * D, el: 21 * D, side: .16, up: .16, n: .95, f: 3.1 },
+  { at: geo(-112.75, 27.55), dist: 86, az: 35 * D, el: 66 * D, side: .15, up: .235, narrow: 1.45, n: 1.2, f: 2.6 },
+  { at: geo(-115.35, 32.15), dist: 11, az: 12 * D, el: 36 * D, side: 0, up: 0, n: .8, f: 3 },
+];
 
-function Film({ area }) {
-  const f = films[area.id];
+function Stage({ track, sel, setSel }) {
+  const tags = useRef(null), box = useRef(null), canvas = useRef(null), T = useRef(null), white = useRef(null);
+  const cur = useRef({ k: 0, x: 0, y: 0, mx: 0, my: 0 });
+  const wide = useMedia('(min-width: 62rem)');
+  useEffect(() => {
+    let dead = false; const el = box.current;
+    const size = () => T.current?.size(el.clientWidth, el.clientHeight);
+    Terrain.load(canvas.current, asset, innerWidth < 700).then((t) => { if (dead) return t.dispose(); T.current = t; size(); }).catch(() => el.classList.add('flat'));
+    const ro = new ResizeObserver(size); ro.observe(el);
+    const move = (e) => { if (e.pointerType === 'mouse') { cur.current.mx = e.clientX / innerWidth - .5; cur.current.my = e.clientY / innerHeight - .5; } };
+    addEventListener('pointermove', move);
+    return () => { dead = true; ro.disconnect(); removeEventListener('pointermove', move); T.current?.dispose(); T.current = null; };
+  }, []);
+
+  useFrame(box, (dt) => {
+    const [a, b, c] = track.current.children, mid = innerHeight / 2, pos = (e) => { const r = e.getBoundingClientRect(); return clamp((mid - r.top) / r.height); };
+    const want = smooth(.72, 1, pos(a)) + smooth(.8, 1, pos(b)) * .5 + smooth(0, .75, pos(c)) * .5;
+    const s = cur.current, still = isStill(), e = still ? 1 : 1 - Math.exp(-5 * dt);
+    s.k = lerp(s.k, want, e); s.x = lerp(s.x, still ? 0 : s.mx, e * .5); s.y = lerp(s.y, still ? 0 : s.my, e * .5);
+    const t = T.current; if (!t) return;
+    const n = Math.min(1, Math.floor(s.k)), f = clamp(s.k - n), drift = still || s.k > .5 ? 0 : (pos(a) - .3) * -.22;
+    t.shot(SHOTS[n], SHOTS[n + 1], f, wide, s.x * -.1 + drift, s.y * .04); t.cam.updateMatrixWorld(true); t.render(dt);
+    white.current.style.opacity = smooth(.62, .98, pos(c));
+    const on = clamp(1 - Math.abs(s.k - 1) * 6); tags.current.style.opacity = on; tags.current.style.visibility = on > .05 ? 'visible' : 'hidden';
+    if (on > .02) [...tags.current.children].forEach((el, i) => { const [x, y] = t.project(PLACES[order[i].id].at); el.style.visibility = !wide && y > t.h * .36 ? 'hidden' : ''; el.style.transform = `translate(${x}px, ${y}px)`; });
+  });
   return (
-    <div className={`film film-${area.id}`} style={{ '--ar': f.ar }}>
-      <img src={asset(`v/rx-${area.rx}.webp`)} alt={`Radiografía de ${area.name.toLowerCase()}`} loading="lazy" />
-      {f.marks.map(([t, x, y, side, lead]) => <span key={t} className={`mark ${side}`} style={{ left: `${x}%`, top: `${y}%`, '--long': lead }}>{t}</span>)}
+    <div className="v2-stage" ref={box}>
+      <canvas ref={canvas} aria-hidden="true" />
+      <ul className="v2-tags" ref={tags}>
+        {order.map((a, i) => <li key={a.id}><button type="button" aria-pressed={sel === i} onClick={() => setSel(i)}><i /><b>{a.name}</b></button></li>)}
+      </ul>
+      <div className="v2-white" ref={white} />
     </div>
   );
 }
 
-/** One light box that stays put while the zones scroll past; each film wipes over the last */
-function LightBox() {
-  const [[now, prev], setNow] = useState([0, 0]);
-  const list = useRef(null);
-  useEffect(() => {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const k = Number(e.target.dataset.k);
-      setNow(([n, p]) => (n === k ? [n, p] : [k, n]));
-    }), { rootMargin: '-48% 0px -48% 0px' });
-    list.current.querySelectorAll('article').forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+function Story({ s, i }) {
+  const ref = useSeen(.35);
   return (
-    <section className="box" aria-label="Zonas que atendemos">
-      <div className="box-view" aria-hidden="true">
-        {areas.map((a, k) => <div key={a.id} className={`layer ${k === now ? 'on' : k === prev ? 'was' : ''}`}><Film area={a} /></div>)}
-      </div>
-      <div className="box-list" ref={list}>
-        {areas.map((a, k) => {
-          const doc = a.doctor && doctorById(a.doctor);
-          return (
-            <article key={a.id} id={`z-${a.id}`} data-k={k}>
-              <div className="box-inline"><Film area={a} /></div>
-              <h2>{a.name}</h2>
-              <p className="lead">{a.treats}.</p>
-              <ul>{a.signs.map((s) => <li key={s}>{s}</li>)}</ul>
-              <p className="who">
-                {doc
-                  ? <>Te atiende <Link className="a" to={`/equipo/${doc.id}`}>{doc.name}</Link>, {doc.specialty.toLowerCase()}.</>
-                  : 'Cuéntanos tu caso y te decimos con qué especialista del equipo te conviene ir.'}
-              </p>
-              <Ext className="b" href={wa(`Hola, me duele ${a.la} y me gustaría agendar una consulta.`)}><WhatsApp />Consultar por {a.name.toLowerCase()}</Ext>
-            </article>
-          );
-        })}
-      </div>
-    </section>
+    <blockquote ref={ref} className={`v2-story s${i}`}>
+      <p>{s.quote}</p>
+      <footer><b>{s.name}, {s.age} años.</b> {s.what}. {s.back} otra vez a los {s.months} meses.</footer>
+    </blockquote>
   );
 }
 
+// Pixels on mexicali.webp and straight-line distance from the clinic's city
+const TOWNS = [['Tijuana', 350, 275, 148, 1], ['Tecate', 499, 253, 109], ['Ensenada', 508, 554, 138, 1], ['San Felipe', 1150, 913, 190], ['San Luis Río Colorado', 1175, 301, 69], ['Puerto Peñasco', 1625, 789, 235]];
+
 export default function V2() {
-  const swim = stories[1];
+  const track = useRef(null), map = useRef(null), rings = useRef(null);
+  const wide = useMedia('(min-width: 62rem)');
+  const [sel, setSel] = useState(3), a = order[sel], d = a.doctor && doctorById(a.doctor);
+  useFrame(map, () => { const p = smooth(.05, .8, progress(map.current)); rings.current.style.setProperty('--p', isStill() ? 1 : p); });
   return (
-    <Shell id="v2" dark={false}>
-      <section className="open">
-        <div className="open-copy">
-          <h1>Recupera lo que más importa.</h1>
-          <p>Ortopedia y medicina deportiva en Mexicali, de la primera consulta a tu recuperación.</p>
-          <div className="bs">
-            <Ext className="b" href={wa()}><WhatsApp />Agendar consulta</Ext>
-            <a className="b alt" href={TEL}><Phone />{PHONE}</a>
-          </div>
+    <Shell id="v2">
+      <div className="v2-flight">
+        <Stage track={track} sel={sel} setSel={setSel} />
+        <div className="v2-track" ref={track}>
+          <section className="v2-open">
+            <div>
+              <h2>A una península la sostiene su sierra. A ti, tu columna.</h2>
+              <p>Llevamos el nombre de esta tierra, y cuidamos huesos, músculos y articulaciones en Mexicali.</p>
+            </div>
+          </section>
+          <section className="v2-body" id="v2-duele">
+            <div className="v2-panel">
+              <h2>¿Dónde te duele?</h2>
+              <div className="v2-picks" role="group" aria-label="Parte del cuerpo">{order.map((o, i) => <button type="button" key={o.id} aria-pressed={sel === i} onClick={() => setSel(i)}>{o.name}</button>)}</div>
+              <div className="v2-detail" key={a.id} aria-live="polite">
+                <p className="v2-treat">{a.treats}.</p>
+                <ul>{a.signs.map((s) => <li key={s}>{s}</li>)}</ul>
+                {d ? <p>Te atiende <Link to={`/equipo/${d.id}`}>{d.name}</Link>.</p>
+                  : <p><Ext href={wa(`Hola, tengo una molestia en ${a.la}. ¿Con quién me recomiendan agendar?`)}>Escríbenos</Ext> y te decimos con qué especialista ir.</p>}
+              </div>
+            </div>
+          </section>
+          <section className="v2-arrive"><h2>Aquí estamos: <br />Mexicali.</h2></section>
         </div>
-        <div className="open-photo"><HeroPhoto shape="tall" sizes="(max-width: 64rem) 100vw, 45vw" /></div>
-        <nav className="strip" aria-label="Elige la zona que te duele">
-          {areas.map((a) => (
-            <Jump key={a.id} to={`z-${a.id}`}>
-              <img src={asset(`v/rx-${a.rx}.webp`)} alt="" /><span>{a.name}</span>
-            </Jump>
+      </div>
+
+      <section className="v2-team" id="v2-equipo">
+        <h2>Tres especialistas que te hablan claro</h2>
+        <ul>
+          {doctors.map((x) => (
+            <li key={x.id}>
+              <Portrait doc={x} sizes="(min-width: 62rem) 30vw, 100vw" />
+              <h3><Link to={`/equipo/${x.id}`}>{x.name}</Link></h3>
+              <p>{x.specialty}. {x.stats[0].value} años de experiencia.</p>
+            </li>
           ))}
-        </nav>
+        </ul>
       </section>
 
-      <LightBox />
+      <section className="v2-stories">
+        <h2>Volvieron a la sierra, al agua y a la cancha</h2>
+        {stories.map((s, i) => <Story key={s.name} s={s} i={i} />)}
+      </section>
 
-      <section className="night" aria-labelledby="night-h">
-        <img className="night-rx" src={asset('v/rx-knee-front.webp')} alt="" loading="lazy" />
-        <div className="w">
-          <div className="night-top">
-            <h2 id="night-h">Detrás de cada imagen, alguien que sabe leerla.</h2>
-            <p>Especialistas certificados por su consejo, con formación en Hospital for Special Surgery y Mayo Clinic. Te atienden en español e inglés.</p>
+      <section className="v2-visit">
+        <h2>La primera vez que vengas</h2>
+        <div className="v2-steps">{visit.map(([t, x]) => <p key={t}><b>{t}.</b> {x}</p>)}</div>
+        <div className="v2-bring"><h3>Qué traer</h3><ul>{bring.map((b) => <li key={b}>{b}</li>)}</ul></div>
+      </section>
+
+      <section className="v2-map" id="v2-contacto" ref={map}>
+        <div className="v2-map-in">
+          <svg ref={rings} viewBox={wide ? '0 0 2500 1500' : '270 0 1330 1100'} preserveAspectRatio="xMidYMin slice" role="img" aria-label="Mapa de Mexicali y las ciudades cercanas">
+            <image href={asset('v/mexicali.webp')} width="2500" height="1500" />
+            {[195, 389, 584].map((r, i) => <g key={r} className="ring" style={{ '--i': i }}><circle cx="922" cy="216" r={r} pathLength="1" /></g>)}
+            <g className="towns">{TOWNS.map(([n, x, y, k, l]) => <g key={n} transform={`translate(${x} ${y})`} textAnchor={l ? 'end' : 'start'}><circle r="6" /><text x={l ? -18 : 18} y="-2">{n}</text><text className="km" x={l ? -18 : 18} y="28">{k} km</text></g>)}</g>
+            <g className="here" transform="translate(922 216)"><circle r="26" /><circle r="10" /><text x="42" y="12">Península OC</text></g>
+          </svg>
+          <div className="v2-call">
+            <h2>Ven a vernos</h2>
+            <a className="v2-tel" href={TEL}>{PHONE}</a>
+            <p><Ext href={MAPS}>{ADDRESS}</Ext></p>
+            <p><Ext href={wa()}>WhatsApp</Ext><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+            <dl>{hours.map(([x, h]) => <div key={x}><dt>{x}</dt><dd>{h}</dd></div>)}</dl>
           </div>
-          <ul>
-            {doctors.map((d) => (
-              <li key={d.id}>
-                <Portrait doc={d} sizes="(max-width: 48rem) 40vw, 16rem" className="sm" />
-                <div><h3>{d.name}</h3><p>{d.specialty}</p></div>
-                <p className="cred">{d.credentials.map((c) => <span key={c.label}>{c.label.replace(' — ', ', ')}</span>)}</p>
-                <Link className="a" to={`/equipo/${d.id}`} aria-label={`Ver perfil de ${d.name}`}>Ver perfil</Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
-
-      <section className="swim" aria-label="Una paciente cuenta su recuperación">
-        <Photo name="swim" alt="Nadador en una alberca" sizes="(max-width: 64rem) 100vw, 55vw" />
-        <figure>
-          <blockquote>“{swim.quote}”</blockquote>
-          <figcaption><strong>{swim.name}, {swim.age} años</strong><br />{swim.what}. Volvió a nadar en {swim.months} meses.</figcaption>
-          <Link className="a" to="/testimonios">Leer más historias</Link>
-        </figure>
-      </section>
-
-      <section className="know w" aria-labelledby="know-h">
-        <h2 id="know-h">Tu primera consulta</h2>
-        <div className="know-steps">{visit.map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}</div>
-        <p className="know-bring"><strong>Trae contigo, si lo tienes:</strong> {bring.slice(0, 3).map((b) => b[0].toLowerCase() + b.slice(1)).join('; ')}.</p>
-      </section>
-
-      <section className="reach w" aria-labelledby="reach-h">
-        <div>
-          <h2 id="reach-h">Hablemos de lo que sientes.</h2>
-          <a className="reach-tel" href={TEL}>{PHONE}</a>
-          <div className="bs"><Ext className="b" href={wa()}><WhatsApp />Escribir por WhatsApp</Ext></div>
-        </div>
-        <div>
-          <Hours />
-          <p>{ADDRESS}</p>
-          <Ext className="a" href={MAPS}>Ver en el mapa</Ext>
-        </div>
-      </section>
+      <Colophon>Relieve hecho con datos públicos de elevación (Terrain Tiles). Distancias en línea recta desde Mexicali.</Colophon>
     </Shell>
   );
 }

@@ -1,96 +1,139 @@
+import '@fontsource-variable/archivo/wdth.css';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import '@fontsource-variable/petrona/wght.css';
-import '@fontsource-variable/petrona/wght-italic.css';
-import '@fontsource-variable/figtree/wght.css';
-import { ADDRESS, MAPS, PHONE, TEL, bring, doctors, stories, wa } from './content';
-import { Ext, HeroPhoto, Hours, Jump, Phone, Photo, Portrait, Shell, WhatsApp } from './shared';
+import { ADDRESS, EMAIL, MAPS, PHONE, TEL, areas, bring, doctorById, doctors, hours, stories, visit, wa } from './content';
+import { Colophon, Ext, Portrait, Shell } from './kit/ui';
+import { clamp, isStill, lerp, progress, smooth, useFrame } from './kit/hooks';
+import { JOINTS, drawStrip, loadMotion, sheet, strip } from './kit/motion';
 import './V3.css';
 
-// Plain-language version of what each doctor lists in doctors.js, and one of their own patients
-const chapters = {
-  'carlos-mendoza-rivera': { go: ['Te duele la rodilla al caminar o subir escaleras', 'Te rompiste un ligamento o el menisco', 'Te hablaron de una prótesis de rodilla'], says: 'Patricia González' },
-  'ana-sofia-herrera': { go: ['Te lesionaste haciendo deporte', 'Un tendón o un músculo no termina de sanar', 'Quieres volver a entrenar después de una cirugía'], says: 'María Elena Cortés' },
-  'roberto-guzman-perez': { go: ['Tienes una hernia de disco', 'El dolor de espalda baja por la pierna', 'Quieres una segunda opinión antes de operarte'], says: 'Carmen Valdez' },
+const ICE = '#6fb4f2', INK = '#1a6bb5', HOT = '#0a5fb8', LIT = ['#ffffff', '#8cc4f7'], SOLID = ['#0a3a70', '#0f5ea9'];
+const MOVES = {
+  'Laura Peña': [{ clip: 'lento' }],
+  'María Elena Cortés': [{ clip: 'nada', slide: .55, prone: true }],
+  'Alejandro Ruiz': [{ clip: 'futbol' }],
+  'Fernando Castillo': [{ clip: 'sentadilla', slide: .55, to: .92 }],
+};
+const STEP = { 'Fernando Castillo': 9, 'María Elena Cortés': 6 };
+const useMotion = (list) => {
+  const [d, setD] = useState(null);
+  useEffect(() => { let on = true; loadMotion().then((x) => on && setD(x)).catch(() => {}); return () => { on = false; }; }, []);
+  return useMemo(() => d && strip(d, list), [d, list]);
 };
 
-function Chapter({ doc, i }) {
-  const c = chapters[doc.id];
-  const p = doc.testimonials.find((t) => t.name === c.says);
-  const ella = doc.title === 'Dra.' ? 'ella' : 'él';
+const WALK = [{ clip: 'herida', gap: -.25, from: .06 }, { clip: 'camina', gap: -.3 }, { clip: 'lento' }];
+function Limp() {
+  const box = useRef(null), cv = useRef(null), s = useMotion(WALK), k = useRef(0);
+  useFrame(box, (dt) => {
+    const p = isStill() ? .98 : progress(box.current); k.current = isStill() ? p : lerp(k.current, p, 1 - Math.exp(-6 * dt));
+    const t = smooth(.40, .62, k.current); box.current.style.setProperty('--t', t);
+    if (!s) return;
+    const [g, w, h] = sheet(cv.current), low = w > 900 ? .86 : .78, scale = Math.min(h * .37, w * .52), at = lerp(.03, 1, k.current) * (s.frames.length - 1);
+    const head = s.frames[Math.floor(at)][15] * scale, x = Math.min(w * .06, w * lerp(.42, .66, t) - head);
+    g.strokeStyle = ICE; g.globalAlpha = .35; g.lineWidth = 1; g.beginPath(); g.moveTo(0, h * low); g.lineTo(w, h * low); g.stroke();
+    drawStrip(g, s, at, { scale, x, y: h * low, step: 4, ink: ICE, light: true, w, nowInk: LIT });
+  });
   return (
-    <article id={doc.id} className={`ch ch-${i + 1}`}>
-      <Portrait doc={doc} sizes="(max-width: 64rem) 100vw, 45vw" />
-      <div className="ch-main">
-        <h2>{doc.name}</h2>
-        <p className="ch-spec">{doc.specialty}</p>
-        <blockquote className="ch-voice">“{doc.philosophy}”</blockquote>
-        <h3>Ven con {ella} si…</h3>
-        <ul>{c.go.map((g) => <li key={g}>{g}</li>)}</ul>
-        <p className="ch-facts">{doc.credentials.map((x) => x.label.replace(' — ', ', ')).join('. ')}. Habla {doc.languages.join(' e ').toLowerCase().replace(' e francés', ' y francés')}.</p>
-        <div className="bs">
-          <Ext className="b" href={wa(`Hola, me gustaría agendar una cita con ${doc.title === 'Dra.' ? 'la' : 'el'} ${doc.name}.`)}><WhatsApp />Pedir cita</Ext>
-          <Link className="b alt" to={`/equipo/${doc.id}`}>Ver su trayectoria</Link>
-        </div>
+    <section className="v3-limp" ref={box}>
+      <div>
+        <canvas ref={cv} aria-hidden="true" />
+        <h2><span className="a">Así se camina con dolor.</span><span className="b">Y así queremos verte caminar.</span></h2>
       </div>
-      <figure className="ch-patient">
-        <blockquote>“{p.text}”</blockquote>
-        <figcaption><strong>{p.name}, {p.age} años</strong><br />Paciente {doc.title === 'Dra.' ? 'de la' : 'del'} {doc.short}</figcaption>
-      </figure>
+    </section>
+  );
+}
+
+const STRIDE = [{ clip: 'camina', gap: -.3 }, { clip: 'camina2', gap: 0 }];
+const order = ['rodilla', 'cadera', 'columna', 'hombro', 'pie'].map((id) => areas.find((a) => a.id === id));
+function Where() {
+  const box = useRef(null), cv = useRef(null), [i, set] = useState(0), t = useRef(0), a = order[i], d = a.doctor && doctorById(a.doctor);
+  const s = useMotion(useMemo(() => [STRIDE[0], { clip: 'lento' }], []));
+  useFrame(cv, (dt) => {
+    if (!s) return; t.current = isStill() ? 1 : Math.min(1, t.current + dt * .34);
+    const [g, w, h] = sheet(cv.current), scale = Math.max(h / (s.height * 1.04), w / s.width), x = -.25 * scale;
+    let last = s.frames.length - 1; while (last > 1 && x + s.frames[last][15] * scale > w + scale * .5) last--;
+    drawStrip(g, s, t.current * last, { scale, x, y: h * .985, step: 5, ink: INK, w, joints: JOINTS[a.id], hot: HOT, now: false });
+  });
+  return (
+    <section className="v3-where" ref={box} id="v3-duele">
+      <h2>Tu cuerpo ya nos está diciendo dónde</h2>
+      <div className="v3-names" role="group" aria-label="Parte del cuerpo">{order.map((o, k) => <button key={o.id} type="button" aria-pressed={k === i} onClick={() => set(k)}>{o.name}</button>)}</div>
+      <canvas ref={cv} aria-hidden="true" />
+      <div className="v3-detail" aria-live="polite" key={a.id}>
+        <p className="v3-treat">{a.treats}.</p>
+        <ul>{a.signs.map((x) => <li key={x}>{x}</li>)}</ul>
+        {d ? <p>Te atiende <Link to={`/equipo/${d.id}`}>{d.name}</Link>, {d.specialty.toLowerCase()}.</p>
+          : <p><Ext href={wa(`Hola, tengo una molestia en ${a.la}. ¿Con quién me recomiendan agendar?`)}>Escríbenos por WhatsApp</Ext> y te decimos con qué especialista ir.</p>}
+      </div>
+    </section>
+  );
+}
+
+function Back({ s: story, i }) {
+  const box = useRef(null), cv = useRef(null), s = useMotion(MOVES[story.name]);
+  useFrame(box, () => {
+    const r = box.current.getBoundingClientRect(), p = isStill() ? 1 : clamp((innerHeight * .85 - r.top) / (r.height * .95));
+    box.current.style.setProperty('--w', smooth(0, .7, p));
+    if (!s) return;
+    const [g, w, h] = sheet(cv.current), scale = Math.min(h * .95 / s.height, w * .94 / s.width);
+    drawStrip(g, s, p * (s.frames.length - 1), { scale, x: (w - s.width * scale) / 2, y: h * .985, step: STEP[story.name] ?? 4, ink: ICE, light: true, w, nowInk: LIT });
+  });
+  return (
+    <article className={`v3-back ${i % 2 ? 'l' : 'r'}`} ref={box}>
+      <canvas ref={cv} aria-hidden="true" />
+      <h3>{story.back}</h3>
+      <blockquote><p>{story.quote}</p><footer><b>{story.name}, {story.age} años</b>{story.what}. De vuelta a los {story.months} meses.</footer></blockquote>
     </article>
   );
 }
 
-export default function V3() {
-  const hip = stories[0];
+const RISE = [{ clip: 'silla', slide: .42 }];
+function Visit() {
+  const cv = useRef(null), s = useMotion(RISE);
+  useFrame(cv, () => {
+    if (!s) return; const r = cv.current.getBoundingClientRect(), p = isStill() ? 1 : clamp((innerHeight * .8 - r.top) / (r.height * 1.15));
+    const [g, w, h] = sheet(cv.current), scale = Math.min(h / (s.height * 1.06), w * .97 / s.width);
+    drawStrip(g, s, p * (s.frames.length - 1), { scale, x: (w - s.width * scale) / 2, y: h * .985, step: 13, ink: INK, w, nowInk: SOLID });
+  });
   return (
-    <Shell id="v3" dark>
-      <section className="meet">
-        <div className="meet-photo"><HeroPhoto sizes="100vw" /></div>
-        <div className="meet-copy">
-          <h1>Recupera lo que más importa.</h1>
-          <div>
-            <p>En Península OC te atiende una persona con nombre, que te escucha y se queda contigo de la primera consulta a tu recuperación.</p>
-            <div className="bs">
-              <a className="b" href={TEL}><Phone />{PHONE}</a>
-              <Jump className="b alt" to={doctors[0].id}>Conoce a tus doctores</Jump>
-            </div>
-          </div>
-        </div>
-        <nav className="faces" aria-label="Ir con un doctor">
-          {doctors.map((d) => (
-            <Jump key={d.id} to={d.id}>
-              <Photo name={d.photo} sizes="7rem" eager />
-              <span><strong>{d.short}</strong>{d.specialty}</span>
-            </Jump>
-          ))}
-        </nav>
+    <section className="v3-visit">
+      <h2>Levantarse ya es la mitad del camino</h2>
+      <canvas ref={cv} aria-hidden="true" />
+      <div>
+        <ol>{visit.map(([t, x]) => <li key={t}><h3>{t}</h3><p>{x}</p></li>)}</ol>
+        <p className="v3-bring"><b>Trae a tu primera visita: </b>{bring.map((b, i) => (i ? b.charAt(0).toLowerCase() + b.slice(1) : b.toLowerCase())).join('; ')}.</p>
+      </div>
+    </section>
+  );
+}
+
+export default function V3() {
+  return (
+    <Shell id="v3">
+      <Limp />
+      <Where />
+      <section className="v3-stories"><h2>De vuelta a lo suyo</h2>{['Alejandro Ruiz', 'María Elena Cortés', 'Laura Peña', 'Fernando Castillo'].map((n, i) => <Back key={n} i={i} s={stories.find((s) => s.name === n)} />)}</section>
+      <section className="v3-team" id="v3-equipo">
+        <h2>Quienes te ponen en marcha</h2>
+        <ul>{doctors.map((d) => (
+          <li key={d.id}>
+            <Portrait doc={d} sizes="(min-width: 62rem) 33vw, 100vw" />
+            <h3><Link to={`/equipo/${d.id}`}>{d.title} {d.name.replace(/^\S+\s/, '')}</Link></h3>
+            <p>{d.specialty}. {d.stats[0].value} años de experiencia.</p>
+          </li>))}
+        </ul>
       </section>
-
-      {doctors.map((d, i) => <Chapter key={d.id} doc={d} i={i} />)}
-
-      <section className="unsure" aria-labelledby="unsure-h">
-        <Photo name="hold" alt="Dos personas tomándose de las manos sobre una mesa" sizes="(max-width: 64rem) 100vw, 42vw" />
+      <Visit />
+      <section className="v3-end" id="v3-contacto">
+        <h2>Da el primer paso</h2>
+        <a className="v3-tel" href={TEL}>{PHONE}</a>
         <div>
-          <h2 id="unsure-h">¿No sabes con quién ir?</h2>
-          <p>No tienes que saberlo tú. Cuéntanos qué te duele y te decimos quién te conviene. También si es la cadera, el pie, el tobillo o si buscas terapia física.</p>
-          <div className="bs"><Ext className="b" href={wa('Hola, no sé con qué especialista ir. ¿Me pueden orientar?')}><WhatsApp />Pedir orientación</Ext></div>
-          <figure>
-            <blockquote>“{hip.quote}”</blockquote>
-            <figcaption><strong>{hip.name}, {hip.age} años</strong><br />{hip.what}</figcaption>
-          </figure>
+          <p><Ext href={wa()}>Escribir por WhatsApp</Ext><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+          <p><Ext href={MAPS}>{ADDRESS}</Ext></p>
+          <dl>{hours.map(([x, h]) => <div key={x}><dt>{x}</dt><dd>{h}</dd></div>)}</dl>
         </div>
       </section>
-
-      <section className="visit" aria-labelledby="visit-h">
-        <div className="visit-top">
-          <h2 id="visit-h">Te esperamos</h2>
-          <a className="visit-tel" href={TEL}>{PHONE}</a>
-          <div className="bs"><Ext className="b" href={wa()}><WhatsApp />Escribir por WhatsApp</Ext><Ext className="b alt" href={MAPS}>Cómo llegar</Ext></div>
-        </div>
-        <div><h3>Dónde</h3><p>{ADDRESS}</p></div>
-        <div><h3>Cuándo</h3><Hours /></div>
-        <div><h3>Qué traer</h3><ul>{bring.map((b) => <li key={b}>{b}</li>)}</ul></div>
-      </section>
+      <Colophon>Los movimientos son reales, grabados por <Ext href="http://mocap.cs.cmu.edu">mocap.cs.cmu.edu</Ext> (NSF EIA-0196217).</Colophon>
     </Shell>
   );
 }

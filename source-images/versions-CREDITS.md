@@ -1,42 +1,11 @@
-# Origen de las imágenes de `public/v`
+# Material de las cinco propuestas (`src/versions`, `public/v`)
 
-Se generan con `versions-assets-build.py`. La foto principal (`public/hero`) es de la clínica y no se modificó.
+Nada de esto fue generado con IA.
 
-## Pendiente antes de publicar
-
-`docm`, `docf` y `surgeon` son personas reales que **no** trabajan en la clínica. En la página llevan la
-etiqueta "Foto de muestra". Hay que cambiarlas por fotos del equipo.
-
-## Fotografías: Unsplash (Unsplash License, uso comercial sin atribución)
-
-| Archivo | Qué es | Identificador en images.unsplash.com |
-|---|---|---|
-| `knee` | Revisión de rodilla | `photo-1649751361457-01d3a696c7e6` |
-| `band` | Terapia con banda elástica | `photo-1645005512942-a17817fb7c11` |
-| `backhands` | Terapia de espalda | `photo-1519823551278-64ac92734fb1` |
-| `brace` | Muñequera | `photo-1597764690523-15bea4c581c9` |
-| `consult` | Consulta | `photo-1631217868264-e5b90bb7e133` |
-| `couple` | Pareja frente al mar | `photo-1508963493744-76fce69379c0` |
-| `hands` | Manos entrelazadas | `photo-1584515933487-779824d29309` |
-| `swim` | Nadador | `photo-1519315901367-f34ff9154487` |
-| `path` | Sendero | `photo-1559234938-b60fff04894d` |
-| `stairs` | Escaleras | `photo-1476480862126-209bfaa8edc8` |
-| `hold` | Manos sosteniéndose | `photo-1604881991720-f91add269bed` |
-| `docm` | Retrato provisional, Dr. Mendoza | `photo-1637059824899-a441006a6875` |
-| `docf` | Retrato provisional, Dra. Herrera | `photo-1614608682850-e0d6ed316d47` |
-| `surgeon` | Retrato provisional, Dr. Guzmán | `photo-1550831107-1553da8c8464` |
-
-En `consult` se borró del uniforme el parche de otra institución.
-
-## Radiografías: Wikimedia Commons, Mikael Häggström (CC0, dominio público)
-
-| Archivo | Proyección |
-|---|---|
-| `rx-knee` | Rodilla, lateral |
-| `rx-knee-front` | Rodilla, anteroposterior |
-| `rx-shoulder` | Hombro, Grashey |
-| `rx-hip` | Cadera |
-| `rx-spine` | Columna lumbar, lateral ("Lumbarization of S1") |
-| `rx-foot` | Pie, dorsoplantar |
-
-Se tiñeron de azul, se recortaron y se quitaron las marcas de la placa.
+| Archivo | Origen | Licencia |
+| --- | --- | --- |
+| `bones.bin` (propuesta 1) | BodyParts3D 4.0, https://lifesciencedb.jp/bp3d/ Huesos simplificados, con sombra precalculada | **CC BY 4.0. El crédito debe quedar visible en la página**: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International" |
+| `baja.webp`, `baja-s.webp`, `baja.bin`, `mexicali.webp` (propuesta 2) | Terrain Tiles (Mapzen/AWS Open Data), relieve sombreado para la propuesta. Conservar los créditos de https://github.com/tilezen/joerd/blob/master/docs/attribution.md | Datos públicos con atribución |
+| `mov.json` (propuesta 3) | Captura de movimiento de mocap.cs.cmu.edu, "The database was created with funding from NSF EIA-0196217" | Uso libre, con crédito |
+| `col-*.webp` (propuesta 4) | The Metropolitan Museum of Art, Open Access. Obras 191046, 191853, 191861, 191862, 204710, 250704, 251036, 252453, 252959, 253593, 257641. Recortadas y viradas a azul; al torso 250704 se le quitó el soporte de metal | CC0 |
+| `docm`, `docf`, `surgeon` | Unsplash. **Fotos de muestra**: cambiar por las de los médicos reales | Unsplash License |

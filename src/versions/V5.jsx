@@ -1,116 +1,136 @@
+import '@fontsource-variable/sofia-sans/wght.css';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import '@fontsource-variable/overpass/wght.css';
-import { ADDRESS, MAPS, PHONE, TEL, areas, bring, doctorById, doctors, stories, visit, wa } from './content';
-import { Ext, HeroPhoto, Hours, Phone, Photo, Portrait, Shell, WhatsApp } from './shared';
+import { ADDRESS, EMAIL, MAPS, PHONE, TEL, areas, bring, doctorById, doctors, hours, stories, visit, wa } from './content';
+import { Colophon, Ext, Jump, Portrait, Shell } from './kit/ui';
+import { clamp, isStill, lerp, progress, useDrag, useFrame, useSeen } from './kit/hooks';
 import './V5.css';
 
-/** The triangle from the clinic's door and logo: the only pointer on the page */
-const Tri = () => <svg className="tri" viewBox="0 0 20 24" aria-hidden="true"><path d="M0 0 20 12 0 24Z" fill="currentColor" /></svg>;
+// The twelve-piece ring from the clinic's logo and front door. Twelve pieces: months, hours, or a way to point.
+const R = Math.PI / 180;
+const piece = (i, r1, r2, gap, n = 12) => {
+  const w = 360 / n, a = (i * w - w / 2) * R, b = (i * w + w / 2) * R, g1 = gap / 2 / r1, g2 = gap / 2 / r2;
+  const at = (r, t) => `${(Math.sin(t) * r).toFixed(2)} ${(-Math.cos(t) * r).toFixed(2)}`;
+  return `M${at(r2, a + g2)}A${r2} ${r2} 0 0 1 ${at(r2, b - g2)}L${at(r1, b - g1)}A${r1} ${r1} 0 0 0 ${at(r1, a + g1)}Z`;
+};
+/** fill(i) returns true for lit pieces. i = 0 is at the top, clockwise */
+function Ring({ inner = 70, gap = 5, n = 12, fill = () => true, className = '', children, ...p }) {
+  return (
+    <svg viewBox="-102 -102 204 204" className={`oc ${className}`} aria-hidden="true" {...p}>
+      {Array.from({ length: n }, (_, i) => <path key={i} d={piece(i, inner, 100, gap, n)} className={fill(i) ? 'on' : ''} style={{ '--i': i }} />)}
+      {children}
+    </svg>
+  );
+}
 
-/** Schematic of the corner, drawn like a street sign. Not to scale. */
-const Corner = () => (
-  <svg className="corner" viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esquema: la clínica está en la esquina de avenida Reforma y calle C">
-    <rect width="640" height="520" fill="#cfe4f4" />
-    <g fill="#fff"><rect y="300" width="640" height="96" /><rect x="372" width="84" height="520" /></g>
-    <g stroke="#9fc4e0" strokeWidth="4" strokeDasharray="22 18"><path d="M304 348H360M468 348H640M414 0V288M414 408V520" /></g>
-    <rect x="196" y="122" width="152" height="152" fill="#025798" />
-    <path d="M238 156 306 198 238 240Z" fill="#fff" />
-    <g fontFamily="Overpass Variable, sans-serif" fontWeight="800" fontSize="30" textAnchor="middle">
-      <rect x="64" y="320" width="220" height="56" rx="6" fill="#03294a" /><text x="174" y="359" fill="#fff">Av. Reforma</text>
-      <rect x="342" y="24" width="144" height="56" rx="6" fill="#03294a" /><text x="414" y="63" fill="#fff">Calle C</text>
-      <text x="262" y="106" fill="#03294a">Península OC</text>
-    </g>
-  </svg>
-);
+const order = ['rodilla', 'hombro', 'columna', 'cadera', 'pie'].map((id) => areas.find((a) => a.id === id));
+const stops = [...order, { id: 'otra', name: 'Otra cosa', treats: 'Deporte, fracturas, segunda opinión', signs: ['Te lastimaste entrenando', 'Te caíste y sigue doliendo', 'Quieres otra opinión antes de operarte'] }];
+
+function Dial() {
+  const box = useRef(null), ring = useRef(null), grip = useRef(null), cur = useRef(0);
+  const [i, setI] = useState(0), a = stops[i], d = a.doctor && doctorById(a.doctor);
+  const [, stepDrag] = useDrag(grip, { spring: 3.2, speed: 0.16, limit: 70 });
+  useFrame(box, (dt) => {
+    const p = progress(box.current) * stops.length, n = Math.min(stops.length - 1, Math.floor(p)), f = clamp((p - n - .78) / .22);
+    const want = n + (n < stops.length - 1 ? f * f * (3 - 2 * f) : 0);
+    cur.current = isStill() ? n : lerp(cur.current, want, 1 - Math.exp(-9 * dt));
+    ring.current.style.transform = `rotate(${cur.current * -60 - 90 - stepDrag(dt)}deg)`;
+    const k = Math.round(cur.current); if (k !== i) setI(k);
+  });
+  return (
+    <section className="v5-dial" ref={box} id="v5-duele">
+      {stops.map((s, k) => <i key={s.id} id={`v5-${s.id}`} style={{ top: `calc(${k} * (100% - 100vh) / ${stops.length} + 4vh)` }} />)}
+      <div className="v5-dial-in">
+        <h2>Gira hasta donde te duele</h2>
+        <div className="v5-wheel">
+          <div className="grip" ref={grip}>
+            <div className="spin" ref={ring}>
+              <Ring n={6} inner={77} gap={3.4} fill={(k) => k === i} />
+              {stops.map((s, k) => <span key={s.id} className={k === i ? 'on' : ''} style={{ '--a': `${k * 60}deg` }}>{s.name}</span>)}
+            </div>
+          </div>
+          <svg className="tip" viewBox="0 0 100 140" aria-hidden="true"><path d="M0 0 100 70 0 140Z" /></svg>
+          <div className="v5-in" key={a.id} aria-live="polite">
+            <h3>{a.name}</h3>
+            <p>{a.treats}.</p>
+            <ul>{a.signs.map((s) => <li key={s}>{s}</li>)}</ul>
+            {d ? <Link to={`/equipo/${d.id}`}>{d.name}</Link>
+              : <Ext href={wa(a.la ? `Hola, tengo una molestia en ${a.la}. ¿Con quién me recomiendan agendar?` : undefined)}>¿Con quién voy?</Ext>}
+          </div>
+        </div>
+        <nav aria-label="Parte del cuerpo">{stops.map((s, k) => <Jump key={s.id} to={`v5-${s.id}`} aria-current={k === i || undefined}>{s.name}</Jump>)}</nav>
+      </div>
+    </section>
+  );
+}
+
+function Months({ s }) {
+  const ref = useSeen(.35);
+  return (
+    <article className="v5-months" ref={ref}>
+      <div><Ring inner={76} gap={4} fill={(i) => i < s.months} style={{ '--n': s.months }} /><p><b>{s.months}</b> meses</p></div>
+      <blockquote><h3>De {s.what.charAt(0).toLowerCase() + s.what.slice(1).replace('lCA', 'LCA')} a {s.back === 'CrossFit' ? s.back : s.back.toLowerCase()}</h3><p>{s.quote}</p><footer>{s.name}, {s.age} años</footer></blockquote>
+    </article>
+  );
+}
+
+const OPEN = [[8, 19], [9, 14], null];
+const clock = () => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Tijuana', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  return { day: p.weekday === 'Sun' ? 2 : p.weekday === 'Sat' ? 1 : 0, h: +p.hour + +p.minute / 60 };
+};
+const say = (h) => `${h > 12 ? h - 12 : h} de la ${h < 12 ? 'mañana' : h < 19 ? 'tarde' : 'noche'}`;
+function Clock() {
+  const [now, setNow] = useState(clock), [day, setDay] = useState(now.day), o = OPEN[day], open = OPEN[now.day] && now.h >= OPEN[now.day][0] && now.h < OPEN[now.day][1];
+  useEffect(() => { const t = setInterval(() => setNow(clock()), 30000); return () => clearInterval(t); }, []);
+  return (
+    <div className="v5-clock">
+      <div className="face">
+        <Ring inner={76} gap={4} fill={(i) => { if (!o) return false; const h = i < o[0] % 12 || (o[0] < 12 && i === 0) ? i + 12 : i; return (h >= o[0] && h < o[1]) || (h + 12 >= o[0] && h + 12 < o[1]); }}>
+          <g className="nums">{[12, 3, 6, 9].map((n) => <text key={n} x={Math.sin(n * 30 * R) * 62} y={-Math.cos(n * 30 * R) * 62 + 5}>{n}</text>)}</g>
+          <g className="hands"><path d="M0 8V-34" transform={`rotate(${now.h * 30})`} /><path d="M0 8V-50" transform={`rotate(${(now.h % 1) * 360})`} /><circle r="3.4" /></g>
+        </Ring>
+      </div>
+      <div>
+        <p className="v5-now">{open ? `Abierto ahora, hasta las ${say(OPEN[now.day][1])}` : 'Cerrado en este momento'}</p>
+        <div className="v5-days" role="group" aria-label="Horario por día">{hours.map(([d, h], i) => <button key={d} type="button" aria-pressed={i === day} onClick={() => setDay(i)}><span>{d}</span><span>{h}</span></button>)}</div>
+      </div>
+    </div>
+  );
+}
 
 export default function V5() {
-  const [main, ...rest] = stories;
+  const step = useSeen(.3);
   return (
-    <Shell id="v5" dark>
-      <section className="sign">
-        <div className="sign-photo"><HeroPhoto sizes="max(100vw, 205vh)" /></div>
-        <div className="sign-panel">
-          <h1>Recupera lo&nbsp;que más importa.</h1>
-          <p>Ortopedia y medicina deportiva en Mexicali, de la primera consulta a tu recuperación.</p>
-          <div className="bs">
-            <a className="b inv" href={TEL}><Phone />{PHONE}</a>
-            <Ext className="b alt" href={wa()}><WhatsApp />WhatsApp</Ext>
-          </div>
-        </div>
+    <Shell id="v5">
+      <Dial />
+      <section className="v5-stories">
+        <h2>Un año tiene doce piezas. Ellos no las necesitaron todas.</h2>
+        {[...stories].sort((a, b) => a.months - b.months).map((s) => <Months key={s.name} s={s} />)}
       </section>
-
-      <section className="dir" aria-labelledby="dir-h">
-        <h2 id="dir-h">¿A dónde te llevamos?</h2>
-        <ul>
-          {areas.map((a) => (
-            <li key={a.id}>
-              <Ext href={wa(`Hola, me duele ${a.la} y me gustaría agendar una consulta.`)} aria-label={`${a.name}: pedir cita por WhatsApp`}>
-                <strong>{a.name}</strong>
-                <span>{a.treats}</span>
-                <span className="dir-doc">{a.doctor ? doctorById(a.doctor).name : 'Te decimos con quién ir'}</span>
-                <em>Pedir cita por WhatsApp<Tri /></em>
-              </Ext>
-            </li>
-          ))}
+      <section className="v5-team" id="v5-equipo">
+        <h2>Tres especialistas, un solo equipo</h2>
+        <ul>{doctors.map((d, i) => (
+          <li key={d.id}>
+            <div className="lens"><Portrait doc={d} sizes="(min-width: 62rem) 36vw, 90vw" /><Ring inner={91} gap={3} fill={(n) => Math.floor(((n + 1) % 12) / 4) === i} /></div>
+            <h3><Link to={`/equipo/${d.id}`}>{d.name}</Link></h3>
+            <p>{d.specialty}</p><p>{d.stats[0].value} años de experiencia</p>
+          </li>))}
         </ul>
       </section>
-
-      <section className="fields" aria-label="Por qué Península OC">
-        <Photo name="knee" alt="Especialista revisando la rodilla de un paciente" sizes="(max-width: 64rem) 100vw, 58vw" />
-        <div className="f-sky">
-          <h2>Un especialista para cada articulación.</h2>
-          <p>Certificados por su consejo, con formación en Hospital for Special Surgery y Mayo Clinic. Te atienden en español e inglés.</p>
-          <Link className="a" to="/especialidades">Ver especialidades</Link>
+      <section className="v5-visit" ref={step}>
+        <h2>Tu primera visita</h2>
+        <ol>{visit.map(([t, x], k) => <li key={t}><Ring inner={62} gap={6} fill={(n) => n < (k + 1) * 4} /><h3>{t}</h3><p>{x}</p></li>)}</ol>
+        <p className="v5-bring"><b>Trae contigo:</b> {bring.map((b) => b.charAt(0).toLowerCase() + b.slice(1)).join('; ')}.</p>
+      </section>
+      <section className="v5-end" id="v5-contacto">
+        <Clock />
+        <div className="v5-call">
+          <a className="v5-tel" href={TEL}>{PHONE}</a>
+          <p><Ext href={wa()}>Escribir por WhatsApp</Ext><a href={`mailto:${EMAIL}`}>{EMAIL}</a><Ext href={MAPS}>{ADDRESS}</Ext></p>
         </div>
       </section>
-
-      <section className="plates" aria-labelledby="plates-h">
-        <h2 id="plates-h">Quién te atiende</h2>
-        <ul>
-          {doctors.map((d) => (
-            <li key={d.id}>
-              <Portrait doc={d} sizes="(max-width: 64rem) 100vw, 31vw" />
-              <Link to={`/equipo/${d.id}`}>
-                <h3>{d.name}</h3>
-                <p>{d.specialty}</p>
-                <p className="plates-time">{d.schedule.split('·').map((s) => <span key={s}>{s.trim()}</span>)}</p>
-                <em>Ver perfil<Tri /></em>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="flow" aria-labelledby="flow-h">
-        <h2 id="flow-h">Tu primera visita</h2>
-        <ol>{visit.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>
-        <p className="flow-bring"><strong>Trae contigo:</strong> {bring.map((b) => b[0].toLowerCase() + b.slice(1)).join('; ')}.</p>
-      </section>
-
-      <section className="voice" aria-labelledby="voice-h">
-        <h2 id="voice-h" className="sr-only">Pacientes</h2>
-        <div className="voice-main">
-          <figure>
-            <blockquote>“{main.quote}”</blockquote>
-            <figcaption><strong>{main.name}, {main.age} años.</strong> {main.what}.</figcaption>
-          </figure>
-          <Photo name="path" alt="Pareja mayor caminando por un sendero" sizes="(max-width: 64rem) 100vw, 40vw" />
-        </div>
-        <ul>{rest.map((s) => <li key={s.name}><blockquote>“{s.quote}”</blockquote><p><strong>{s.name}, {s.age} años.</strong> {s.what}.</p></li>)}</ul>
-      </section>
-
-      <section className="find" aria-labelledby="find-h">
-        <Corner />
-        <div>
-          <h2 id="find-h">Estamos en la esquina.</h2>
-          <p className="find-ad">{ADDRESS}</p>
-          <Hours />
-          <div className="bs">
-            <Ext className="b" href={MAPS}>Abrir en Google Maps</Ext>
-            <a className="b alt" href={TEL}><Phone />{PHONE}</a>
-          </div>
-        </div>
-      </section>
+      <Colophon />
     </Shell>
   );
 }

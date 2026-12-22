@@ -77,6 +77,10 @@ Real clinic, real doctors, real light. Slightly desaturated. Prefer photos of pe
 moving over people posing. No stock doctors with crossed arms, and no AI-generated people or
 facilities. If the right photo doesn't exist, tell Ian what to shoot rather than filling the gap.
 
+**Exception, approved by Ian for this portfolio demo:** the three doctor portraits are licensed stock
+photos. They must stay candid, in natural light and in real settings, show no other person's name or
+credentials, and be listed in `source-images/CREDITS.md`.
+
 ### Motion
 
 Minimal and quiet: one fade-and-rise, 800ms, once per element, from `useReveal.js`. Hover changes
@@ -135,7 +139,7 @@ If any of these appears, the work isn't finished.
 - "Tu salud, nuestra prioridad", "Más que una clínica", "Llevamos X al siguiente nivel"
 - "No solo X, sino Y" sentences and lists of three adjectives
 - Invented numbers, credentials, reviews or partner logos
-- Stock or AI-generated doctors and patients
+- AI-generated doctors and patients, or posed stock ones
 
 ### Where the current site doesn't match yet
 

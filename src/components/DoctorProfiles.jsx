@@ -11,6 +11,8 @@ function DoctorCard({ doc, index }) {
       <div className="relative aspect-[4/5] overflow-hidden bg-mist">
         <img
           src={doc.image}
+          srcSet={doc.imageSrcSet}
+          sizes="(min-width: 640px) 33vw, 100vw"
           alt={doc.name}
           loading="lazy"
           className="photo-zoom absolute inset-0 w-full h-full object-top"

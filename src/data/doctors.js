@@ -1,3 +1,4 @@
+// Portraits are licensed stock photos of models, not real doctors. Sources: source-images/CREDITS.md
 export const doctors = [
   {
     id: 'carlos-mendoza-rivera',
@@ -5,7 +6,8 @@ export const doctors = [
     surnames: 'Mendoza Rivera',
     title: 'Dr.',
     specialty: 'Cirugía de rodilla y artroscopía',
-    image: '/doctor-1.webp',
+    image: '/doctors/carlos-mendoza-rivera-1280.webp',
+    imageSrcSet: '/doctors/carlos-mendoza-rivera-640.webp 640w, /doctors/carlos-mendoza-rivera-1280.webp 1280w',
     // Brief credentials (used in cards)
     credentials: [
       { label: 'Fellow — HSS, Nueva York', icon: 'academic' },
@@ -91,7 +93,8 @@ export const doctors = [
     surnames: 'Herrera',
     title: 'Dra.',
     specialty: 'Medicina deportiva y rehabilitación',
-    image: '/doctor-2.webp',
+    image: '/doctors/ana-sofia-herrera-1280.webp',
+    imageSrcSet: '/doctors/ana-sofia-herrera-640.webp 640w, /doctors/ana-sofia-herrera-1280.webp 1280w',
     credentials: [
       { label: 'Médico de la Selección Nacional', icon: 'academic' },
       { label: 'Especialista en PRP y células madre', icon: 'shield' },
@@ -170,7 +173,8 @@ export const doctors = [
     surnames: 'Guzmán Pérez',
     title: 'Dr.',
     specialty: 'Cirugía de columna y mínima invasión',
-    image: '/doctor-3.webp',
+    image: '/doctors/roberto-guzman-perez-1280.webp',
+    imageSrcSet: '/doctors/roberto-guzman-perez-640.webp 640w, /doctors/roberto-guzman-perez-1280.webp 1280w',
     credentials: [
       { label: 'Fellow — Mayo Clinic', icon: 'academic' },
       { label: 'Especialista en cirugía robótica', icon: 'shield' },

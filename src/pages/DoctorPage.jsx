@@ -126,6 +126,8 @@ export default function DoctorPage() {
           >
             <img
               src={doctor.image}
+              srcSet={doctor.imageSrcSet}
+              sizes="50vw"
               alt={doctor.name}
               style={{
                 position: 'absolute', inset: 0,
@@ -143,6 +145,8 @@ export default function DoctorPage() {
         >
           <img
             src={doctor.image}
+            srcSet={doctor.imageSrcSet}
+            sizes="100vw"
             alt={doctor.name}
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 12%' }}
           />

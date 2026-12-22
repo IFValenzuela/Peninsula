@@ -22,6 +22,14 @@ const footerLinks = {
     ],
 };
 
+// Phones get one link per page instead: the lists above repeat the same four pages
+const pages = [
+    { label: 'Especialidades', to: '/especialidades' },
+    { label: 'Nuestro equipo', to: '/equipo' },
+    { label: 'Testimonios', to: '/testimonios' },
+    { label: 'Contacto', to: '/contacto' },
+];
+
 // Phone, address and hours are in the contact band right above, so the footer does not repeat them
 export default function Footer() {
     return (
@@ -40,10 +48,13 @@ export default function Footer() {
                     gap: 40px var(--sp-col-gap);
                 }
                 .ft-main-grid > .ft-brand { grid-column: 1 / -1; }
+                .ft-pages { display: none; }
                 @media (max-width: 639px) {
-                    /* The longest list stands beside the two short ones */
-                    .ft-main-grid > :nth-child(2) { grid-row: 2 / span 2; }
-                    .ft-end { justify-content: center !important; text-align: center; }
+                    .ft-main-grid { gap: 20px; }
+                    .ft-list { display: none; }
+                    .ft-pages { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; column-gap: clamp(12px, 9vw, 40px); }
+                    .ft-pages a { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: var(--fs-body); font-weight: 600; color: #fff; }
+                    .ft-end { flex-direction: column; text-align: center; }
                 }
                 @media (max-width: 1023px) {
                     .ft-main-grid { text-align: center; }
@@ -82,9 +93,13 @@ export default function Footer() {
                     </p>
                 </div>
 
+                <nav aria-label="Páginas" className="ft-pages">
+                    {pages.map(({ label, to }) => <Link key={to} to={to} className="ft-link">{label}</Link>)}
+                </nav>
+
                 {/* Link columns */}
                 {Object.entries(footerLinks).map(([title, links]) => (
-                    <nav key={title} aria-label={title}>
+                    <nav key={title} aria-label={title} className="ft-list">
                         <h4 style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: '#fff', margin: '0 0 18px' }}>{title}</h4>
                         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
                             {links.map(link => (
@@ -106,7 +121,7 @@ export default function Footer() {
                     fontSize: 'var(--fs-kicker)', color: 'rgba(255,255,255,.65)',
                 }} className="wrap ft-end">
                     <p style={{ margin: 0 }}>© 2026 Península OC. Todos los derechos reservados.</p>
-                    <div style={{ display: 'flex', gap: 24 }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px 24px', whiteSpace: 'nowrap' }}>
                         {['Aviso de privacidad', 'Términos y condiciones'].map(l => (
                             <a key={l} href="#" className="ft-link" style={{ fontSize: 'inherit', color: 'inherit' }}>{l}</a>
                         ))}

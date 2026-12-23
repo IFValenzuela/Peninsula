@@ -1,0 +1,76 @@
+.op1, .op2, .op3 { color: var(--color-ink); background: #fff; }
+.op1 h1, .op2 h1, .op3 h1 { text-wrap: balance; }
+.op-who { margin-top: 1.5rem; font-size: var(--fs-body); color: var(--color-ink-soft); }
+.op-who b { display: block; color: var(--color-ink); }
+.op-share { font-size: var(--fs-lead); color: var(--color-ink-soft); }
+.op-share a { font-weight: 600; color: var(--color-ink); white-space: nowrap; }
+
+/* 1 */
+.op1 { text-align: center; }
+.op1-top { padding: calc(var(--sp-header) + var(--sp-section) * .45) var(--edge) 0; }
+.op1-top .t-lead { margin-top: .75rem; color: var(--color-ink-soft); }
+.op1 [role=tablist] { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 52rem; margin: calc(var(--sp-section) * .3) auto 0; }
+.op1 [role=tab] { padding: 1rem 0 1.125rem; font: 500 min(var(--fs-h3), 5vw)/1.2 var(--font-serif); letter-spacing: -.01em; color: var(--color-muted); border-bottom: 4px solid transparent; cursor: pointer; transition: color .2s; }
+.op1 [role=tab]:hover { color: var(--color-ink); }
+.op1 [aria-selected=true] { color: var(--color-ink); border-color: var(--color-primary, #1D6299); }
+.op1-stage { display: grid; background: #DCE8F2; }
+.op1-stage article { grid-area: 1 / 1; display: grid; grid-template-columns: 56fr 44fr; transition: opacity .35s; }
+.op1-stage [inert] { opacity: 0; transition-duration: 0s; }
+.op1-stage figure { position: relative; margin: 0; height: clamp(24rem, 66svh, 44vw); }
+.op1-stage img { width: 100%; height: 100%; object-fit: cover; object-position: var(--wide); }
+.op1-stage article > div { align-self: center; padding: 2rem calc(var(--sp-col-gap) * 1.4); text-align: left; }
+.op1-before { font: 400 var(--fs-lead)/1.5 var(--font-sans); color: var(--color-ink-soft); text-wrap: balance; }
+.op1-now { margin-top: .75rem; font: 400 min(var(--fs-h1), 4.4vw)/1.12 var(--font-serif); letter-spacing: -.025em; text-wrap: balance; }
+.op1-stage a { display: inline-block; margin-top: 1.5rem; font-weight: 600; }
+.op1 > .op-share { padding: calc(var(--sp-section) * .55) var(--edge); background: var(--color-mist); }
+
+/* 2 */
+.op2 { display: grid; grid-template-columns: 1fr 1fr; padding-top: var(--sp-header); }
+.op2 figure { position: sticky; top: var(--sp-header); height: calc(100svh - var(--sp-header)); margin: 0; }
+.op2 img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.op1 figcaption, .op2 figcaption { position: absolute; left: 0; bottom: 0; padding: .375rem .75rem; background: #fff; font-size: var(--fs-kicker); color: var(--color-ink-soft); }
+.op2-text { padding: calc(var(--sp-section) * .8) calc(var(--sp-col-gap) * 1.6) calc(var(--sp-section) * .8) var(--edge); }
+.op2 article { padding-block: calc(var(--sp-section) * .45); border-bottom: 1px solid var(--color-line); }
+.op2 blockquote { font: 400 var(--fs-h3)/1.45 var(--font-serif); letter-spacing: -.01em; text-wrap: pretty; color: #5B6878; }
+.op2 blockquote b { font-weight: 500; color: var(--color-ink); }
+.op2 .op-who { margin-top: 1.125rem; }
+.op2 .op-share { margin-top: calc(var(--sp-section) * .45); }
+
+/* 3 */
+.op3 { padding-top: calc(var(--sp-header) + var(--sp-section) * .6); background: var(--color-studio); text-align: center; }
+.op3 > ul { display: grid; grid-template-columns: repeat(3, 1fr); margin: calc(var(--sp-section) * .5) 0 0; padding: 0; list-style: none; }
+.op3 li { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+.op3 li > blockquote, .op3 li > .op-who { padding-inline: clamp(1rem, 2.4vw, 3.5rem); }
+.op3 blockquote { font: 400 min(var(--fs-h3), 2.2vw)/1.35 var(--font-serif); letter-spacing: -.01em; text-wrap: balance; }
+.op3 li > .op-who { margin-top: 1rem; }
+.op3 li img { align-self: end; width: 100%; height: auto; margin-top: 1rem; }
+.op3-doc { padding: 1.5rem .75rem 1.75rem; background: #fff; }
+.op3-doc b { display: block; font: 500 min(var(--fs-lead), 1.9vw)/1.3 var(--font-serif); }
+.op3-doc a { display: inline-block; margin-top: .25rem; }
+.op3-sample { padding: 0 var(--edge) 1.5rem; background: #fff; font-size: var(--fs-kicker); color: var(--color-ink-soft); }
+.op3-team { padding: calc(var(--sp-section) * .8) var(--edge); background: #DCE8F2; }
+.op3-team blockquote { max-width: 21em; margin-inline: auto; font-size: var(--fs-h2); line-height: 1.2; }
+.op3-team .op-share { margin-top: 2.5rem; }
+
+@media (max-width: 47.99rem) {
+  .op1-top { padding-top: calc(var(--sp-header) + 2.25rem); } .op1 [role=tablist] { margin-top: 1.25rem; }
+  .op1-stage article { grid-template: auto 1fr / minmax(0, 1fr); } .op1-stage figure { height: auto; } .op1-stage img { aspect-ratio: 5 / 4; object-position: var(--at); }
+  .op1-stage article > div { padding: 2rem var(--edge) 2.5rem; text-align: center; } .op1-now { font-size: var(--fs-h2); }
+  .op2 { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .op2 figure { position: relative; top: 0; order: -1; height: auto; } .op2 img { aspect-ratio: 5 / 4; }
+  .op2-text { padding: calc(var(--sp-section) * .7) var(--edge); }
+  .op2 blockquote { text-wrap: balance; }
+  .op3 > ul { display: block; }
+  .op3 li { display: flex; flex-direction: column; } .op3 li + li { padding-top: calc(var(--sp-section) * .7); }
+  .op3 li > blockquote, .op3 li > .op-who { padding-inline: var(--edge); } .op3 blockquote { font-size: var(--fs-h3); } .op3-team blockquote { font-size: var(--fs-h2); }
+  .op3-doc b { font-size: var(--fs-lead); }
+  .op-share a { display: block; width: fit-content; margin: .25rem auto 0; }
+}
+
+/* The switch between options: only on the comparison page */
+.op-pick { position: fixed; z-index: 60; inset: auto 0 0; display: flex; justify-content: center; gap: .5rem; padding: .625rem .75rem calc(.625rem + env(safe-area-inset-bottom)); background: #0A1628; }
+.op-pick button { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .375rem 1rem; border-radius: .375rem; color: #fff; font: 600 1rem/1.2 var(--font-sans); cursor: pointer; }
+.op-pick [aria-pressed=true] { background: #DCE8F2; color: #0A1628; }
+body:has(.op-pick) .foot, body:has(.op-pick) footer { padding-bottom: 5rem; }
+@media (max-width: 47.99rem) { .op-pick button { flex: 1; padding-inline: .25rem; font-size: .875rem; } }
+body:has(.op-pick) .btn-short.fixed { display: none; }

@@ -14,13 +14,6 @@ export const doctors = [
     credentials: [
       { label: 'Fellow — HSS, Nueva York', icon: 'academic' },
       { label: 'Certificado por el Consejo Mexicano de Ortopedia', icon: 'shield' },
-      { label: '2,000+ artroscopías', icon: 'surgery' },
-    ],
-    // Stats
-    stats: [
-      { value: '18', suffix: '', label: 'Años de experiencia' },
-      { value: '2,000', suffix: '+', label: 'Artroscopías realizadas' },
-      { value: '98', suffix: '%', label: 'Satisfacción del paciente' },
     ],
     // Biography
     bio: [
@@ -103,11 +96,6 @@ export const doctors = [
       { label: 'Especialista en PRP y células madre', icon: 'shield' },
       { label: 'Certificación FIFA', icon: 'surgery' },
     ],
-    stats: [
-      { value: '12', suffix: '', label: 'Años de experiencia' },
-      { value: '1,500', suffix: '+', label: 'Atletas tratados' },
-      { value: '4', suffix: '', label: 'Competencias olímpicas atendidas' },
-    ],
     bio: [
       'La Dra. Ana Sofía Herrera es especialista en medicina deportiva y una de las pocas médicas en México con certificación FIFA y experiencia directa en el acompañamiento de selecciones nacionales de alto rendimiento.',
       'Su enfoque integrador combina el diagnóstico preciso con protocolos de rehabilitación personalizados, terapias biológicas avanzadas y una profunda comprensión del atleta como persona. Atiende desde lesiones agudas hasta el manejo de condiciones crónicas en pacientes activos de todas las edades.',
@@ -182,16 +170,10 @@ export const doctors = [
     credentials: [
       { label: 'Fellow — Mayo Clinic', icon: 'academic' },
       { label: 'Especialista en cirugía robótica', icon: 'shield' },
-      { label: '1,500+ cirugías de columna', icon: 'surgery' },
-    ],
-    stats: [
-      { value: '15', suffix: '', label: 'Años de experiencia' },
-      { value: '1,500', suffix: '+', label: 'Cirugías de columna' },
-      { value: '0.8', suffix: '%', label: 'Tasa de complicaciones' },
     ],
     bio: [
       'El Dr. Roberto Guzmán Pérez es pionero en técnicas de mínima invasión para patología de columna en el noroeste de México. Su fellowship en la Clínica Mayo y su especialización en cirugía robótica le permiten ofrecer procedimientos que minimizan el daño tisular y aceleran la recuperación.',
-      'Con más de 1,500 cirugías realizadas y una tasa de complicaciones por debajo del 1%, el Dr. Guzmán es la referencia regional para hernias discales, estenosis espinal, deformidades y cirugías de revisión de alta complejidad.',
+      'Atiende hernias discales, estenosis espinal, deformidades y cirugías de revisión de alta complejidad.',
     ],
     philosophy:
       'La columna no es solo una estructura. Es el eje de tu vida. Intervengo solo cuando el beneficio es claro, y cuando lo hago, lo hago con la máxima precisión disponible.',

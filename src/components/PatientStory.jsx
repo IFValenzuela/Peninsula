@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { stories } from '../data/stories';
+import { PLACEHOLDER_STORIES, stories } from '../data/stories';
 import './PatientStory.css';
 
 const FIRST = stories.findIndex((s) => s.name === 'Alejandro Ruiz');
@@ -15,7 +15,7 @@ function Told({ story }) {
           <p key={p}>{i === 0 && '“'}{p}{i === parts.length - 1 && '”'}</p>
         ))}
       </blockquote>
-      <figcaption><b>{story.name}, {story.age} años</b>{story.treatment}</figcaption>
+      <figcaption><b>{story.name}, {story.age} años</b>{story.treatment}{PLACEHOLDER_STORIES && <span className="pending">Testimonio de muestra</span>}</figcaption>
     </figure>
   );
 }

@@ -1,6 +1,7 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { PLACEHOLDER_TEAM, getDoctorBySlug } from '../data/doctors';
+import { PLACEHOLDER_STORIES } from '../data/stories';
 import { useReveal, revealStyle } from '../hooks/useReveal';
 import { PHONE, TEL, whatsapp } from '../data/clinic';
 import ActionButton from '../components/ActionButton';
@@ -211,9 +212,10 @@ export default function DoctorPage() {
       ══════════════════════════════════════════════════════════════ */}
       <section className="sec bg-mist">
         <div className="wrap">
-          <h2 className="t-section text-center head-gap">
-            Experiencias de pacientes
-          </h2>
+          <div className="text-center head-gap">
+            <h2 className="t-section">Experiencias de pacientes</h2>
+            {PLACEHOLDER_STORIES && <p className="pending">Testimonios de muestra</p>}
+          </div>
 
           <div className="rows-2 grid grid-cols-1 md:grid-cols-2 gap-x-[calc(var(--sp-col-gap)*2)] gap-y-12">
             {doctor.testimonials.map((t, i) => (

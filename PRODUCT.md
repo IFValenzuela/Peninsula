@@ -33,7 +33,8 @@ Subspecialists by joint, trained at Hospital for Special Surgery and Mayo Clinic
 
 ## Evidence on Hand
 - Real: the hero photo, address, phone, WhatsApp, email.
-- To be confirmed by the clinic before launch: doctor names, credentials, figures (98 %, 3,500+, 2,000+), patient testimonials, equipment list.
+- To be confirmed by the clinic before launch: doctor names, credentials, equipment list.
+- Invented for the design, says the owner: every patient testimonial. They carry a "de muestra" label (PLACEHOLDER_STORIES in src/data/stories.js) until real ones, given with permission, replace them. The invented figures (surgeries, satisfaction, complications) are off the site; do not bring them back without the clinic's records.
 - Absent, never to be fabricated: prices, insurance accepted, response times, awards, photos of the interior.
 
 ## Product Principles

@@ -1,3 +1,7 @@
+// Every testimonial on the site, here and in doctors.js, is invented for the design. Set to false once they
+// are replaced by real ones, given with permission: it removes every "Testimonio de muestra" label.
+export const PLACEHOLDER_STORIES = true;
+
 // What patients said, in their own words. `line` is the one sentence the home page shows; `full` is the
 // whole testimonial, told on /testimonios under `title`. When a patient gives a photo and their permission,
 // add `photo: '/home/file.webp'` and `photoAlt`: it opens their story.
@@ -9,10 +13,10 @@ export const stories = [
     full: 'Caminar era una tortura. Después del reemplazo de cadera, volví a recorrer los senderos de la sierra. El equipo de Península\u00a0OC me acompañó en cada paso de mi recuperación.',
   },
   {
-    name: 'María Elena Cortés', age: 45, treatment: 'Reparación de manguito rotador',
+    name: 'María Elena Cortés', age: 45, treatment: 'Tendinitis de hombro',
     title: 'María Elena nada sin dolor',
     line: 'Hoy nado 3 km diarios sin dolor.',
-    full: 'El dolor en mi hombro me impedía hasta levantar el brazo. La Dra. Herrera diseñó un plan integral que combinó cirugía mínimamente invasiva con rehabilitación deportiva. Hoy nado 3 km diarios sin dolor.',
+    full: 'El dolor en mi hombro me impedía hasta levantar el brazo. La Dra. Herrera diseñó un plan integral con PRP y rehabilitación. Hoy nado 3 km diarios sin dolor.',
   },
   {
     name: 'Alejandro Ruiz', age: 34, treatment: 'Reconstrucción de LCA',

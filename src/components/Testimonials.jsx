@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReveal } from '../hooks/useReveal';
-import { stories } from '../data/stories';
+import { PLACEHOLDER_STORIES, stories } from '../data/stories';
 import './bands.css';
 
 const count = stories.length;
@@ -60,6 +60,7 @@ export default function Testimonials() {
     <section className="stories sec bg-mist" id="testimonios">
       <div className="wrap">
         <h2 ref={headerRef} style={headerStyle} className="stories-title">Experiencias de nuestros pacientes</h2>
+        {PLACEHOLDER_STORIES && <p className="pending text-center">Testimonios de muestra</p>}
         <ul ref={track} onTouchStart={() => setHeld(true)} onTouchEnd={() => setHeld(false)} onTouchCancel={() => setHeld(false)}>
           {stories.map((s) => <Story key={s.name} story={s} />)}
           <Story story={stories[0]} data-copy aria-hidden="true" />

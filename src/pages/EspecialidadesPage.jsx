@@ -8,12 +8,6 @@ const technology = [
     'Terapia con células madre y PRP',
 ]
 
-// Both figures appear elsewhere on the site and trace to doctors.js
-const figures = [
-    { value: '3,500+', label: 'Cirugías realizadas por nuestro equipo' },
-    { value: '15+', label: 'Años de experiencia' },
-]
-
 export default function EspecialidadesPage() {
     return (
         <>
@@ -32,15 +26,6 @@ export default function EspecialidadesPage() {
                         <p className="t-lead text-muted mt-5">
                             Diagnósticos precisos y tratamientos mínimamente invasivos.
                         </p>
-                        <dl className="grid grid-cols-2 gap-x-8 mt-9">
-                            {figures.map((f) => (
-                                <div key={f.label}>
-                                    <dt className="sr-only">{f.label}</dt>
-                                    <dd className="t-num !text-[calc(var(--fs-num)*.72)] text-ink">{f.value}</dd>
-                                    <dd className="t-small text-muted mt-2">{f.label}</dd>
-                                </div>
-                            ))}
-                        </dl>
                     </div>
                     <ul className="border-t border-ink/15">
                         {technology.map((item) => (

@@ -18,9 +18,10 @@ export default function WhatsAppButton() {
     // The contact page already offers WhatsApp in its first screen
     if (pathname === '/contacto') return null;
 
+    // White on /testimonios, whose ground is the same tint as the soft button
     return (
         <ActionButton
-            look="soft" icon="chat" label="¿Dudas? Escríbenos" aria-label="¿Dudas? Escríbenos por WhatsApp" href={whatsapp()}
+            look={pathname === '/testimonios' ? 'light' : 'soft'} icon="chat" label="¿Dudas? Escríbenos" aria-label="¿Dudas? Escríbenos por WhatsApp" href={whatsapp()}
             inert={away}
             className={`${away ? 'opacity-0' : ''} btn-short max-lg:hidden fixed bottom-6 right-6 z-50`}
         />

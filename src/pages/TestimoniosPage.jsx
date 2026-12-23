@@ -1,11 +1,5 @@
-import PatientStories from '../components/PatientStories'
-import PageHeader from '../components/PageHeader'
+import PatientStory from '../components/PatientStory'
 
 export default function TestimoniosPage() {
-    return (
-        <>
-            <PageHeader title="Historias de regreso" />
-            <PatientStories />
-        </>
-    )
+    return <PatientStory />
 }

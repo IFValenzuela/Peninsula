@@ -77,16 +77,10 @@
 .story-dots button:focus-visible { outline: none; }
 :root:not([data-pointer]) .story-dots button:focus-visible::before { outline: 2px solid var(--color-teal-dark); outline-offset: 4px; }
 .story-dots [aria-current]::before { background: var(--color-ink); }
-.stories-all li { display: block; }
-.stories-all ul { grid: auto / minmax(0, 1fr); gap: calc(var(--sp-section) * .7) var(--sp-col-gap); margin: 0 auto; max-width: 68rem; overflow: visible; }
-.stories-all blockquote { font-size: var(--fs-h2); }
 
 @media (min-width: 48rem) {
-  .stories-all ul { grid-template-columns: 1fr 1fr; }
-  .rows-2, .stories-all ul { row-gap: 0; }
-  .rows-2 > *, .stories-all li { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
-  .stories-all blockquote { align-self: start; }
-  .stories-all li:nth-child(n + 3) { margin-top: calc(var(--sp-section) * .7); }
+  .rows-2 { row-gap: 0; }
+  .rows-2 > * { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
 }
 
 /* Contacto: the entrance beside everything needed to call or arrive */

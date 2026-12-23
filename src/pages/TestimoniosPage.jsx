@@ -1,33 +1,11 @@
-import { AllStories } from '../components/Testimonials'
+import PatientStories from '../components/PatientStories'
 import PageHeader from '../components/PageHeader'
 
 export default function TestimoniosPage() {
     return (
         <>
-            <PageHeader
-                title="Historias de regreso"
-            />
-
-            <AllStories />
-
-            {/* Trust stats */}
-            <section className="sec bg-mist">
-                <div className="wrap">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-x-[var(--sp-col-gap)] gap-y-10">
-                        {[
-                            { value: '98%', label: 'Satisfacción del paciente' },
-                            { value: '3,500+', label: 'Cirugías realizadas' },
-                            { value: '15+', label: 'Años de experiencia' },
-                            { value: '100%', label: 'Especialistas certificados' },
-                        ].map((s) => (
-                            <div key={s.label} className="text-center">
-                                <div className="t-num !text-[calc(var(--fs-num)*.72)] text-ink">{s.value}</div>
-                                <div className="t-small text-muted mt-3">{s.label}</div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+            <PageHeader title="Historias de regreso" />
+            <PatientStories />
         </>
     )
 }

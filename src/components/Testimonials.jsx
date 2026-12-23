@@ -17,18 +17,6 @@ function Story({ story, ...rest }) {
   );
 }
 
-// /testimonios: every sentence at once, nothing moves
-export function AllStories() {
-  return (
-    <section className="stories stories-all sec bg-white">
-      <h2 className="sr-only">Experiencias de nuestros pacientes</h2>
-      <div className="wrap">
-        <ul>{stories.map((s) => <Story key={s.name} story={s} />)}</ul>
-      </div>
-    </section>
-  );
-}
-
 // One patient, one sentence at a time. It turns by itself, waits while a finger is on the sentence
 // or while the mouse or keyboard is on the dots, and can be swiped.
 export default function Testimonials() {

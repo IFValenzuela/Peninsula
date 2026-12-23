@@ -1,0 +1,62 @@
+.co { padding-top: var(--sp-header); background: #fff; color: var(--color-ink-soft); line-height: 1.55; }
+.co h1, .co h2, .co b { color: var(--color-ink); } .co b { font-weight: 600; }
+.co p { overflow-wrap: anywhere; } .co p + p { margin-top: 1rem; }
+.co-lead { margin-top: .75rem; font-size: var(--fs-lead); text-wrap: balance; }
+.co-form { display: grid; gap: 1.25rem; text-align: left; }
+.co-form label { display: block; font-weight: 600; color: var(--color-ink); } .co-form .field { display: block; margin-top: .5rem; font-weight: 400; }
+.co-send { display: grid; }
+.co-or { margin-top: 1.5rem; font-size: var(--fs-lead); } .co-or a { font-weight: 600; color: var(--color-ink); white-space: nowrap; }
+.co-hours { margin: 0; } .co-hours div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .6rem; border-bottom: 1px solid #CBD6E0; }
+.co-hours dt { white-space: nowrap; font-weight: 600; color: var(--color-ink); } .co-hours dd { margin: 0; white-space: nowrap; }
+.co-door { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 72% 20%; }
+.co-wide { display: block; width: 100%; height: min(30rem, 34vw); object-fit: cover; object-position: 50% 30%; }
+.co-bring { padding: calc(var(--sp-section) * .5) var(--edge); background: #fff; text-align: center; } .co-bring p { max-width: 38em; margin-inline: auto; font-size: var(--fs-lead); text-wrap: balance; }
+.co-half { display: grid; grid-template-columns: 1fr 1fr; background: var(--color-mist); }
+.co-photo { position: relative; } .co-photo img { position: absolute; inset: 0; }
+.co-side { min-width: 0; padding: calc(var(--sp-section) * .7) var(--edge) calc(var(--sp-section) * .7) calc(var(--sp-col-gap) * 1.6); }
+.co header { padding: calc(var(--sp-section) * .6) var(--edge); text-align: center; }
+
+.co1 .co-form { margin-top: 2rem; }
+.co-three { display: grid; grid-template-columns: 1.35fr 1.15fr 1fr; gap: 2.5rem var(--sp-col-gap); padding: calc(var(--sp-section) * .7) var(--edge); }
+.co-three h2 { margin-bottom: 1rem; } .co-three .co-hours div:first-child { padding-top: 0; }
+
+.co-pair { display: grid; grid-template-columns: 1fr 1fr; }
+.co-pair > div { min-width: 0; padding: calc(var(--sp-section) * .7) var(--edge); }
+.co-pair > div:first-child { padding-right: calc(var(--sp-col-gap) * 1.6); background: var(--color-mist); } .co-pair > div:last-child { padding-left: calc(var(--sp-col-gap) * 1.6); background: #DCE8F2; }
+.co-pair h2 { margin-bottom: 1.5rem; font-size: var(--fs-row); } .co-pair .btn { width: 100%; } .co-pair .co-hours { margin: 1.25rem 0 1.5rem; }
+
+.co3 [role=tablist] { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.5rem 0 2rem; border-bottom: 1px solid #CBD6E0; }
+.co3 [role=tab] { margin-bottom: -1px; padding: .875rem 0; font: 600 var(--fs-lead)/1.3 var(--font-sans); color: var(--color-muted); border-bottom: 4px solid transparent; cursor: pointer; }
+.co3 [role=tab]:hover, .co3 [aria-selected=true] { color: var(--color-ink); } .co3 [aria-selected=true] { border-color: var(--color-primary); }
+.co3-stage { display: grid; } .co3-stage > div { grid-area: 1 / 1; min-width: 0; font-size: var(--fs-lead); } .co3-stage [inert] { visibility: hidden; }
+.co3-stage .btn { width: 100%; } .co3-stage .co-hours { margin-top: 1.5rem; } .co3-stage h2 { margin: 2rem 0 .75rem; } .co3-stage .co-form { font-size: var(--fs-body); }
+
+.co4 header { background: var(--color-mist); }
+.co4 ol { margin: 0; padding: 0 var(--edge); list-style: none; }
+.co4 li { display: grid; grid-template-columns: 4fr 7fr; gap: 2rem var(--sp-col-gap); padding-block: calc(var(--sp-section) * .65); } .co4 li + li { border-top: 1px solid var(--color-line); }
+.co4 h2 { display: grid; grid-template-columns: 1.4em 1fr; text-wrap: balance; } .co4 h2 span { color: var(--color-primary); }
+.co4-visit { display: grid; grid-template-columns: 3fr 4fr; gap: calc(var(--sp-col-gap) * .7); align-items: center; } .co4-visit img { aspect-ratio: 5 / 4; height: auto; } .co4-visit dl { margin-top: 1.25rem; }
+.co4-bring { display: grid; grid-template-columns: 3fr 4fr; gap: calc(var(--sp-col-gap) * .7); align-self: center; } .co4-bring p + p { margin: 0; }
+
+.co5 { text-align: center; } .co5 > section:not(.co-bring) { padding: calc(var(--sp-section) * .6) var(--edge); }
+.co5 .co-form { max-width: 46rem; margin: 2rem auto 0; }
+.co-form-wide { grid-template-columns: 1fr 1fr; } .co-form-wide .co-text, .co-form-wide .co-send { grid-column: 1 / -1; }
+.co5 .co5-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem calc(var(--sp-col-gap) * 1.6); align-items: center; background: #DCE8F2; } .co5-facts .co-hours div:last-child { border: 0; } .co5-facts .co-hours div { border-color: #B9CBDA; } .co5-facts p { font-size: var(--fs-lead); }
+
+@media (max-width: 47.99rem) {
+  .co { text-align: center; }
+  .co-hours dt { white-space: normal; }
+  .co-half, .co-three, .co-pair, .co4-visit, .co4-bring, .co5 .co5-facts { grid-template-columns: minmax(0, 1fr); }
+  .co-photo img { position: static; height: auto; aspect-ratio: 5 / 4; }
+  .co-side, .co-pair > div, .co-pair > div:first-child, .co-pair > div:last-child { padding: calc(var(--sp-section) * .6) var(--edge); }
+  .co .co-side h1 { text-wrap: balance; } .co p { text-wrap: balance; }
+  .co-three { gap: 3rem; } .co4 li { grid-template-columns: minmax(0, 1fr); } .co4 h2 { display: block; } .co4 h2 span { display: block; }
+  .co-form-wide { grid-template-columns: minmax(0, 1fr); } .co-wide { height: auto; aspect-ratio: 5 / 4; object-position: 72% 20%; }
+  .co3-stage [inert] { display: none; } .co-or a { display: block; width: fit-content; margin: .25rem auto 0; }
+}
+
+/* The switch between options: only on the comparison page */
+.op-pick { position: fixed; z-index: 60; inset: auto 0 0; display: flex; justify-content: center; align-items: center; gap: .5rem; padding: .625rem .75rem calc(.625rem + env(safe-area-inset-bottom)); background: #0A1628; color: #fff; font: 600 1rem/1.2 var(--font-sans); }
+.op-pick button { min-width: 3rem; min-height: 2.75rem; border-radius: .375rem; cursor: pointer; }
+.op-pick [aria-pressed=true] { background: #DCE8F2; color: #0A1628; }
+body:has(.op-pick) footer { padding-bottom: 5rem; }
